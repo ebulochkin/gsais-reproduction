@@ -40,6 +40,7 @@ DEFAULT_BUDGET = 10_000
 DEFAULT_TRIALS = 25
 POPULATION = 100
 GRID_LEVELS = 161
+ROBOT_GRID_LEVELS = (41, GRID_LEVELS, 321)
 MASTER_SEED = 291025
 
 RUN_COLUMNS = (
@@ -58,6 +59,7 @@ class Trial:
     trial: int
     methods: tuple[str, ...]
     budget: int
+    track_species: bool = False
 
 
 def protocol(suite, repeats, budget):
@@ -83,14 +85,19 @@ def protocol(suite, repeats, budget):
                 methods += tuple(ABLATIONS)
             tasks.extend(Trial("benchmark", case, dimension, trial, methods, budget)
                          for trial in range(repeats))
-    if suite in ("all", "robot", "robot-ablation"):
+    if suite in ("all", "robot", "robot-ablation", "robot-robustness"):
         cases = ("slalom",) if suite == "robot-ablation" else tuple(CASES)
-        methods = (("gsais", "no_interaction", "no_cross_species") if suite == "robot-ablation"
-                   else ("gsais", *BASELINES))
+        if suite == "robot-robustness":
+            methods = ("gsais", *ABLATIONS)
+        elif suite == "robot-ablation":
+            methods = ("gsais", "no_interaction", "no_cross_species")
+        else:
+            methods = ("gsais", *BASELINES)
         for case in cases:
             problem = CASES[case]
             dimension = len(problem.bounds)
-            tasks.extend(Trial("robot", case, dimension, trial, methods, budget)
+            tasks.extend(Trial("robot", case, dimension, trial, methods, budget,
+                               track_species=(suite == "robot-robustness"))
                          for trial in range(repeats))
     return tasks
 
@@ -122,7 +129,7 @@ def _solve(task):
         rng = np.random.default_rng(np.random.SeedSequence((*seed_components, stream)))
         evaluator = Evaluator(problem.objective, problem.bounds, task.budget)
         callback = None
-        if key[:3] in DIAGNOSTIC_CASES and method in ("gsais", "no_interaction"):
+        if (task.track_species or key[:3] in DIAGNOSTIC_CASES) and method in ("gsais", "no_interaction"):
             def callback(state):
                 diagnostics.append((*key, state.evaluations, state.n_clusters,
                                     state.n_noise, state.median_distance))
@@ -154,10 +161,10 @@ def _robot_metrics(problem, heights):
     )
 
 
-def _graph_results():
+def _graph_results(levels=GRID_LEVELS):
     for case, problem in CASES.items():
         wall_start, cpu_start = time.perf_counter(), time.process_time()
-        heights, checks = grid_plan(problem, levels=GRID_LEVELS)
+        heights, checks = grid_plan(problem, levels=levels)
         wall_seconds = time.perf_counter() - wall_start
         cpu_seconds = time.process_time() - cpu_start
         feasible, length, clearance, coords = _robot_metrics(problem, heights)
@@ -211,9 +218,14 @@ def run(args):
     _write_csv(args.output / "traces.csv.gz", (*KEY_COLUMNS, "nfe", "best"), traces)
     _write_csv(args.output / "species.csv.gz",
                (*KEY_COLUMNS, "nfe", "clusters", "noise", "median_distance"), diagnostics)
+    grid_levels = GRID_LEVELS
+    if args.suite == "robot-robustness":
+        grid_levels = " ".join(map(str, ROBOT_GRID_LEVELS))
+        _write_csv(args.output / "grid-refinement.csv", ("levels", *RUN_COLUMNS),
+                   ((levels, *row) for levels in ROBOT_GRID_LEVELS for row in _graph_results(levels)))
     _write_csv(args.output / "protocol.csv", ("field", "value"), (
         ("suite", args.suite), ("repeats", args.repeats), ("budget", args.budget),
-        ("population", POPULATION), ("grid_levels", GRID_LEVELS), ("master_seed", MASTER_SEED),
+        ("population", POPULATION), ("grid_levels", grid_levels), ("master_seed", MASTER_SEED),
         ("jobs", args.jobs), ("python", platform.python_version()),
         ("numpy", np.__version__), ("machine", platform.machine()), ("system", platform.system()),
     ))
@@ -222,7 +234,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--suite", choices=("all", "benchmark", "ablation", "robot",
-                                          "budget", "robot-ablation"), default="all")
+                                          "budget", "robot-ablation", "robot-robustness"), default="all")
     parser.add_argument("--budget", type=int, default=DEFAULT_BUDGET)
     parser.add_argument("--repeats", type=int, default=DEFAULT_TRIALS)
     parser.add_argument("--jobs", type=int, default=1)

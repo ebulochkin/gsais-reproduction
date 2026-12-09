@@ -30,6 +30,11 @@ def schwefel222(x):
     return np.sum(absolute, axis=-1) + np.prod(absolute, axis=-1)
 
 
+def schwefel12(x):
+    # Table 11 squares every prefix sum. The public MATLAB code squares only the total.
+    return np.sum(np.cumsum(x, axis=-1) ** 2, axis=-1)
+
+
 def rastrigin(x):
     return np.sum(x**2 + 20 * np.sin(np.pi * x) ** 2, axis=-1)
 
@@ -39,7 +44,7 @@ def rosenbrock(x):
 
 
 def griewank(x):
-    # Table 11 places the minimum at x_j = 100 and takes a product of cosines.
+    # Use the canonical sum of squares with the shift and cosine product of Table 11.
     z = x - 100
     phase = z / np.sqrt(np.arange(1, z.shape[-1] + 1))
     return np.sum(z**2, axis=-1) / 4000 + (1 - np.prod(np.cos(phase), axis=-1))
@@ -55,6 +60,7 @@ _PAPER_CASES = {
     "sphere": (sphere, 100, 0),
     "sum_squares": (sum_squares, 10, 0),
     "schwefel222": (schwefel222, 10, 0),
+    "schwefel12": (schwefel12, 100, 0),
     "rastrigin": (rastrigin, 5.12, 0),
     "rosenbrock": (rosenbrock, 30, 1),
     "griewank": (griewank, 600, 100),

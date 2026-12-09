@@ -52,17 +52,42 @@ def _donors(rng, population, count):
 
 def de(evaluator, rng, population, *, initial=None):
     """Generational DE/rand/1/bin with F=0.8, CR=0.9 and clipping."""
+    _de(evaluator, rng, population, initial, adaptive=False)
+
+
+def jde(evaluator, rng, population, *, initial=None):
+    """DE/rand/1/bin with the self-adaptation rule from Brest et al. (2006)."""
+    _de(evaluator, rng, population, initial, adaptive=True)
+
+
+def _jde_parameters(rng, scales, crossover_rates):
+    """Propose new individual F and CR values independently at probability 0.1."""
+    scale_values, scale_draws, crossover_values, crossover_draws = rng.random((4, len(scales)))
+    trial_scales = np.where(scale_draws < 0.1, 0.1 + 0.9 * scale_values, scales)
+    trial_rates = np.where(crossover_draws < 0.1, crossover_values, crossover_rates)
+    return trial_scales, trial_rates
+
+
+def _de(evaluator, rng, population, initial, *, adaptive):
     if population < 4:
         raise ValueError("DE/rand/1/bin needs a population size of at least four")
     points = initial_points(evaluator, rng, population, initial)
     costs = evaluator(points)
     dimension = evaluator.dimension
+    scale, crossover_rate = 0.8, 0.9
+    if adaptive:
+        # Match the fixed DE controls at initialization to isolate self-adaptation.
+        scales = np.full(population, scale)
+        crossover_rates = np.full(population, crossover_rate)
 
     while evaluator.remaining:
         count = min(population, evaluator.remaining)
+        if adaptive:
+            trial_scales, trial_rates = _jde_parameters(rng, scales[:count], crossover_rates[:count])
+            scale, crossover_rate = trial_scales[:, None], trial_rates[:, None]
         first, second, third = _donors(rng, population, count)
-        mutants = points[first] + 0.8 * (points[second] - points[third])
-        cross = rng.random((count, dimension)) < 0.9
+        mutants = points[first] + scale * (points[second] - points[third])
+        cross = rng.random((count, dimension)) < crossover_rate
         cross[np.arange(count), rng.integers(dimension, size=count)] = True
         trials = np.clip(np.where(cross, mutants, points[:count]), 0, 1)
 
@@ -70,6 +95,9 @@ def de(evaluator, rng, population, *, initial=None):
         keep = np.flatnonzero(trial_costs <= costs[:count])
         points[keep] = trials[keep]
         costs[keep] = trial_costs[keep]
+        if adaptive:
+            scales[keep] = trial_scales[keep]
+            crossover_rates[keep] = trial_rates[keep]
 
 
 def random_search(evaluator, rng, population, *, initial=None):

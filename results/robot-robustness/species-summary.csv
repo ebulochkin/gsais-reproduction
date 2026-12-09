@@ -1,0 +1,7 @@
+domain,case,dimension,method,trials,median_generations,median_share_evals_multi_species
+robot,island,5,gsais,25,95.0,0.9484848484848485
+robot,island,5,no_interaction,25,101.0,0.9806060606060606
+robot,slalom,7,gsais,25,89.0,0.9618181818181818
+robot,slalom,7,no_interaction,25,97.0,0.9907070707070708
+robot,gates,9,gsais,25,75.0,0.963030303030303
+robot,gates,9,no_interaction,25,86.0,0.961919191919192

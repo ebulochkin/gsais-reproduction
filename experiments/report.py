@@ -311,6 +311,50 @@ def robot_figure(groups, output):
     plt.close(figure)
 
 
+def robot_robustness_figure(groups, tests, output):
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
+    from matplotlib.ticker import MaxNLocator
+
+    from gsais.robot import CASES
+
+    outcomes = {"wins": ("GSAIS лучше", COLORS["gsais"]), "ties": ("Ничья", "#b8c2c7"),
+                "losses": ("Вариант лучше", COLORS["ga"])}
+    tests_by_case = {(row["case"], row["comparison"]): row for row in tests if row["domain"] == "robot"}
+    methods = ABLATION[1:]
+    positions = np.arange(len(methods))
+    figure, axes = plt.subplots(1, len(CASES), figsize=(12.2, 4.25), sharey=True)
+    for axis, (case, problem) in zip(axes, CASES.items()):
+        dimension = len(problem.bounds)
+        control = groups[("robot", case, dimension, "gsais")]
+        control_feasible = sum(row["feasible"] == "1" for row in control)
+        left = np.zeros(len(methods), dtype=int)
+        for field, (_, color) in outcomes.items():
+            counts = np.array([tests_by_case[case, method][field] for method in methods])
+            axis.barh(positions, counts, left=left, color=color, height=0.56)
+            left += counts
+        for position, method in zip(positions, methods):
+            rows = groups[("robot", case, dimension, method)]
+            feasible = sum(row["feasible"] == "1" for row in rows)
+            star = "*" if tests_by_case[case, method]["p_holm"] < 0.05 else ""
+            axis.text(1.02, position, f"{feasible}/{len(rows)}{star}", va="center", fontsize=10,
+                      transform=axis.get_yaxis_transform())
+        axis.set(xlim=(0, len(control)), xlabel="Парные сравнения",
+                 title=f"{NAMES[case]} · GSAIS {control_feasible}/{len(control)}")
+        axis.xaxis.set_major_locator(MaxNLocator(nbins=5, integer=True))
+        axis.grid(axis="x", alpha=0.20)
+        axis.set_axisbelow(True)
+    axes[0].set_yticks(positions, labels=[DISPLAY[method] for method in methods])
+    axes[0].invert_yaxis()
+    figure.legend(handles=[Patch(color=color, label=label) for label, color in outcomes.values()],
+                  loc="lower center", bbox_to_anchor=(0.5, 0.075), frameon=False, ncol=3)
+    figure.text(0.5, 0.025, "Справа — допустимые пути. Звёздочка означает p < 0,05 для штрафного критерия после поправки Холма.",
+                ha="center", color="#4a575d", fontsize=10)
+    figure.subplots_adjust(left=0.21, right=0.93, bottom=0.26, top=0.88, wspace=0.55)
+    _save(figure, output)
+    plt.close(figure)
+
+
 def diagnostics_summary_and_figure(diagnostics, runs, output):
     import matplotlib.pyplot as plt
     from matplotlib.ticker import MaxNLocator
@@ -393,11 +437,15 @@ def report(args):
     })
     if any(key[0] == "benchmark" and key[3] == "ga" for key in groups):
         convergence_figure(traces, groups, args.assets / "benchmark-convergence.svg")
-    if any(key[3] in ABLATION[1:] for key in groups):
+    if any(key[0] == "benchmark" and key[3] in ABLATION[1:] for key in groups):
         ablation_figure(groups, args.assets / "ablation.svg")
-    if any(key[0] == "robot" for key in groups):
+    robot_robustness = any(key[0] == "robot" and key[3] == "no_speciation" for key in groups)
+    if robot_robustness:
+        robot_robustness_figure(groups, tests, args.assets / "robot-robustness.svg")
+    elif any(key[0] == "robot" for key in groups):
         robot_figure(groups, args.assets / "robot-paths.svg")
-    stats = diagnostics_summary_and_figure(diagnostics, groups, args.assets / "population-dynamics.svg")
+    dynamics_asset = "robot-species-dynamics.svg" if robot_robustness else "population-dynamics.svg"
+    stats = diagnostics_summary_and_figure(diagnostics, groups, args.assets / dynamics_asset)
     if stats:
         _write(args.results / "species-summary.csv", stats)
 

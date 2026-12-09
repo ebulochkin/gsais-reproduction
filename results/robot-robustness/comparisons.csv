@@ -1,0 +1,16 @@
+family,domain,case,dimension,control,comparison,wins,losses,ties,median_difference,p_exact,p_holm
+ablation,robot,island,5,gsais,no_interaction,12,13,0,9.41285285769311e-05,1.0,1.0
+ablation,robot,island,5,gsais,repulsion,13,12,0,-0.0007990071912171715,1.0,1.0
+ablation,robot,island,5,gsais,random_roles,11,14,0,0.00017998595283863494,0.6900379657745361,1.0
+ablation,robot,island,5,gsais,no_cross_species,9,16,0,0.001193294230207087,0.2295229434967041,1.0
+ablation,robot,island,5,gsais,no_speciation,7,18,0,0.0017581239169235374,0.043285250663757324,0.47613775730133057
+ablation,robot,slalom,7,gsais,no_interaction,6,19,0,0.38669689710123656,0.01463329792022705,0.19023287296295166
+ablation,robot,slalom,7,gsais,repulsion,9,16,0,0.013153124455575593,0.2295229434967041,1.0
+ablation,robot,slalom,7,gsais,random_roles,8,17,0,0.03064565186142154,0.10775214433670044,1.0
+ablation,robot,slalom,7,gsais,no_cross_species,6,19,0,0.09488529263598444,0.01463329792022705,0.19023287296295166
+ablation,robot,slalom,7,gsais,no_speciation,2,23,0,1.8722309696362966,1.9431114196777344e-05,0.0002720355987548828
+ablation,robot,gates,9,gsais,no_interaction,11,14,0,0.0019661103261032764,0.6900379657745361,1.0
+ablation,robot,gates,9,gsais,repulsion,13,12,0,-5.208934861400394e-05,1.0,1.0
+ablation,robot,gates,9,gsais,random_roles,12,13,0,0.00038166587966514953,1.0,1.0
+ablation,robot,gates,9,gsais,no_cross_species,11,14,0,0.002322632095818733,0.6900379657745361,1.0
+ablation,robot,gates,9,gsais,no_speciation,1,24,0,0.008438067722870812,1.5497207641601562e-06,2.3245811462402344e-05

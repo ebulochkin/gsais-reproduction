@@ -1,0 +1,12 @@
+field,value
+suite,robot-robustness
+repeats,25
+budget,10000
+population,100
+grid_levels,41 161 321
+master_seed,291025
+jobs,3
+python,3.12.3
+numpy,2.3.0
+machine,arm64
+system,Darwin
