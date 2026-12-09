@@ -1,0 +1,17 @@
+function_id,dimension,point_id,point_recipe,table11_literal,canonical_reference,public_octave
+F1,30,zero,x_j = 0 for all j,7.5,0,0.0
+F1,30,literal_minimum,x_j = -0.5 for all j,0.0,0,0.0
+F6,30,zero,x_j = 0 for all j,0.0,0.0,0.0
+F6,30,cancel_pair,"x_1 = 1, x_2 = -1, x_j = 0 for j >= 3",1.0,1.0,0.0
+F7,30,ones,x_j = 1 for all j,0.0,464.0,464.0
+F7,30,canonical_minimum,x_j = 2^(-1 + 2^(1-j)) for all j,461.4411644488284,2.5391460386801317e-30,2.5391460386801317e-30
+F10,30,shifted_minimum,x_j = 100 for all j,0.0,0.0,70.99422102512148
+F10,30,cancel_pair,"x_1 = 101, x_2 = 99, x_j = 100 for j >= 3",0.5897380911762422,0.5897380911762422,70.30964282483784
+F1,100,zero,x_j = 0 for all j,25.0,0,0.0
+F1,100,literal_minimum,x_j = -0.5 for all j,0.0,0,0.0
+F6,100,zero,x_j = 0 for all j,0.0,0.0,0.0
+F6,100,cancel_pair,"x_1 = 1, x_2 = -1, x_j = 0 for j >= 3",1.0,1.0,0.0
+F7,100,ones,x_j = 1 for all j,0.0,5049.0,5049.0
+F7,100,canonical_minimum,x_j = 2^(-1 + 2^(1-j)) for all j,5046.4411644075135,9.564938475804768e-30,9.564938475804768e-30
+F10,100,shifted_minimum,x_j = 100 for all j,0.0,0.0,243.46441844127347
+F10,100,cancel_pair,"x_1 = 101, x_2 = 99, x_j = 100 for j >= 3",0.5897380911762422,0.5897380911762422,242.77984024098984

@@ -41,6 +41,25 @@ def verify_checkout(checkout):
         raise ValueError(f"expected unmodified author sources at {AUTHOR_REVISION}")
 
 
+def octave_environment(octave, checkout, stats, work):
+    source = (stats / "silhouette.m").read_text()
+    default_plot = "DisplayPlot = true;"
+    if "DoNotPlot" not in source or source.count(default_plot) != 1:
+        raise ValueError("use octave-statistics release 1.8.3")
+    empty = work / "empty"
+    empty.mkdir()
+    # With one output, MATLAB returns the values without creating a plot.
+    (work / "silhouette.m").write_text(source.replace(default_plot, "DisplayPlot = (nargout == 0);"))
+    prefix = str(octave.parent.parent)
+    environment = dict(
+        os.environ, OCTAVE_HOME=prefix, OCTAVE_EXEC_HOME=prefix,
+        OCTAVE_IMAGE_PATH=str(empty), OCTAVE_PATH=str(empty), OPENBLAS_NUM_THREADS="1",
+        OMP_NUM_THREADS="1", GSAIS_AUTHOR_CHECKOUT=str(checkout.resolve()),
+        GSAIS_STATISTICS_PATH=str(stats), GSAIS_SILHOUETTE_PATH=str(work),
+    )
+    return environment, empty
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--octave", type=Path, required=True, help="path to octave-cli")
@@ -61,24 +80,9 @@ def main():
 
     octave = args.octave.resolve(strict=True)
     stats = args.statistics.resolve(strict=True)
-    source = (stats / "silhouette.m").read_text()
-    default_plot = "DisplayPlot = true;"
-    if "DoNotPlot" not in source or source.count(default_plot) != 1:
-        raise ValueError("use octave-statistics release 1.8.3")
     cases = list(product(args.functions, args.dimensions, range(args.repeats)))
     with TemporaryDirectory(prefix="gsais-author-") as directory:
-        work = Path(directory)
-        empty = work / "empty"
-        empty.mkdir()
-        # With one output, MATLAB returns the values without creating a plot.
-        (work / "silhouette.m").write_text(source.replace(default_plot, "DisplayPlot = (nargout == 0);"))
-        prefix = str(octave.parent.parent)
-        environment = dict(
-            os.environ, OCTAVE_HOME=prefix, OCTAVE_EXEC_HOME=prefix,
-            OCTAVE_IMAGE_PATH=str(empty), OCTAVE_PATH=str(empty), OPENBLAS_NUM_THREADS="1",
-            OMP_NUM_THREADS="1", GSAIS_AUTHOR_CHECKOUT=str(args.checkout.resolve()),
-            GSAIS_STATISTICS_PATH=str(stats), GSAIS_SILHOUETTE_PATH=str(work),
-        )
+        environment, empty = octave_environment(octave, args.checkout, stats, Path(directory))
         with ThreadPoolExecutor(max_workers=args.jobs) as executor:
             runs = executor.map(lambda case: run_case(case, args.seconds, octave, environment, empty), cases)
             rows = []
