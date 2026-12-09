@@ -425,6 +425,83 @@
     </div>
     <footer class="sources"><a href="../results/robot-ablation/summary.csv">Разброс и время</a><a href="../results/robot-ablation/comparisons.csv">Парные сравнения</a><a href="../results/robot-ablation/corridors.csv">Частоты обходов</a></footer>
   </section>
+  <section class="slide" id="appendix-radius" aria-labelledby="title-appendix-radius">
+    <header><p class="kicker">Дополнительные эксперименты</p><h2 id="title-appendix-radius">Радиус определяет, появятся ли виды</h2></header>
+    <div class="body">
+      <figure class="plot"><img src="assets/radius-sensitivity.svg" alt="Доля шума на равномерном старте, доля вычислений при нескольких видах и финальные ошибки для четырёх радиусов."></figure>
+      <p class="small quiet">Слева сверху геометрия старта. Справа сверху доля оценок после старта при нескольких видах. Снизу медианы и квартильный разброс по 20 запускам.</p>
+    </div>
+    <footer class="sources"><a href="../results/extended/radius/summary.csv">Сводка и метрики включения</a><a href="https://users.informatik.uni-halle.de/~hinnebur/PS_Files/icdt2001b.pdf">Aggarwal et al., концентрация расстояний</a></footer>
+  </section>
+  <section class="slide" id="appendix-adaptive" aria-labelledby="title-appendix-adaptive">
+    <header><p class="kicker">Дополнительные эксперименты</p><h2 id="title-appendix-adaptive">Сравнение с самоадаптивным jDE</h2></header>
+    <div class="body">
+      <figure class="plot"><img src="assets/adaptive-de.svg" alt="Медианные ошибки GSAIS, DE и jDE относительно GA для восьми тестовых постановок."></figure>
+      <p class="small quiet">Слева от нуля ошибка ниже, чем у GA. По 25 запусков и 10&nbsp;000 оценок на метод. В jDE значения F и CR наследуются при принятии потомка.</p>
+    </div>
+    <footer class="sources"><a href="../results/extended/adaptive/summary.csv">Исходные масштабы ошибок</a><a href="../results/extended/adaptive/comparisons.csv">Парные сравнения</a><a href="https://doi.org/10.1109/TEVC.2006.872133">Brest et al., jDE</a></footer>
+  </section>
+  <section class="slide" id="appendix-offset" aria-labelledby="title-appendix-offset">
+    <header><p class="kicker">Дополнительные эксперименты</p><h2 id="title-appendix-offset">Та же задача после сдвига стоимости</h2></header>
+    <div class="body">
+      <p>На «Слаломе» заменяем <i>f</i> на <i>f</i> + <i>b</i>. Порядок путей и оптимум сохраняются. Оценку качества возвращаем на исходную шкалу.</p>
+      <!-- BEGIN offset-table -->
+      <div class="table-scroll"><table class="table-tight table-compact">
+        <thead><tr><th scope="col">Добавка b к стоимости</th><th scope="col" class="num">GSAIS</th><th scope="col" class="num">ГА</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0</th><td class="num">11,422 м<br>25/25</td><td class="num">11,453 м<br>25/25</td></tr>
+          <tr><th scope="row">10</th><td class="num">11,475 м<br>25/25</td><td class="num">11,453 м<br>25/25</td></tr>
+          <tr><th scope="row">100</th><td class="num">11,525 м<br>25/25</td><td class="num">11,453 м<br>25/25</td></tr>
+        </tbody>
+      </table></div>
+      <!-- END offset-table -->
+      <p class="small quiet">В каждой ячейке медианная длина по допустимым путям и число допустимых запусков. В GSAIS сдвиг меняет обратные веса видов.</p>
+    </div>
+    <footer class="sources"><a href="../results/extended/offset/runs.csv">Пути и оценки</a><a href="../results/extended/offset/comparisons.csv">Парные сравнения</a></footer>
+  </section>
+  <section class="slide" id="appendix-robot-robustness" aria-labelledby="title-robot-robustness">
+    <header><p class="kicker">Дополнительные эксперименты</p><h2 id="title-robot-robustness">Анализ компонентов на трёх картах</h2></header>
+    <div class="body">
+      <figure class="plot"><img src="assets/robot-robustness.svg" alt="Парные победы вариантов GSAIS и число допустимых путей на трёх картах."></figure>
+      <p class="small quiet">После поправки Холма на 15 сравнений вариант с одним видом лучше полной версии на «Слаломе» и «Воротах». Это совместное выключение нескольких механизмов.</p>
+    </div>
+    <footer class="sources"><a href="../results/robot-robustness/comparisons.csv">Парные сравнения и поправка Холма</a><a href="../results/robot-robustness/grid-refinement.csv">Сгущение графовой сетки</a></footer>
+  </section>
+  <section class="slide" id="appendix-objectives" aria-labelledby="title-appendix-objectives">
+    <header><p class="kicker">Проверка воспроизведения</p><h2 id="title-appendix-objectives">Одинаковое имя, разные функции</h2></header>
+    <div class="body">
+      <!-- BEGIN objectives-table -->
+      <div class="table-scroll"><table class="table-tight table-compact">
+        <thead><tr><th scope="col">Функция и точка</th><th scope="col" class="num">Таблица 11</th><th scope="col" class="num">Каноническая формула</th><th scope="col" class="num">MATLAB-архив</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">F1 · все 0</th><td class="num">25</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><th scope="row">F6 · 1, −1, далее 0</th><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+          <tr><th scope="row">F7 · все 1</th><td class="num">0</td><td class="num">5,05 × 10<sup>3</sup></td><td class="num">5,05 × 10<sup>3</sup></td></tr>
+          <tr><th scope="row">F10 · все 100</th><td class="num">0</td><td class="num">0</td><td class="num">243</td></tr>
+        </tbody>
+      </table></div>
+      <!-- END objectives-table -->
+      <p class="small quiet">Показаны значения при d = 100. На F6 в MATLAB возводится в квадрат только полная сумма. Поэтому вместо единственной точки получается целая гиперплоскость минимумов.</p>
+    </div>
+    <footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=23">Таблица 11 статьи</a><a href="../results/author-objectives.csv">Проверенные значения</a></footer>
+  </section>
+  <section class="slide" id="appendix-runtime" aria-labelledby="title-appendix-runtime">
+    <header><p class="kicker">Проверка воспроизведения</p><h2 id="title-appendix-runtime">Десять секунд дают разное число оценок</h2></header>
+    <div class="body">
+      <!-- BEGIN runtime-table -->
+      <div class="table-scroll"><table class="table-tight table-compact">
+        <thead><tr><th scope="col">Функция</th><th scope="col" class="num">Оценок за 10 с</th><th scope="col" class="num">Оценок за 25 с</th><th scope="col" class="num">Ошибка за 10 с</th><th scope="col" class="num">Ошибка за 25 с</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">F2, d = 100</th><td class="num">6809</td><td class="num">14057</td><td class="num">335</td><td class="num">3,22</td></tr>
+          <tr><th scope="row">F9, d = 100</th><td class="num">5718</td><td class="num">12894</td><td class="num">3,95 × 10<sup>5</sup></td><td class="num">2,44 × 10<sup>3</sup></td></tr>
+        </tbody>
+      </table></div>
+      <!-- END runtime-table -->
+      <p>В локальном Octave добавлен счётчик вызовов Cost. При большем лимите времени в трёх парных стартах улучшились F2 и F9. Увеличение лимита также меняет расписание мутации.</p>
+      <p class="small quiet">В таблице локальные медианы. В статье за 10 секунд указаны средние 188&nbsp;436 оценок на F2 и 197&nbsp;246 на F9 в другой среде.</p>
+    </div>
+    <footer class="sources"><a href="../results/author-runtime.csv">Инструментированные прогоны</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=16">Таблица 7 статьи</a></footer>
+  </section>
 </main>
 <nav class="controls" aria-label="Управление презентацией" hidden>
   <button type="button" id="previous" aria-label="Предыдущий слайд" title="Предыдущий слайд (←)">←</button>

@@ -4,6 +4,7 @@ import csv
 from html import escape
 from pathlib import Path
 import re
+from statistics import median
 
 
 HERE = Path(__file__).resolve().parent
@@ -103,6 +104,49 @@ def slalom_table():
     return table(["Вариант", "Допустимы", "Длина, м", "Обход ↑↓↑"], rows)
 
 
+def offset_table():
+    summary = {(r["method"], float(r["parameter"])): r
+               for r in read(RESULTS / "extended/offset/summary.csv")}
+    rows = []
+    for offset in sorted({offset for _, offset in summary}):
+        cells = []
+        for method in ("gsais", "ga"):
+            record = summary[method, offset]
+            length = record["median_feasible_length"]
+            value = number(length, 3) if length else "—"
+            cells.append(f'{value} м<br>{record["valid_paths"]}/{record["repeats"]}')
+        rows.append([number(offset), *cells])
+    return table(["Добавка b к стоимости", "GSAIS", "ГА"], rows)
+
+
+def objectives_table():
+    points = {"F1": ("zero", "все 0"), "F6": ("cancel_pair", "1, −1, далее 0"),
+              "F7": ("ones", "все 1"), "F10": ("shifted_minimum", "все 100")}
+    records = {(r["function_id"], r["point_id"]): r
+               for r in read(RESULTS / "author-objectives.csv") if r["dimension"] == "100"}
+    rows = []
+    for function, (point_id, description) in points.items():
+        record = records[function, point_id]
+        columns = ("table11_literal", "canonical_reference", "public_octave")
+        rows.append([f"{function} · {description}", *(number(record[c]) for c in columns)])
+    return table(["Функция и точка", "Таблица 11", "Каноническая формула", "MATLAB-архив"], rows)
+
+
+def runtime_table():
+    data = [r for r in read(RESULTS / "author-runtime.csv") if r["stop"] == "seconds"]
+    rows = []
+    for function in (2, 9):
+        entries = [r for r in data if int(r["function_id"]) == function]
+        calls, quality = [], []
+        for seconds in (10, 25):
+            batch = [r for r in entries if float(r["budget"]) == seconds]
+            calls.append(number(median(int(r["evaluations"]) for r in batch), 0))
+            quality.append(number(median(float(r["best_seen"]) for r in batch)))
+        rows.append([f"F{function}, d = 100", *calls, *quality])
+    return table(["Функция", "Оценок за 10 с", "Оценок за 25 с",
+                  "Ошибка за 10 с", "Ошибка за 25 с"], rows)
+
+
 def main():
     summary = keyed(read(RESULTS / "summary.csv"))
     tests = [r for r in read(RESULTS / "comparisons.csv") if r["family"] == "benchmark"]
@@ -133,6 +177,8 @@ def main():
     for marker, value in {
         "benchmark-table": benchmark_table(summary), "benchmark-finding": benchmark_finding,
         "robot-table": robot_table(summary), "slalom-table": slalom_table(), "slalom-finding": slalom_finding,
+        "offset-table": offset_table(), "objectives-table": objectives_table(),
+        "runtime-table": runtime_table(),
     }.items():
         html = update(html, marker, value)
     path.write_text(html, encoding="utf-8")
