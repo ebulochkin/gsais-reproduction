@@ -1,0 +1,9 @@
+case,dimension,method,signature,runs,median_length
+slalom,7,gsais,↑↑↑,12,13.286401081818944
+slalom,7,gsais,↑↓↑,11,11.422505268652637
+slalom,7,gsais,↑↓↓,2,14.31289201183115
+slalom,7,no_interaction,↑↑↑,3,13.28583822369361
+slalom,7,no_interaction,↑↓↑,22,11.418987280013214
+slalom,7,no_cross_species,↑↑↑,1,13.298937496329962
+slalom,7,no_cross_species,↑↓↑,22,11.406359032602658
+slalom,7,no_cross_species,↑↓↓,1,14.40504309926048

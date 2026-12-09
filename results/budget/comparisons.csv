@@ -1,0 +1,5 @@
+family,domain,case,dimension,control,comparison,wins,losses,ties,median_difference,p_exact,p_holm
+benchmark,benchmark,sphere,100,gsais,ga,0,10,0,112201.12484301813,0.001953125,0.0078125
+benchmark,benchmark,sphere,100,gsais,de,9,1,0,-37193.99121295179,0.021484375,0.021484375
+benchmark,benchmark,rosenbrock,100,gsais,ga,0,10,0,266822949.65873545,0.001953125,0.0078125
+benchmark,benchmark,rosenbrock,100,gsais,de,10,0,0,-513153127.2207377,0.001953125,0.0078125

@@ -1,0 +1,3 @@
+family,domain,case,dimension,control,comparison,wins,losses,ties,median_difference,p_exact,p_holm
+ablation,robot,slalom,7,gsais,no_interaction,6,19,0,0.38669689710123656,0.01463329792022705,0.0292665958404541
+ablation,robot,slalom,7,gsais,no_cross_species,6,19,0,0.09488529263598444,0.01463329792022705,0.0292665958404541

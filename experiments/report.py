@@ -105,6 +105,33 @@ def final_summary(groups):
     return summaries
 
 
+def corridor_summary(groups):
+    """Count sign signatures of feasible paths at the obstacle-center abscissae."""
+    from gsais.robot import CASES
+
+    summaries = []
+    for (domain, case, dimension, method), rows in groups.items():
+        if domain != "robot" or case not in ("island", "slalom"):
+            continue
+        problem = CASES[case]
+        obstacle_x, obstacle_y, _ = np.asarray(problem.obstacles).T
+        lengths = defaultdict(list)
+        for row in rows:
+            if row["feasible"] != "1":
+                continue
+            path = problem.waypoints(np.fromstring(row["waypoint_y"], sep=" "))
+            above = np.interp(obstacle_x, path[:, 0], path[:, 1]) > obstacle_y
+            signature = "".join("↑" if flag else "↓" for flag in above)
+            lengths[signature].append(float(row["length"]))
+        for signature, values in sorted(lengths.items()):
+            summaries.append({
+                "case": case, "dimension": dimension, "method": method,
+                "signature": signature, "runs": len(values),
+                "median_length": np.median(values),
+            })
+    return summaries
+
+
 def sign_test(differences):
     """Two-sided exact test, conditional on the number of non-ties."""
     wins = int(np.count_nonzero(differences < 0))
@@ -151,6 +178,8 @@ def comparisons(groups):
 
 def _save(figure, path):
     figure.savefig(path, facecolor="white", metadata={"Date": None})
+    lines = path.read_text(encoding="utf-8").splitlines()
+    path.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8")
 
 
 def _legend(figure, methods, *, y=0.01):
@@ -160,7 +189,7 @@ def _legend(figure, methods, *, y=0.01):
                     linestyle="--" if method == "grid" else "-",
                     label=DISPLAY[method]) for method in methods]
     figure.legend(handles=items, loc="lower center", bbox_to_anchor=(0.5, y),
-                  frameon=False, ncol=len(items), fontsize=10)
+                  frameon=False, ncol=len(items), fontsize=11)
 
 
 def _error_floor(values):
@@ -284,12 +313,14 @@ def robot_figure(groups, output):
 
 def diagnostics_summary_and_figure(diagnostics, runs, output):
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import MaxNLocator
 
     diagnostic_groups = _groups(diagnostics)
     panels = [key for key in diagnostic_groups if key[-1] == "gsais"]
     if not panels:
         return []
-    figure, axes = plt.subplots(2, len(panels), figsize=(11.5, 4.25), squeeze=False)
+    figure, axes = plt.subplots(2, len(panels), figsize=(11.5, 4.25), squeeze=False,
+                                sharey="row")
     summaries = []
     for (domain, case, dimension, method), group in diagnostic_groups.items():
         by_trial = defaultdict(list)
@@ -326,8 +357,10 @@ def diagnostics_summary_and_figure(diagnostics, runs, output):
             axis.grid(axis="y", alpha=0.18)
             if column == 0:
                 axis.set_ylabel(label)
-        axes[1, column].set_ylim(-0.02, 1.02)
         axes[1, column].set_xlabel("Оценки f, тыс.")
+    axes[0, 0].set_ylim(bottom=-0.35)
+    axes[0, 0].yaxis.set_major_locator(MaxNLocator(nbins=4, integer=True))
+    axes[1, 0].set_ylim(-0.02, 1.02)
     figure.subplots_adjust(left=0.08, right=0.98, bottom=0.14, top=0.93, wspace=0.3, hspace=0.31)
     _save(figure, output)
     plt.close(figure)
@@ -342,6 +375,9 @@ def report(args):
     tests = comparisons(groups)
     if tests:
         _write(args.results / "comparisons.csv", tests)
+    corridors = corridor_summary(groups)
+    if corridors:
+        _write(args.results / "corridors.csv", corridors)
     if args.tables_only:
         return
 
@@ -350,7 +386,8 @@ def report(args):
 
     matplotlib.use("Agg")
     matplotlib.rcParams.update({
-        "font.family": "DejaVu Sans", "font.size": 10, "svg.fonttype": "none",
+        "font.family": ["Arial", "DejaVu Sans", "sans-serif"], "font.size": 11,
+        "svg.fonttype": "none",
         "svg.hashsalt": "gsais", "axes.spines.top": False, "axes.spines.right": False,
         "axes.labelcolor": "#202833", "text.color": "#202833",
     })

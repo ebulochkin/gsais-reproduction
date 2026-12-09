@@ -1,0 +1,12 @@
+field,value
+suite,budget
+repeats,10
+budget,50000
+population,100
+grid_levels,161
+master_seed,291025
+jobs,3
+python,3.12.3
+numpy,2.3.0
+machine,arm64
+system,Darwin

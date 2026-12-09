@@ -1,0 +1,6 @@
+domain,case,dimension,method,trials,median_generations,median_share_evals_multi_species
+benchmark,sphere,100,gsais,25,211.0,0.0
+benchmark,sphere,100,no_interaction,25,211.0,0.0
+benchmark,rastrigin,100,gsais,25,216.0,0.0
+benchmark,rastrigin,100,no_interaction,25,216.0,0.0
+robot,slalom,7,gsais,25,89.0,0.9618181818181818

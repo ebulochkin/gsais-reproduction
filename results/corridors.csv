@@ -1,0 +1,16 @@
+case,dimension,method,signature,runs,median_length
+island,5,gsais,↓,25,11.214326794876193
+island,5,ga,↑,4,11.473724235522798
+island,5,ga,↓,21,11.213947953073442
+island,5,de,↓,25,11.216808758267609
+island,5,uniform,↑,3,11.85882114451343
+island,5,uniform,↓,22,11.687942516639556
+slalom,7,gsais,↑↑↑,12,13.286401081818944
+slalom,7,gsais,↑↓↑,11,11.422505268652637
+slalom,7,gsais,↑↓↓,2,14.31289201183115
+slalom,7,ga,↑↓↑,25,11.4604700806428
+slalom,7,de,↑↑↑,24,13.381005392128653
+slalom,7,de,↑↓↓,1,14.356667573957765
+slalom,7,uniform,↑↓↑,2,17.192920349231283
+island,5,grid,↓,1,11.214008297234347
+slalom,7,grid,↑↓↑,1,11.392695988832374
