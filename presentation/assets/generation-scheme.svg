@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="292" viewBox="0 0 1150 292" role="img">
+ <title>Видообразование, пересчёт квот, потомки и отбор нового поколения</title>
+ <defs><marker id="a" markerWidth="10" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 9 4.5 0 9" fill="#526772"/></marker></defs>
+ <g fill="none" stroke="#526772" stroke-width="2.4" marker-end="url(#a)">
+  <path d="M244 112H310"/><path d="M526 112H590"/><path d="M821 112H888"/>
+  <path d="M1009 173V226H140V172"/>
+ </g>
+ <g fill="#e8f1ee" stroke="#b6ceca" stroke-width="2">
+  <rect x="40" y="52" width="204" height="120"/><rect x="310" y="52" width="216" height="120"/>
+  <rect x="590" y="52" width="231" height="120"/><rect x="888" y="52" width="222" height="120"/>
+ </g>
+ <g text-anchor="middle" fill="#172936" font-family="Helvetica,Arial,sans-serif">
+  <g font-size="25" font-weight="700">
+   <text x="142" y="96">DBSCAN</text><text x="418" y="96">Квоты видов</text><text x="706" y="96">Потомки</text><text x="999" y="96">Отбор</text>
+  </g>
+  <g font-size="18" fill="#465862">
+   <text x="142" y="130">виды и шум</text><text x="418" y="130">среднее f, роли, центры</text>
+   <text x="706" y="130">скрещивание, мутация</text><text x="999" y="130">сравнение по f</text>
+   <text x="575" y="263">Кластеры пересчитываются на следующем поколении</text>
+  </g>
+ </g>
+</svg>

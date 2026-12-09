@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="675" height="350" viewBox="0 0 675 350" role="img">
+ <title>Геометрическая модель ломаного пути с точной проверкой расстояния до круга</title>
+ <g stroke="#b3c2c2" stroke-width="1.5" stroke-dasharray="5 6">
+  <path d="M153 56V290 M276 56V290 M399 56V290 M522 56V290"/>
+ </g>
+ <path d="M36 60V289H638" fill="none" stroke="#60717a" stroke-width="2"/>
+ <circle cx="328" cy="199" r="53" fill="#efddd1" stroke="#984821" stroke-width="2"/>
+ <circle cx="328" cy="199" r="73" fill="none" stroke="#984821" stroke-width="2" stroke-dasharray="5 6"/>
+ <path d="M64 207 153 171 276 106 399 112 522 164 618 212" fill="none" stroke="#006a67" stroke-width="4"/>
+ <path d="M328 199 332.4 108.8" fill="none" stroke="#984821" stroke-width="2"/>
+ <g fill="#006a67">
+  <circle cx="64" cy="207" r="6"/><circle cx="153" cy="171" r="7"/><circle cx="276" cy="106" r="7"/><circle cx="399" cy="112" r="7"/><circle cx="522" cy="164" r="7"/><circle cx="618" cy="212" r="6"/>
+ </g>
+ <g fill="#172936" font-family="Helvetica,Arial,sans-serif" font-size="21">
+  <text x="47" y="239">старт</text><text x="575" y="248">финиш</text>
+  <text x="348" y="153" fill="#984821">dist</text><text x="321" y="207" fill="#984821">c</text>
+  <text x="131" y="319" fill="#465862">x₁</text><text x="254" y="319" fill="#465862">x₂</text>
+  <text x="381" y="319" fill="#465862">x₃</text><text x="503" y="319" fill="#465862">x₄</text>
+ </g>
+</svg>

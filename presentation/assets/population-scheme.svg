@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="355" viewBox="0 0 700 355" role="img">
+ <title>Две компоненты плотности и один шумовой объект</title>
+ <path d="M52 24V292H664" fill="none" stroke="#60717a" stroke-width="2"/>
+ <g stroke="#c9d2cf" stroke-width="1">
+ <path d="M52 238H660 M52 184H660 M52 130H660 M52 76H660 M155 24V292 M258 24V292 M361 24V292 M464 24V292 M567 24V292" />
+ </g>
+ <g fill="#006a67">
+  <circle cx="135" cy="180" r="7"/><circle cx="172" cy="159" r="7"/><circle cx="208" cy="185" r="7"/><circle cx="184" cy="213" r="7"/><circle cx="228" cy="220" r="7"/><circle cx="151" cy="227" r="7"/>
+ </g>
+ <g fill="none" stroke="#006a67" stroke-width="2" opacity=".8">
+  <path d="M135 180 172 159 208 185 184 213 228 220 M184 213l-33 14"/>
+  <circle cx="208" cy="185" r="46" stroke-dasharray="6 6"/>
+ </g>
+ <g fill="#984821">
+  <rect x="434" y="85" width="15" height="15"/><rect x="473" y="65" width="15" height="15"/><rect x="475" y="106" width="15" height="15"/><rect x="505" y="132" width="15" height="15"/><rect x="450" y="136" width="15" height="15"/>
+ </g>
+ <path d="M443 92 481 72 482 113 513 140 M482 113l-24 30" fill="none" stroke="#984821" stroke-width="2" opacity=".8"/>
+ <path d="M583 226l10 10-10 10-10-10z" fill="#465862"/>
+ <g fill="#172936" font-family="Helvetica,Arial,sans-serif" font-size="21">
+  <text x="18" y="42">x₂</text><text x="637" y="324">x₁</text>
+  <text x="111" y="125" fill="#006a67">вид 1</text><text x="511" y="77" fill="#984821">вид 2</text>
+  <text x="561" y="270">шум</text><text x="246" y="148" fill="#006a67">ε</text>
+ </g>
+</svg>

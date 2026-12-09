@@ -11,6 +11,7 @@ python -m pip install -e '.[plots]'
 python -m unittest discover -s tests -v
 python experiments/run.py --output results
 python experiments/report.py
+python presentation/update_tables.py
 ```
 
 Запуск без установки при уже доступных NumPy и Matplotlib возможен с `PYTHONPATH=src` перед каждой командой Python. Для точного повторения используйте версии из [протокола](results/protocol.csv). Основной набор сохранён после запуска с `--jobs 4`. Время прогона зависит от нагрузки, поэтому измерения для сравнения производительности лучше повторить последовательно.
@@ -22,6 +23,7 @@ python experiments/run.py --suite budget --budget 50000 --repeats 10 --jobs 3 --
 python experiments/report.py --results results/budget --tables-only
 python experiments/run.py --suite robot-ablation --jobs 2 --output results/robot-ablation
 python experiments/report.py --results results/robot-ablation --tables-only
+python presentation/update_tables.py
 ```
 
 Откройте [presentation/index.html](presentation/index.html) в браузере. Формулы, графики и управление слайдами работают с локального файла. Для оптимизации собственной функции достаточно NumPy.
