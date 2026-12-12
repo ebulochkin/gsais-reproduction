@@ -11,7 +11,7 @@
  </g>
  <g text-anchor="middle" fill="#172936" font-family="Helvetica,Arial,sans-serif">
   <g font-size="25" font-weight="700">
-   <text x="142" y="96">DBSCAN</text><text x="418" y="96">Квоты видов</text><text x="706" y="96">Потомки</text><text x="999" y="96">Отбор</text>
+   <text x="142" y="96">1. DBSCAN</text><text x="418" y="96">2. Доли видов</text><text x="706" y="96">3. Потомки</text><text x="999" y="96">4. Отбор</text>
   </g>
   <g font-size="18" fill="#465862">
    <text x="142" y="130">виды и шум</text><text x="418" y="130">среднее f, роли, центры</text>
