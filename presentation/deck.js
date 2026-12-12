@@ -3,6 +3,7 @@
 const root = document.documentElement;
 const deck = document.querySelector(".deck");
 const slides = Array.from(deck.querySelectorAll(".slide"));
+const mainCount = slides.filter(s => !s.hasAttribute("data-appendix")).length;
 const controls = document.querySelector(".controls");
 const counter = document.querySelector(".counter");
 const status = document.querySelector(".status");
@@ -14,7 +15,7 @@ const menuItems = slides.map((slide, index) => {
   const item = document.createElement("li");
   const link = document.createElement("a");
   link.href = '#' + slide.id;
-  link.textContent = slide.querySelector("h1, h2").textContent;
+  link.textContent = (slide.hasAttribute("data-appendix") ? "Приложение · " : "") + slide.querySelector("h1, h2").textContent;
   link.addEventListener("click", event => {
     event.preventDefault();
     menu.close();
@@ -35,10 +36,10 @@ function show(index, updateHash) {
     else link.removeAttribute("aria-current");
   });
   const active = slides[current];
-  counter.textContent = (current + 1) + " / " + slides.length;
+  counter.textContent = current < mainCount ? (current + 1) + " / " + mainCount : "Доп. " + (current-mainCount+1) + " / " + (slides.length-mainCount);
   status.textContent = "Слайд " + counter.textContent + ". " + active.querySelector("h1, h2").textContent;
   previous.disabled = current === 0;
-  next.disabled = current === slides.length - 1;
+  next.disabled = current === slides.length - 1 || current === mainCount - 1;
   if (updateHash && location.hash !== '#' + active.id) {
     history.pushState({}, "", '#' + active.id);
   }
@@ -94,7 +95,7 @@ document.addEventListener("keydown", event => {
       (event.key === " " && event.target.closest("a, button"))) return;
   switch (event.key) {
     case "ArrowRight": case "PageDown": case " ":
-      show(current + 1, true);
+      if (current !== mainCount - 1) show(current + 1, true);
       break;
     case "ArrowLeft": case "PageUp":
       show(current - 1, true);
@@ -133,6 +134,12 @@ function showInteraction() {
   const a = 2 + ab * distanceWeight * 5;
   const b = 5 + ba * distanceWeight * 2;
   const shareA = b / (a + b);
+  const calc = document.querySelector('#interaction-calculation');
+  if (calc) {
+    const fmt = x => exampleNumber.format(Math.abs(x));
+    const expr = (base,coef,other,val) => `${base} ${coef<0?'−':'+'} ${fmt(coef)} × ${exampleNumber.format(distanceWeight)} × ${other} ≈ ${exampleNumber.format(val)}`;
+    calc.textContent = `A: ${expr(2,ab,5,a)} · B: ${expr(5,ba,2,b)}`;
+  }
   for (const [label, cost, share] of [["a", a, shareA], ["b", b, 1 - shareA]]) {
     document.querySelector("#cost-" + label).value = exampleNumber.format(cost);
     document.querySelector("#share-" + label).value = examplePercent.format(share);
@@ -141,3 +148,57 @@ function showInteraction() {
 }
 mode.addEventListener("change", showInteraction);
 showInteraction();
+
+// Illustrative GA example, separate from the experimental implementation.
+const crossButton = document.querySelector('#ga-cross');
+const mutateButton = document.querySelector('#ga-mutate');
+if (crossButton && mutateButton) {
+  crossButton.addEventListener('click', () => {
+    document.querySelector('#ga-child').textContent = 'Потомок: (3, 5)';
+    document.querySelector('#ga-score').textContent = 'f = 0 — найден минимум.';
+    mutateButton.disabled = false;
+  });
+  mutateButton.addEventListener('click', () => {
+    document.querySelector('#ga-child').textContent = 'Мутация: (4, 5)';
+    document.querySelector('#ga-score').textContent = 'f = 1 — мутация может ухудшить решение.';
+  });
+}
+// Exact DBSCAN for the fixed illustrative 2D dataset (MinPts = 2).
+const dbSlider = document.querySelector('#db-alpha');
+if (dbSlider) {
+  const points = [[90,100],[120,78],[145,110],[105,135],[155,145],[188,98],[340,95],[375,80],[400,112],[360,145],[415,150],[445,100],[275,235],[520,235]];
+  const dist = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const distances = points.flatMap((a,i)=>points.slice(i+1).map(b=>dist(a,b))).sort((a,b)=>a-b);
+  const mid = Math.floor(distances.length/2);
+  const median = distances.length%2 ? distances[mid] : (distances[mid-1]+distances[mid])/2;
+  function updateDB() {
+    const alpha=Number(dbSlider.value), eps=alpha*median;
+    const neighbors=points.map(a=>points.map((b,j)=>dist(a,b)<=eps?j:-1).filter(j=>j>=0));
+    const labels=points.map(()=>-1); let count=0;
+    // With MinPts=2, all points with at least one other neighbor are core points.
+    for(let i=0;i<points.length;i++) if(labels[i]<0 && neighbors[i].length>=2){
+      const queue=[i]; labels[i]=count;
+      for(let k=0;k<queue.length;k++) for(const j of neighbors[queue[k]]) if(labels[j]<0){labels[j]=count;queue.push(j);}
+      count++;
+    }
+    const colors=['#006a67','#984821','#426ba0','#8564a0','#827328'];
+    const svg=document.querySelector('#db-demo');
+    svg.innerHTML=`<defs><clipPath id="db-clip"><rect width="580" height="300"/></clipPath></defs><g clip-path="url(#db-clip)"><circle cx="145" cy="110" r="${eps}" fill="#006a67" fill-opacity=".05" stroke="#006a67" stroke-dasharray="6 5"/>${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="7" fill="${labels[i]<0?'#929a9e':colors[labels[i]%colors.length]}" stroke="white" stroke-width="1.5"/>`).join('')}</g>`;
+    document.querySelector('#db-value').value=alpha.toFixed(2).replace('.',',');
+    document.querySelector('#db-status').textContent=`Видов: ${count} · шумовых точек: ${labels.filter(x=>x<0).length} · MinPts = 2. Серые точки — шум.`;
+  }
+  dbSlider.addEventListener('input',updateDB); updateDB();
+}
+
+// Step-by-step illustration; each stage is an illustrative population, not a recorded run.
+const landscapeNext = document.querySelector('#landscape-next');
+if (landscapeNext) {
+  let stage = 0;
+  const captions = ['Начало: особи разбросаны по области поиска.', 'Отбор: большинство особей оказалось справа.', 'Позднее: популяция сконцентрировалась у локального минимума.'];
+  landscapeNext.addEventListener('click', () => {
+    stage = (stage + 1) % captions.length;
+    document.querySelector('#landscape-stage').src = `assets/landscape-stage-${stage}.svg`;
+    document.querySelector('#landscape-caption').textContent = captions[stage];
+    landscapeNext.textContent = stage === 2 ? 'Сначала' : 'Следующий этап';
+  });
+}

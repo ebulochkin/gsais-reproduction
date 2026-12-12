@@ -365,3 +365,60 @@ table .soft-row { background: var(--soft); }
   .slide:last-child { break-after: auto; }
   .controls, .slide-menu, .demo-select, .status { display: none !important; }
 }
+
+/* Intro block: same palette as the original deck. */
+.intro-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.intro-steps article { padding:22px; background:var(--soft); border-top:3px solid var(--accent); min-height:220px; }
+.intro-steps article p + p {margin-top:12px;}
+.intro-button {font:inherit; font-size:19px; color:var(--accent); background:var(--canvas); border:1px solid var(--accent); padding:7px 10px; margin:12px 3px 8px 0; cursor:pointer;}
+.intro-button:disabled {opacity:.4; cursor:default;}
+#db-demo {background:#fff; border:1px solid var(--rule); border-radius:4px;}
+#db-alpha {accent-color:var(--accent); width:180px;}
+@media screen and (max-aspect-ratio:999/1000) {.intro-steps {grid-template-columns:1fr;} .intro-steps article {min-height:0;}}
+/* Compact, presentation-first refinements */
+.lead { font-size: 26px; font-weight: 600; }
+.metric-grid { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:16px; }
+.metric-grid article { background:var(--soft); border-top:3px solid var(--accent); padding:14px 20px; display:grid; gap:4px; }
+.metric-grid strong { font-size:42px; color:var(--accent); line-height:1; }
+.metric-grid span { font-size:19px; color:var(--muted); }
+.radius-bars { display:grid; gap:15px; }
+.radius-bars div { display:grid; grid-template-columns:80px 1fr; gap:4px 10px; font-size:23px; }
+.radius-bars span { text-align:right; font-variant-numeric:tabular-nums; }
+.radius-bars i { grid-column:1/-1; height:12px; background:var(--accent); min-width:4px; border-radius:2px; }
+#roles .body {gap:12px} #roles .stack {gap:11px} #roles .formula {font-size:27px}
+#roles .body .small {font-size:19px} #roles .lead {font-size:24px}
+#roles .callout {font-size:20px}
+#pseudocode .pseudocode {padding:16px 21px; font-size:22px;}
+#question figure img {max-height:390px}
+.conclusion-cards article {min-height:235px;}
+@media screen and (max-aspect-ratio:999/1000) {.metric-grid,.intro-steps{grid-template-columns:1fr!important}.conclusion-cards article{min-height:0}}
+/* Final editorial pass */
+.slide { position:relative; }
+.sources { position:relative; padding-right:115px; }
+.slide-number { position:absolute; right:0; top:8px; color:var(--accent); font-weight:700; font-size:17px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.cover header { margin-top:24px; align-self:start; max-width:1100px; }
+.cover header h1 { font-size:54px; line-height:1.07; text-wrap:balance; }
+.cover .body { padding-top:0; gap:13px; }
+.cover .paper-title { font-size:25px; max-width:1000px; }
+.cover .paper-year { font-size:19px; color:var(--muted); }
+.team { border-top:1px solid var(--rule); padding-top:15px; font-size:23px; line-height:1.45; }
+.team-label { display:block; font-size:17px; color:var(--accent); font-weight:700; margin-bottom:5px; }
+.stage-button { font-size:16px; padding:5px 8px; margin:4px 0 0; }
+#clusters .stack { gap:12px; }
+#clusters .body .small { font-size:19px; }
+.role-plot img { max-height:172px; }
+.role-plot figcaption { font-size:16px; margin-top:3px; }
+#roles .stack { gap:9px; }
+.calculation { font-variant-numeric:tabular-nums; border-top:1px solid var(--rule); padding-top:10px; }
+.win-summary { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+.win-summary div { display:grid; gap:6px; border-top:3px solid var(--accent); padding:22px; background:var(--soft); }
+.win-summary strong { font-size:82px; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; }
+.win-summary strong.warm { color:var(--warm); }
+.win-summary span { font-size:25px; color:var(--muted); }
+.win-track { display:flex; height:22px; border-radius:4px; overflow:hidden; background:var(--soft); }
+.win-track i { width:99.63636%; background:var(--accent); }
+.win-track b { flex:1; background:var(--warm); }
+@media screen and (max-aspect-ratio:999/1000) { .cover header h1 {font-size:clamp(31px,7vw,54px);} .team{font-size:18px;} .win-summary strong{font-size:55px;} .win-summary span{font-size:18px;} .win-summary{gap:12px;} .win-summary div{padding:12px;} }
+#pseudocode .flow-steps { display:grid; gap:9px; background:transparent; border:0; padding:0; counter-reset:step; }
+#pseudocode .flow-steps li { position:relative; margin:0; padding:12px 14px 12px 54px; background:var(--soft); border-left:3px solid var(--accent); counter-increment:step; }
+#pseudocode .flow-steps li::before { content:counter(step); position:absolute; left:15px; top:12px; width:25px; height:25px; display:grid; place-items:center; background:var(--accent); color:white; border-radius:50%; font-size:17px; font-weight:700; }
