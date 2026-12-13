@@ -27,6 +27,11 @@ const menuItems = slides.map((slide, index) => {
 });
 
 let current = 0;
+slides.forEach((slide, i) => {
+  const marker = slide.querySelector(".slide-number");
+  if (marker) marker.textContent = i < mainCount ? `${i+1}/${mainCount}`
+    : `Доп. ${i-mainCount+1}/${slides.length-mainCount}`;
+});
 
 function show(index, updateHash) {
   current = Math.max(0, Math.min(slides.length - 1, index));
@@ -39,7 +44,7 @@ function show(index, updateHash) {
   counter.textContent = current < mainCount ? (current + 1) + " / " + mainCount : "Доп. " + (current-mainCount+1) + " / " + (slides.length-mainCount);
   status.textContent = "Слайд " + counter.textContent + ". " + active.querySelector("h1, h2").textContent;
   previous.disabled = current === 0;
-  next.disabled = current === slides.length - 1 || current === mainCount - 1;
+  next.disabled = current === slides.length - 1;
   if (updateHash && location.hash !== '#' + active.id) {
     history.pushState({}, "", '#' + active.id);
   }
@@ -95,7 +100,7 @@ document.addEventListener("keydown", event => {
       (event.key === " " && event.target.closest("a, button"))) return;
   switch (event.key) {
     case "ArrowRight": case "PageDown": case " ":
-      if (current !== mainCount - 1) show(current + 1, true);
+      show(current + 1, true);
       break;
     case "ArrowLeft": case "PageUp":
       show(current - 1, true);
@@ -128,18 +133,20 @@ const exampleNumber = new Intl.NumberFormat("ru", { maximumFractionDigits: 2 });
 const examplePercent = new Intl.NumberFormat("ru", { style: "percent", maximumFractionDigits: 1 });
 
 function showInteraction() {
-  const coefficients = { none: [0, 0], repel: [.25, .25], roles: [-.33, .33] };
+  const coefficients = { none: [0, 0], repel: [.25, .25], roles: [-.33, .33], release: [.33, -.33] };
   const [ab, ba] = coefficients[mode.value];
-  const distanceWeight = Math.exp(-.6);
+  const distanceWeight = mode.value === "release" ? 1 : Math.exp(-.6);
   const a = 2 + ab * distanceWeight * 5;
   const b = 5 + ba * distanceWeight * 2;
   const shareA = b / (a + b);
-  const calc = document.querySelector('#interaction-calculation');
-  if (calc) {
-    const fmt = x => exampleNumber.format(Math.abs(x));
-    const expr = (base,coef,other,val) => `${base} ${coef<0?'−':'+'} ${fmt(coef)} × ${exampleNumber.format(distanceWeight)} × ${other} ≈ ${exampleNumber.format(val)}`;
-    calc.textContent = `A: ${expr(2,ab,5,a)} · B: ${expr(5,ba,2,b)}`;
-  }
+  const format = x => exampleNumber.format(Math.abs(x));
+  const expr = (base, coefficient, other, value) => {
+    if (!coefficient) return String(base);
+    const weight = distanceWeight === 1 ? "" : " × exp(−0,6)";
+    return `${base} ${coefficient < 0 ? '−' : '+'} ${format(coefficient)}${weight} × ${other} ≈ ${format(value)}`;
+  };
+  document.querySelector('#interaction-calculation').textContent =
+    `A: ${expr(2, ab, 5, a)}.    B: ${expr(5, ba, 2, b)}.`;
   for (const [label, cost, share] of [["a", a, shareA], ["b", b, 1 - shareA]]) {
     document.querySelector("#cost-" + label).value = exampleNumber.format(cost);
     document.querySelector("#share-" + label).value = examplePercent.format(share);
@@ -154,12 +161,12 @@ const crossButton = document.querySelector('#ga-cross');
 const mutateButton = document.querySelector('#ga-mutate');
 if (crossButton && mutateButton) {
   crossButton.addEventListener('click', () => {
-    document.querySelector('#ga-child').textContent = 'Потомок: (3, 5)';
+    document.querySelector('#ga-child').textContent = 'Потомок (3, 5)';
     document.querySelector('#ga-score').textContent = 'f = 0 — найден минимум.';
     mutateButton.disabled = false;
   });
   mutateButton.addEventListener('click', () => {
-    document.querySelector('#ga-child').textContent = 'Мутация: (4, 5)';
+    document.querySelector('#ga-child').textContent = 'После мутации (4, 5)';
     document.querySelector('#ga-score').textContent = 'f = 1 — мутация может ухудшить решение.';
   });
 }
