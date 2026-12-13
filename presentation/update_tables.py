@@ -181,8 +181,9 @@ def prior_results():
                   and r["first"] == "matlab" and r["second"] == "ga"]
     wins = sum(int(r["wins"]) for r in comparison)
     total = sum(int(r["trials"]) for r in comparison)
-    paired = (f'<p class="lead">Код авторов в Octave выиграл у нашего GA {wins} из {total} пар.</p>'
-              '<p class="small quiet">6 функций × 2 размерности × 12 общих стартов. Слева от единицы ошибка меньше, чем у GA.</p>')
+    paired = (f'<p class="small quiet">Слева от единицы ошибка ниже, чем у GA. '
+              f'Код авторов в Octave выиграл у GA {wins} из {total} пар. '
+              'Оранжевым показана первая реконструкция по формулам статьи.</p>')
     first = [r for r in read("comparisons.csv") if r["family"] == "benchmark" and r["comparison"] == "ga"]
     wins = sum(int(r["losses"]) for r in first)
     total = sum(int(r[k]) for r in first for k in ("wins", "losses", "ties"))
@@ -238,8 +239,9 @@ def main():
         raise ValueError("No paired Reference and Modified runs at 10,000 evaluations")
     mutation_wins = sum(int(r["wins"]) for r in mutation_pairs)
     mutation_total = sum(int(r[k]) for r in mutation_pairs for k in ("wins", "losses", "ties"))
-    mutation_result = ('При 10 000 оценок ошибка Reference ниже, чем у Modified, '
-                       f'<strong>в {mutation_wins} из {mutation_total} пар запусков</strong>.')
+    mutation_result = (f'В нашем эксперименте Reference дал меньшую ошибку, чем Modified, '
+                       f'<strong>в {mutation_wins} из {mutation_total} пар запусков</strong>. '
+                       'На каждый запуск мы дали 10 000 оценок функции.')
     single = count_improvements(tests, "ablation", "single")
     roles = count_improvements(tests, "ablation", "no_interaction")
     benchmark_result = (f'<p class="lead">При <i>d</i> = 30 и 100 у Reference {victories} побед из {pairs} пар против GA.</p>'

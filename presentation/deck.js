@@ -15,7 +15,7 @@ const questions = document.querySelector("#qa");
 const resume = document.querySelector("#resume");
 const sections = {
   start: "Поиск и виды",
-  interactions: "Математическая модель",
+  related: "Ниши и математическая модель",
   pseudocode: "Одно поколение и воспроизведение",
   "final-errors": "Эксперименты и абляции",
   robot: "Робот и выводы",
@@ -285,15 +285,13 @@ const crossButton = document.querySelector('#ga-cross');
 const mutateButton = document.querySelector('#ga-mutate');
 if (crossButton && mutateButton) {
   crossButton.addEventListener('click', () => {
-    document.querySelector('#ga-child').textContent = 'Потомок (3, 5)';
+    document.querySelector('#ga-child').textContent = 'Потомок: (3, 5)';
     document.querySelector('#ga-score').textContent = 'f = 0 — найден минимум.';
-    document.querySelector('#ga-lesson').textContent = 'От первого родителя взяли x = 3, от второго y = 5.';
     mutateButton.disabled = false;
   });
   mutateButton.addEventListener('click', () => {
-    document.querySelector('#ga-child').textContent = 'После мутации (4, 5)';
+    document.querySelector('#ga-child').textContent = 'Мутация: (4, 5)';
     document.querySelector('#ga-score').textContent = 'f = 1 — мутация может ухудшить решение.';
-    document.querySelector('#ga-lesson').textContent = 'Случайный шаг увёл потомка из минимума. Как сохранить лучший результат?';
   });
 }
 // Exact DBSCAN for the fixed illustrative 2D dataset (MinPts = 2).
@@ -418,7 +416,7 @@ function setupGeneration(slide) {
       ? 'У последней пары оцениваем обоих детей, в отбор берём первого.'
       : 'Число детей чётное. У каждой пары в отбор идут оба ребёнка.';
     return [
-      'Квота задаёт плановое число мест. Для A округляем 100 × ' + values.shareA + ' до ' + a + '.',
+      'Квота — число мест после отбора в группе. Для A округляем 100 × ' + values.shareA + ' до ' + a + '.',
       'Для B считаем так же. ' + b + ' × 0,75 = ' + format.format(0.75 * b) + ' → ' + cb + '.',
       'При этих настройках Reference пропускает мутации между скрещиванием и отбором.',
       'Резерв используем, только если осталось меньше двух групп и меньше 20 особей.',
@@ -452,6 +450,6 @@ walkthrough(document.querySelector('#paper-experiment'),
   [
     'За те же 10 секунд разные алгоритмы успевают проверить разное число решений.',
     'За те же 10 секунд GSAIS проверил примерно в пять раз меньше решений, чем ГА, и получил меньшую среднюю ошибку.',
-    'В парном сравнении мы дали каждому методу 10 000 оценок функции.'
+    'В своём эксперименте мы дали всем по 10 000 проверок. Как изменились результаты?'
   ]
 );

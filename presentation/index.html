@@ -12,36 +12,22 @@
 <body>
 <main class="deck">
 <section aria-labelledby="title-start" class="slide cover" id="start">
-<header><p class="kicker">НИС · ПМИ ФКН НИУ ВШЭ</p>
-<h1 id="title-start">Видообразование в генетическом поиске</h1></header>
+<header><p class="kicker">НИС · ПМИ ФКН НИУ ВШЭ</p><h1 id="title-start">Ни один вид не существует сам по себе: генетический алгоритм видообразования с межвидовым взаимодействием</h1></header>
 <div class="body">
-<div class="split cover-intro"><div class="stack">
-<p class="cover-question">Если короткий путь перекрыть, останется ли запасной?</p>
-<div class="paper-credit">
 <p class="paper-title" lang="en">No Species Is an Island, Entire of Itself: Genetic Speciation Algorithm with Interplay among Species</p>
-<p class="paper-authors">В. А. Громов, М. Сохраби, A. M. Fathollahi-Fard</p>
-<p class="paper-year">Статья принята в сентябре 2026 года. Выпуск IJE за май 2027 года.</p>
+<p class="paper-authors">GSAIS · В. А. Громов, М. Сохраби, A. M. Fathollahi-Fard</p>
+<p class="paper-year">International Journal of Engineering · 2027 (принята в 2026)</p><div class="team"><span class="team-label">Участники команды</span><p>Цымбал Даниил · Гринюк Илья · Островенко Егор</p><p>Закиров Тимур · Степанов Юрий</p></div>
 </div>
-</div><figure><img src="assets/talk-island.svg" alt="Два допустимых пути в обход одного диска. Нижний короче верхнего."/><figcaption>«Остров» · два запуска GSAIS до перекрытия</figcaption></figure></div>
-<div class="team"><span class="team-label">ПМИ · 3 курс</span>
-<p>Даниил Цымбал, Юрий Степанов, Илья Гринюк, Тимур Закиров, Егор Островенко</p></div>
-</div>
-<footer class="sources"><a href="https://doi.org/10.5829/ije.2027.40.05b.13">DOI 10.5829/ije.2027.40.05b.13</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf">IJE, 40(5), 1437–1460, май 2027</a><a href="../results/planning/runs.csv">Маршруты 0 и 7</a><span class="slide-number">1/29</span></footer>
+<footer class="sources"><a href="https://doi.org/10.5829/ije.2027.40.05b.13">DOI 10.5829/ije.2027.40.05b.13</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf">IJE, 40(5), 1437–1460, май 2027</a><span class="slide-number">1/29</span></footer>
 </section>
 
-<section aria-labelledby="title-ga-intro" class="slide" id="ga-intro"><header><p class="kicker">Задача поиска</p>
-<h2 id="title-ga-intro">Скрещивание и мутация на двух координатах</h2></header>
-<div class="body"><div class="formula center"><math display="block"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>y</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>→</mo><mi>min</mi></mrow></math></div><div class="intro-steps"><article><h3>Популяция</h3><p>(3, 4), (2, 5), (0, 0)</p>
-<p class="small quiet"><i>f</i> принимает значения 1, 1 и 34</p></article><article><h3>Отбор</h3><p>Выбираем две точки с наименьшим значением <i>f</i>.</p></article><article><h3>Потомки</h3><p id="ga-child">(3, 4) × (2, 5)</p>
-<button class="intro-button" id="ga-cross">Скрестить</button><button class="intro-button" disabled="" id="ga-mutate">Мутация</button><p aria-live="polite" class="small quiet" id="ga-score">Выберите действие.</p></article></div><p class="callout" id="ga-lesson">Какие координаты стоит взять от каждого родителя?</p></div>
-<footer class="sources"><span>Учебный пример покоординатного скрещивания</span><span class="slide-number">2/29</span></footer></section>
+<section aria-labelledby="title-ga-intro" class="slide" id="ga-intro"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-ga-intro">Как работает генетический алгоритм?</h2></header><div class="body"><div class="formula center"><math display="block"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>y</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>→</mo><mi>min</mi></mrow></math></div><div class="intro-steps"><article><h3>1 · Популяция</h3><p>Особи: (3, 4), (2, 5), (0, 0)</p><p class="small quiet">Значения целевой функции: 1, 1, 34</p></article><article><h3>2 · Отбор</h3><p>Выбираем особей с меньшими значениями f.</p></article><article><h3>3 · Потомки</h3><p id="ga-child">(3, 4) + (2, 5)</p><button class="intro-button" id="ga-cross">Скрестить</button><button class="intro-button" disabled="" id="ga-mutate">Мутация</button><p aria-live="polite" class="small quiet" id="ga-score">Выберите действие.</p></article></div><p class="callout">Цель примера — найти (3, 5), где f = 0. Повторяем отбор, скрещивание и мутацию.</p></div><footer class="sources"><span>Учебный пример: покоординатное скрещивание, не конкретный оператор GSAIS.</span><span class="slide-number">2/29</span></footer></section>
 
-<section aria-labelledby="title-question" class="slide" id="question"><header><p class="kicker">Задача поиска</p>
-<h2 id="title-question">Как популяция теряет второй минимум</h2></header>
-<div class="body"><div class="split"><figure><img alt="Два минимума, большинство решений около худшего" id="landscape-stage" src="assets/landscape-stage-0.svg"/><figcaption><span id="landscape-caption">Начало: особи разбросаны по области поиска.</span> <button class="intro-button stage-button" id="landscape-next">Следующий этап</button></figcaption></figure><div class="stack"><p>В правой впадине есть хороший локальный минимум.</p>
-<p>Если все родители окажутся справа, скрещиванию будет трудно вернуть популяцию в левую впадину.</p>
-<p class="callout">Как сохранить поиск в обеих впадинах?</p></div></div></div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=3">Gromov et al. §1–2</a><span class="slide-number">3/29</span></footer></section>
+<section aria-labelledby="title-question" class="slide" id="question"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-question">Почему обычный GA может застрять?</h2></header><div class="body"><div class="split"><figure><img alt="Два минимума, большинство решений около худшего" id="landscape-stage" src="assets/landscape-stage-0.svg"/><figcaption><span id="landscape-caption">Начало: особи разбросаны по области поиска.</span> <button class="intro-button stage-button" id="landscape-next">Следующий этап</button></figcaption></figure><div class="stack"><p><b>Локальный минимум:</b> хорошее решение в своей области, но не лучшее везде.</p><p>Отбор и скрещивание похожих особей могут лишить популяцию разнообразия.</p><p class="callout">Как исследовать несколько перспективных областей одновременно?</p></div></div></div><footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=3">Gromov et al. §1–2</a><span class="slide-number">3/29</span></footer></section>
+
+<section aria-labelledby="title-gsais-idea" class="slide" id="gsais-idea"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-gsais-idea">Идея GSAIS: одна популяция, несколько видов</h2></header><div class="body"><div class="split"><figure><img alt="Обычный GA может потерять разнообразие, GSAIS поддерживает несколько областей поиска" src="assets/ga-vs-gsais.svg"/><figcaption>Условное сравнение, не результат эксперимента.</figcaption></figure><div class="stack"><p><b>Разделяем</b> особей на группы близких решений.</p><p><b>Развиваем</b> каждую группу, сохраняя разные области поиска.</p><p><b>Связываем</b> виды: взаимодействие влияет на доли потомков; возможны скрещивания между видами.</p></div></div><p class="callout small">Цель — баланс между улучшением найденных решений и поиском новых областей.</p></div><footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=4">Gromov et al. §2</a><span class="slide-number">4/29</span></footer></section>
+
+<section aria-labelledby="title-clusters" class="slide" id="clusters"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-clusters">DBSCAN: как выделить виды?</h2></header><div class="body"><div class="split"><div class="stack"><figure><svg aria-label="Интерактивная кластеризация учебных точек" id="db-demo" role="img" viewbox="0 0 580 300"></svg><figcaption aria-live="polite" id="db-status">Учебный пример · MinPts = 2</figcaption></figure><label class="demo-select">Коэффициент αε <input id="db-alpha" max="1.25" min="0.12" step="0.01" type="range" value="0.55"/><output id="db-value">0,55</output></label></div><div class="stack"><div class="formula compact"><math display="block"><mrow><mi>ε</mi><mo>=</mo><msub><mi>α</mi><mi>ε</mi></msub><mo>⋅</mo><mi>median</mi><mo>(</mo><mi>D</mi><mo>)</mo></mrow></math></div><p><i>D</i> — попарные расстояния. <i>ε</i> — радиус соседства.</p><p class="small">Медиана задаёт типичный масштаб расстояний и менее чувствительна к выбросам, чем среднее.</p><p><i>MinPts</i> — минимум точек в окрестности (включая саму точку).</p><p class="small">В версии Reference все точки шума образуют одну группу. Виды пересчитываются в каждом поколении.</p></div></div></div><footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Gromov et al. §2.2, формула (1)</a><span>Учебная двумерная демонстрация; не результат эксперимента.</span><span class="slide-number">5/29</span></footer></section>
 
 <section aria-labelledby="title-related" class="slide" id="related">
 <header><p class="kicker">Задача поиска</p>
@@ -59,23 +45,8 @@
 </table>
 <p class="small quiet">Пример с 90 и 10 решениями иллюстрирует принцип отбора. В реализации GSAIS есть ещё и порог размера вида.</p>
 </div>
-<footer class="sources"><a href="https://gpbib.cs.ucl.ac.uk/icga/icga1987-ocr.pdf#page=49">Goldberg &amp; Richardson, fitness sharing</a><a href="https://sci2s.ugr.es/sites/default/files/files/Teaching/OtherPostGraduateCourses/DoctoradoSantiagoCompostela/Bibliografia/clearing-96.pdf">Pétrowski, clearing</a><a href="https://journals.eco-vector.com/2712-8970/article/view/692485/ru_RU">Малашин и Тынченко, 2025</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=4">Gromov et al. §2</a><span class="slide-number">4/29</span></footer>
+<footer class="sources"><a href="https://gpbib.cs.ucl.ac.uk/icga/icga1987-ocr.pdf#page=49">Goldberg &amp; Richardson, fitness sharing</a><a href="https://sci2s.ugr.es/sites/default/files/files/Teaching/OtherPostGraduateCourses/DoctoradoSantiagoCompostela/Bibliografia/clearing-96.pdf">Pétrowski, clearing</a><a href="https://journals.eco-vector.com/2712-8970/article/view/692485/ru_RU">Малашин и Тынченко, 2025</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=4">Gromov et al. §2</a><span class="slide-number">6/29</span></footer>
 </section>
-
-<section aria-labelledby="title-gsais-idea" class="slide" id="gsais-idea"><header><p class="kicker">Задача поиска</p>
-<h2 id="title-gsais-idea">Отбор внутри вида и обмен между видами</h2></header>
-<div class="body"><div class="split"><figure><img alt="Обычный GA может потерять разнообразие, GSAIS поддерживает несколько областей поиска" src="assets/ga-vs-gsais.svg"/><figcaption>Схема возможного расположения особей.</figcaption></figure><div class="stack"><p><b>Вид</b> объединяет близкие решения.</p>
-<p><b>Внутри вида</b> родители конкурируют за право дать потомство.</p>
-<p><b>Результаты соседей</b> влияют на квоту вида. Лучшие особи разных видов могут скрещиваться.</p></div></div><p class="callout small">Ищем один глобальный минимум. Разные группы дают шанс исследовать сразу несколько областей.</p></div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=4">Gromov et al. §2</a><span class="slide-number">5/29</span></footer></section>
-
-<section aria-labelledby="title-clusters" class="slide" id="clusters"><header><p class="kicker">Математическая модель</p>
-<h2 id="title-clusters">Радиус DBSCAN меняет границы видов</h2></header>
-<div class="body"><div class="split"><div class="stack"><figure><svg aria-label="Интерактивная кластеризация учебных точек" id="db-demo" role="img" viewbox="0 0 580 300"></svg><figcaption aria-live="polite" id="db-status">Учебный пример · MinPts = 2</figcaption></figure><label class="demo-select"><span>Коэффициент α<sub>ε</sub></span> <input id="db-alpha" max="1.25" min="0.12" step="0.01" type="range" value="0.55"/><output id="db-value">0,55</output></label></div><div class="stack"><div class="formula compact"><math display="block"><mrow><mi>ε</mi><mo>=</mo><msub><mi>α</mi><mi>ε</mi></msub><mo>⋅</mo><mi>median</mi><mo>(</mo><mi>D</mi><mo>)</mo></mrow></math></div><p><i>D</i> — попарные расстояния. <i>ε</i> — радиус соседства.</p>
-<p class="small">Каждое поколение пересчитываем радиус. В опытах α<sub>ε</sub> = 0,55.</p>
-<p>При <i>MinPts</i> = 2 достаточно одного соседа в радиусе <i>ε</i>.</p>
-<p class="small">Цепочка соседей образует кластер. Изолированные точки остаются шумом.</p></div></div></div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Gromov et al. §2.2, формула (1)</a><span>Пример в двух измерениях</span><span class="slide-number">6/29</span></footer></section>
 
 <section aria-labelledby="title-interactions" class="slide" id="interactions">
 <header><p class="kicker">Модель статьи · минимизация</p>
@@ -273,7 +244,7 @@
     </div>
     <div id="gen-fill">
       <h3>Мутируем прежнего лидера</h3>
-      <p>Берём лучшее решение на начало поколения. В учебном примере меняем по одной координате в каждой копии.</p>
+      <p>Берём лучшее решение на начало поколения. В этом примере меняем по одной координате в каждой копии.</p>
       <div class="gen-mutations" aria-label="В каждой копии изменена одна из трёх координат">
         <span><small>Лидер</small>(2, 4, 6)</span> →
         <span><small>Копия 1</small>(<b>3</b>, 4, 6)</span>
@@ -333,23 +304,23 @@
 <header><p class="kicker">Реализация</p>
 <h2 id="title-mutation">Когда появляются дополнительные мутации?</h2></header>
 <div class="body">
-  <p class="lead">Группа из 100 особей. На скрещивание отведено 75 мест, на мутации — 20.</p>
+  <p class="lead">У группы 100 особей и квота 100 мест. Уже есть 75 потомков от скрещивания (75%). Квота мутации — 20 особей (20%). Мы изменили только условие цикла.</p>
   <div class="split equal edge">
     <div class="stack">
       <h3>Reference · как в коде авторов</h3>
       <p class="numeric">75 &lt; 20 <span>нет</span></p>
-      <p>Счётчик уже включает 75 детей от скрещивания. Порог 20 пройден, цикл мутации пропускается.</p>
+      <p>Код сравнивает число всех потомков с квотой мутации. Потомков уже больше 20, поэтому цикл пропускается.</p>
       <p class="small"><strong>100 + 75 = 175</strong> кандидатов на 100 мест.</p>
     </div>
     <div class="stack">
       <h3>Modified · условие из статьи</h3>
       <p class="numeric">75 &lt; 75 + 20 <span>да</span></p>
-      <p>Меняем только порог. Чтобы получить 95 детей, создаём 20 мутантов из случайно выбранных родителей.</p>
+      <p>Цель — 95 потомков. Ещё 20 раз случайно выбираем одну из 100 исходных особей и меняем её копию.</p>
       <p class="small"><strong>100 + 75 + 20 = 195</strong> кандидатов на 100 мест.</p>
     </div>
   </div>
-  <p class="small quiet">Для 75 мест оцениваем 76 детей. В обеих версиях остаются мутации при доборе и пять локальных проб.</p>
-  <p id="mutation-result"><!-- BEGIN mutation-result -->При 10 000 оценок ошибка Reference ниже, чем у Modified, <strong>в 294 из 360 пар запусков</strong>.<!-- END mutation-result --></p>
+  <p class="small quiet">Это мутации до отбора. При недоборе после отбора обе версии меняют копии лучшего решения.</p>
+  <p id="mutation-result"><!-- BEGIN mutation-result -->В нашем эксперименте Reference дал меньшую ошибку, чем Modified, <strong>в 294 из 360 пар запусков</strong>. На каждый запуск мы дали 10 000 оценок функции.<!-- END mutation-result --></p>
 </div>
 <footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=7">Статья, рис. 4, строка 28</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/GenerateClusterOffspring.m#L19-L75">Фаза мутации в MATLAB</a><a href="../src/gsais/reference.py">Вариант Modified</a><a href="../results/reference/comparisons.csv">Наши результаты</a><span class="slide-number">12/29</span></footer>
 </section>
@@ -401,22 +372,22 @@
         </tbody>
       </table>
     </div>
-    <p class="small quiet">Средние ранги GSAIS — 2,55 и 1,50. В сравнении с ГА по таблице 6 у GSAIS 13 побед и 2 поражения. В 7 постановках значимых различий нет.</p>
+    <p class="small quiet">Чем ниже средний ранг, тем выше место. У GSAIS средние ранги 2,55 и 1,50 соответственно.</p>
   </div>
   <div class="walk-controls" hidden>
     <p aria-live="polite"></p>
     <button type="button">К примеру →</button>
   </div>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=9">Gromov et al. §3.3–3.5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=12">Табл. 4</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=13">Табл. 5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=14">Табл. 6</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=16">Gromov et al. табл. 7</a><span class="slide-number">13/29</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=9">Gromov et al. §3.3–3.5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=13">Gromov et al. табл. 4–5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=16">Gromov et al. табл. 7</a><span class="slide-number">13/29</span></footer>
 </section>
 
 <section class="slide" id="legacy" aria-labelledby="title-legacy">
-<header><p class="kicker">Воспроизведение · 10 000 оценок функции</p>
-<h2 id="title-legacy">Первая реконструкция и открытый код авторов</h2></header>
+<header><p class="kicker">Эксперименты</p>
+<h2 id="title-legacy">Почему важна версия алгоритма?</h2></header>
 <div class="body">
-<figure class="plot"><img src="../results/author-comparison.svg" alt="Ошибка авторского кода и первой реконструкции относительно GA, размерности 30 и 100."></figure><!-- BEGIN paired-finding --><p class="lead">Код авторов в Octave выиграл у нашего GA 143 из 144 пар.</p><p class="small quiet">6 функций × 2 размерности × 12 общих стартов. Слева от единицы ошибка меньше, чем у GA.</p><!-- END paired-finding -->
-<p class="small quiet legacy-note"><strong>*</strong> В первой реконструкции шумовые точки мутировали поодиночке. При сплошном шуме скрещивание исчезало. Вклад этого различия в ошибку отдельно не измеряли.</p>
+<figure class="plot"><img src="../results/author-comparison.svg" alt="Ошибка авторского кода и первой реконструкции относительно GA, размерности 30 и 100."></figure><!-- BEGIN paired-finding --><p class="small quiet">Слева от единицы ошибка ниже, чем у GA. Код авторов в Octave выиграл у GA 143 из 144 пар. Оранжевым показана первая реконструкция по формулам статьи.</p><!-- END paired-finding -->
+<p class="small quiet legacy-note"><strong>*</strong> В первой версии мы не объединяли шумовые точки DBSCAN в одну группу. Когда все точки попадали в шум, скрещивание становилось невозможным. Это могло ухудшить результат.</p>
 </div>
 <footer class="sources"><a href="../results/author-paired.csv">Прямое сравнение</a><a href="../results/author-comparisons.csv">Парные проверки</a><a href="../experiments/author_probe/README.md">Протокол Octave</a><span class="slide-number">14/29</span></footer>
 </section>
