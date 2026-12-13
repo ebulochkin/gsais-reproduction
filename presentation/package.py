@@ -8,7 +8,7 @@ import re
 
 HERE = Path(__file__).resolve().parent
 # Permanent links to the revision that contains the underlying experiments.
-SOURCE = "https://github.com/ebulochkin/gsais-reproduction/blob/7631d8e156ab28938ef72d79a283544bbf48993b/"
+SOURCE = "https://github.com/ebulochkin/gsais-reproduction/blob/5e5666ddfc05cf0e105cc7c699eae3f0339a085e/"
 
 
 def image(name):

@@ -182,7 +182,7 @@ def prior_results():
     wins = sum(int(r["wins"]) for r in comparison)
     total = sum(int(r["trials"]) for r in comparison)
     paired = (f'<p class="lead">Код авторов в Octave выиграл у нашего GA {wins} из {total} пар.</p>'
-              '<p class="small quiet">6 функций × 2 размерности × 12 общих стартов. По 10 000 оценок на метод. Ромбы — первая реконструкция. Слева от вертикали ошибка меньше, чем у GA.</p>')
+              '<p class="small quiet">6 функций × 2 размерности × 12 общих стартов. Слева от единицы ошибка меньше, чем у GA.</p>')
     first = [r for r in read("comparisons.csv") if r["family"] == "benchmark" and r["comparison"] == "ga"]
     wins = sum(int(r["losses"]) for r in first)
     total = sum(int(r[k]) for r in first for k in ("wins", "losses", "ties"))
@@ -232,6 +232,14 @@ def main():
                   'По четыре снимка первого старта каждой задачи.')
     ga = count_improvements(tests, "main", "ga")
     modified = count_improvements(tests, "main", "modified")
+    mutation_pairs = [r for r in tests if r["suite"] == "main" and r["budget"] == "10000"
+                      and r["first"] == "reference" and r["second"] == "modified"]
+    if not mutation_pairs:
+        raise ValueError("No paired Reference and Modified runs at 10,000 evaluations")
+    mutation_wins = sum(int(r["wins"]) for r in mutation_pairs)
+    mutation_total = sum(int(r[k]) for r in mutation_pairs for k in ("wins", "losses", "ties"))
+    mutation_result = ('При 10 000 оценок ошибка Reference ниже, чем у Modified, '
+                       f'<strong>в {mutation_wins} из {mutation_total} пар запусков</strong>.')
     single = count_improvements(tests, "ablation", "single")
     roles = count_improvements(tests, "ablation", "no_interaction")
     benchmark_result = (f'<p class="lead">При <i>d</i> = 30 и 100 у Reference {victories} побед из {pairs} пар против GA.</p>'
@@ -275,6 +283,7 @@ def main():
         "detailed-bench": benchmark_table(summary, 100),
         "mechanisms": mechanism_table(tests),
         "objectives-table": objectives_table(),
+        "mutation-result": mutation_result,
         "main-tests": benchmark_result, "small-bench": benchmark_table(summary, 30),
         "parity-table": parity_table(), "single-table": group_table(summary, tests),
         "ablation-note": ablation,
