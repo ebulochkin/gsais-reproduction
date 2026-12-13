@@ -24,12 +24,24 @@ Info.alpha_eps = 0.55;
 Info.MinPts = 2;
 Info.alpha = 0.25;
 Info.gamma = 0.33;
-Info.Model = FinalModel(index, dimension);
+if exist('map.csv', 'file') == 2 && exist('first_values', 'var')
+    Info.Model = robot_model(dimension);
+else
+    Info.Model = FinalModel(index, dimension);
+end
 
 population = repmat(struct('Position', [], 'Cost', []), Info.Npop, 1);
 reservoir = population(1:round(Info.Npop * Info.regenerate));
+if exist('points.csv', 'file') == 2 && exist('first_values', 'var')
+    common_points = dlmread('points.csv', ',');
+    assert(isequal(size(common_points), [Info.Npop dimension]));
+end
 for k = 1:numel(population)
-    x = RandomSolution(Info.Model);
+    if exist('common_points', 'var')
+        x = common_points(k, :);
+    else
+        x = RandomSolution(Info.Model);
+    end
     population(k) = struct('Position', x, 'Cost', Cost(x, Info.Model));
 end
 for k = 1:numel(reservoir)
