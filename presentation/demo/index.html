@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GA и GSAIS · Ход поиска</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="replays.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="back" href="../index.html#robot-paths" aria-label="Вернуться к докладу">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        К докладу
+      </a>
+      <h1>Ход поиска</h1>
+      <nav aria-label="Задача">
+        <button id="robot" aria-pressed="true">Путь робота</button>
+        <button id="landscape" aria-pressed="false">Растригин · 2D</button>
+      </nav>
+      <button id="help" class="icon" title="Как читать графики и управлять показом" aria-label="Справка">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.2Q12 12 12 13.6m0 3v.2"/></svg>
+      </button>
+      <button id="fullscreen" class="icon" title="На весь экран (F)" aria-label="На весь экран">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+      </button>
+    </header>
+
+    <p id="error" role="alert" hidden></p>
+    <div class="settings">
+      <label id="scenario-label">Карта <select id="scenario"></select></label>
+      <label>Seed <select id="seed"></select></label>
+      <label><input id="population" type="checkbox" checked>Популяция</label>
+      <label id="buffer-label"><input id="buffer" type="checkbox" checked>Зазор</label>
+      <div class="actions">
+        <button id="closure" hidden>Перекрыть проход</button>
+        <button id="travel" disabled>Проехать путь</button>
+      </div>
+    </div>
+
+    <div class="panels">
+      <section id="ga" aria-label="Обычный генетический алгоритм"></section>
+      <section id="gsais" aria-label="Генетический алгоритм с взаимодействием видов"></section>
+    </div>
+    <template id="panel">
+      <div class="panel-top">
+        <h2></h2>
+        <div class="score"><span></span> <strong></strong></div>
+      </div>
+      <div class="graph"><canvas role="img"></canvas></div>
+      <dl>
+        <div class="valid"><dt>Допустимы</dt><dd></dd></div>
+        <div class="spread"><dt>Разброс</dt><dd></dd></div>
+        <div class="species"><dt>Группы</dt><dd></dd></div>
+        <div class="sample"><dt>Снимок</dt><dd></dd></div>
+      </dl>
+    </template>
+
+    <div class="legend">
+      <span class="line-key">Лучший путь</span>
+      <span class="species-key">Цвет тонких линий — группа в GSAIS</span>
+      <span class="clearance-key">Габарит и запас</span>
+      <span id="phase" role="status"></span>
+    </div>
+
+    <section class="trace">
+      <div class="trace-label">
+        <h2 id="trace-title">Лучший путь, м</h2>
+        <div class="trace-key"><span class="ga">GA</span><span class="gsais">GSAIS</span></div>
+      </div>
+      <div class="plot"><canvas id="history" role="img" aria-label="Динамика лучшего значения по числу оценок функции"></canvas></div>
+    </section>
+
+    <div class="transport">
+      <div class="buttons">
+        <button class="icon" id="reset" title="К началу (Home)" aria-label="К началу">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M19 5 8 12l11 7z"/></svg>
+        </button>
+        <button class="icon" id="previous" title="Предыдущий снимок (←)" aria-label="Предыдущий снимок">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button class="icon primary" id="play" title="Воспроизвести (пробел)" aria-label="Воспроизвести">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M7 4 20 12 7 20Z"/></svg>
+        </button>
+        <button class="icon" id="next" title="Следующий снимок (→)" aria-label="Следующий снимок">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="scrub">
+        <input id="timeline" type="range" min="0" max="1" value="0" aria-label="Число оценок функции">
+        <i id="mark" hidden></i>
+      </div>
+      <div class="counter"><span>Оценки функции</span><output id="count" for="timeline"></output></div>
+      <select id="speed" aria-label="Скорость воспроизведения">
+        <option value="0.5">0,5×</option><option value="1" selected>1×</option>
+        <option value="2">2×</option><option value="4">4×</option>
+      </select>
+    </div>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button class="icon" aria-label="Закрыть справку" autofocus>×</button></form>
+    <h2 id="guide-title">Как читать демонстрацию</h2>
+    <p>Показаны сохранённые запуски GA и Python-переноса авторского GSAIS. Начальная выборка на первой карте одинакова. Seed обозначает номер стартового блока. У алгоритмов разное число оценок на поколение, поэтому при общей отсечке каждый показывает последний доступный снимок. Его номер в оценках указан под графиком.</p>
+    <p><b>Карта.</b> Тонкие линии — текущие кандидаты, включая недопустимые. Толстая линия — лучший допустимый путь, найденный к снимку. Пунктир учитывает радиус робота и защитный запас. Пробел в кривой означает, что допустимого пути пока нет.</p>
+    <p><b>Перекрытие.</b> На карте с двумя этапами кнопка переносит к первому снимку после появления препятствия. Поиск учитывает повторную оценку путей. Прежняя кривая обрывается при смене карты. Симуляция движения показывает геометрию маршрута, без модели приводов.</p>
+    <p><b>«Остров».</b> В запусках 0 и 1 сохраняем 100 лучших разных путей. В запуске 1 новый допустимый путь GSAIS впервые находится в случайном резерве, на оценке 107 после перекрытия. В режиме «Оба обхода» в архив попадает по одному представителю каждого найденного обхода, затем лучшие из остальных. Для этой проверки взяты другие старты, 30 и 31.</p>
+    <p><b>Растригин.</b> Цвет фона задаёт значение функции. Точки — текущая популяция, кольцо — лучшее найденное решение. Глобальный минимум в начале координат. По вертикали на нижнем графике — десятичный логарифм лучшего значения f, с нижним пределом 10⁻¹⁴ для f.</p>
+    <p><b>Разброс</b> — корень из среднего значения дисперсий координат в единичном кубе. Группы пересчитываются в каждом поколении. В GSAIS они показаны до отбора по размеру и стоимости. Точки шума объединены в одну группу. Цвет действует в пределах снимка. В финальном кадре показаны последняя сформированная популяция и лучшее решение за весь бюджет этапа.</p>
+    <p class="shortcuts"><kbd>Пробел</kbd> показ / пауза · <kbd>←</kbd> <kbd>→</kbd> шаг · <kbd>Home</kbd> начало · <kbd>End</kbd> конец · <kbd>F</kbd> полный экран</p>
+  </dialog>
+</body>
+</html>
