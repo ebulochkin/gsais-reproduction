@@ -416,8 +416,28 @@ table .soft-row { background: var(--soft); }
 .intro-button:disabled { opacity: .4; cursor: default; }
 .stage-button { font-size: 16px; padding: 5px 8px; margin: 4px 0 0; }
 .replay-link { display: inline-block; font-size: 23px; text-decoration: none; }
-#db-demo { background: #fff; border: 1px solid var(--rule); border-radius: 4px; }
-#db-alpha { accent-color: var(--accent); width: 180px; }
+#clusters { --median: #643e9d; }
+#db-demo { background: #fff; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+#db-demo text, #db-order text { text-anchor: middle; font-size: 19px; font-variant-numeric: tabular-nums; }
+#db-demo text { font-size: 17px; font-weight: 650; paint-order: stroke; stroke: white; stroke-width: 4px; }
+#db-order { fill: var(--muted); }
+#clusters .stack > p { font-size: 19px; }
+#clusters .stack:last-child { gap: 8px; }
+#clusters #db-pairs { margin-bottom: 4px; }
+#db-alpha { accent-color: var(--accent); flex: 1; min-width: 90px; max-width: 290px; }
+#db-radius, #db-value { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 650; }
+#db-radius { margin-left: .35em; white-space: nowrap; }
+@media screen and (max-width: 389px) {
+  #clusters .demo-select { font-size: 17px; gap: 6px; }
+  #db-alpha { min-width: 60px; }
+  #db-demo text { font-size: 19px; }
+}
+@media screen and (min-width: 760px) and (max-aspect-ratio: 999/1000) {
+  #db-order { max-width: 600px; }
+  #clusters .formula { font-size: min(3.3vw, 32px); }
+  #clusters .stack:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+  #clusters .stack:last-child figure { grid-row: span 5; align-self: center; }
+}
 #question figure img { max-height: 390px; }
 #clusters .stack { gap: 12px; }
 #roles .body, #roles .stack { gap: 16px; }
