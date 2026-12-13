@@ -74,7 +74,7 @@ function initialize() {
   });
   document.addEventListener("keydown", handleKeys);
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
-  const requested = new URLSearchParams(location.search);
+  const requested = new URLSearchParams(window.frameElement?.dataset.query || location.search);
   if (requested.get("map") === "backup") {
     document.querySelector(".back").href = "../index.html#backup";
   }
