@@ -1,0 +1,10 @@
+field,value
+python,3.12.3
+numpy,2.3.0
+system,Darwin
+machine,arm64
+jobs,2
+population,100
+main_seed,291025
+extended_seed,701045
+limit,full

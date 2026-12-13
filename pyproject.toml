@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gsais-reproduction"
 version = "1.0.0"
-description = "A paper-first implementation of GSAIS for continuous box-constrained optimization"
+description = "Python reproduction of the released GSAIS and experiments on robot path planning"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=2.0,<3"]

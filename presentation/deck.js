@@ -11,14 +11,28 @@ const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const fullscreen = document.querySelector("#fullscreen");
 const menu = document.querySelector("#slide-menu");
+const questions = document.querySelector("#qa");
+const resume = document.querySelector("#resume");
+const sections = {
+  start: "Поиск и виды",
+  related: "Ниши и математическая модель",
+  pseudocode: "Одно поколение и воспроизведение",
+  "final-errors": "Эксперименты и абляции",
+  robot: "Робот и выводы",
+  sources: "Материалы для вопросов"
+};
+let lastMain = mainCount - 1;
 const menuItems = slides.map((slide, index) => {
   const item = document.createElement("li");
   const link = document.createElement("a");
   link.href = '#' + slide.id;
-  link.textContent = (slide.hasAttribute("data-appendix") ? "Приложение · " : "") + slide.querySelector("h1, h2").textContent;
+  link.dataset.page = index < mainCount ? String(index + 1) : "Д" + (index + 1 - mainCount);
+  if (sections[slide.id]) item.dataset.section = sections[slide.id];
+  link.textContent = slide.querySelector("h1, h2").textContent;
   link.addEventListener("click", event => {
     event.preventDefault();
     menu.close();
+    if (index < mainCount) answerOrigin = null;
     show(index, true);
   });
   item.append(link);
@@ -27,6 +41,65 @@ const menuItems = slides.map((slide, index) => {
 });
 
 let current = 0;
+const topics = [
+  ["Модель", [
+    ["Чем GSAIS отличается от других методов сохранения ниш?", "related"],
+    ["Почему плотность нельзя принять за вероятность?", "appendix-entropy"],
+    ["Что делать, если группы не прошли фильтр?", "appendix-empty"],
+    ["Какова сложность одного поколения?", "appendix-complexity"],
+    ["Как назначают роли в MATLAB?", "implementation"],
+    ["Какие операторы есть у GSAIS?", "appendix-operators"]
+  ]],
+  ["Воспроизведение", [
+    ["Как сверяли перенос с Octave?", "appendix-reproduction"],
+    ["Почему взяли шесть функций из одиннадцати?", "appendix-functions"],
+    ["Что означает 274 из 275?", "appendix-legacy"],
+    ["Есть ли различия с Octave?", "appendix-parity"],
+    ["Какие настройки у GA, DE и jDE?", "comparators"],
+    ["Почему в коде проверяют 75 < 20?", "mutation"]
+  ]],
+  ["Численные результаты", [
+    ["Как проверяли значимость различий?", "appendix-statistics"],
+    ["Каков результат всех методов при d = 30?", "appendix-benchmark"],
+    ["Каков результат всех методов при d = 100?", "appendix-full-bench"],
+    ["Как отделили вклад разбиения на группы?", "control"],
+    ["Как меняется результат с бюджетом?", "scaling"],
+    ["Все восемь проверок компонентов", "appendix-all-ablations"],
+    ["Что показывает число групп?", "appendix-dynamics"]
+  ]],
+  ["Робот", [
+    ["Как считали штраф за столкновение?", "appendix-penalty"],
+    ["Почему путь бывает короче сеточного?", "robot-baseline"],
+    ["Как сравнили время на новых картах?", "appendix-holdout"],
+    ["Что меняется при расширении ворот?", "appendix-widths"],
+    ["Сколько путей действительно перекрылось?", "appendix-recovery"],
+    ["Что дали первые 100 проверок?", "backup"],
+    ["Что гарантирует резервный обход?", "appendix-guarantee"]
+  ]]
+];
+let answerOrigin = null;
+for (const [heading, entries] of topics) {
+  const section = document.createElement("section");
+  const title = document.createElement("h3");
+  title.textContent = heading;
+  section.append(title);
+  for (const [question, id] of entries) {
+    const item = document.createElement("button");
+    item.textContent = question;
+    item.addEventListener("click", () => {
+      questions.close();
+      if (answerOrigin == null) answerOrigin = current < mainCount ? current : lastMain;
+      show(slides.findIndex(s => s.id === id), true);
+    });
+    section.append(item);
+  }
+  questions.querySelector(".qa-index").append(section);
+}
+slides.forEach((slide, i) => {
+  const marker = slide.querySelector(".slide-number");
+  if (marker) marker.textContent = i < mainCount ? `${i+1}/${mainCount}`
+    : `Доп. ${i-mainCount+1}/${slides.length-mainCount}`;
+});
 
 function show(index, updateHash) {
   current = Math.max(0, Math.min(slides.length - 1, index));
@@ -36,6 +109,8 @@ function show(index, updateHash) {
     else link.removeAttribute("aria-current");
   });
   const active = slides[current];
+  if (current < mainCount && answerOrigin == null) lastMain = current;
+  resume.hidden = current < mainCount && answerOrigin == null;
   counter.textContent = current < mainCount ? (current + 1) + " / " + mainCount : "Доп. " + (current-mainCount+1) + " / " + (slides.length-mainCount);
   status.textContent = "Слайд " + counter.textContent + ". " + active.querySelector("h1, h2").textContent;
   previous.disabled = current === 0;
@@ -70,11 +145,25 @@ function openMenu() {
   menuItems[current].scrollIntoView({ block: "nearest" });
 }
 
+function returnToTalk() {
+  const target = answerOrigin ?? lastMain;
+  answerOrigin = null;
+  show(target, true);
+}
+
+document.querySelector("#questions").onclick = () => questions.showModal();
+resume.onclick = returnToTalk;
 previous.addEventListener("click", () => show(current - 1, true));
 next.addEventListener("click", () => show(current + 1, true));
 fullscreen.addEventListener("click", goFullscreen);
 document.querySelector("#choose-slide").addEventListener("click", openMenu);
 deck.addEventListener("click", event => {
+  const replay = event.target.closest("a[data-replay]");
+  if (replay) {
+    event.preventDefault();
+    openReplay(replay);
+    return;
+  }
   const link = event.target.closest('a[href^="#"]');
   if (!link) return;
   const index = slides.findIndex(slide => '#' + slide.id === link.hash);
@@ -83,14 +172,43 @@ deck.addEventListener("click", event => {
     show(index, true);
   }
 });
+
+// The single-file edition opens the recorded run without leaving fullscreen.
+function openReplay(link) {
+  const player = document.createElement("dialog");
+  player.className = "player";
+  const frame = document.createElement("iframe");
+  frame.title = "Запись поиска маршрута";
+  frame.dataset.query = link.dataset.replay;
+  frame.allowFullscreen = true;
+  frame.addEventListener("load", () => {
+    const doc = frame.contentDocument;
+    doc.querySelector(".back").addEventListener("click", e => {
+      e.preventDefault();
+      player.close();
+    });
+    doc.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !doc.querySelector("dialog[open]")) player.close();
+    });
+    frame.focus();
+  });
+  frame.srcdoc = window.embeddedDemo;
+  player.append(frame);
+  player.addEventListener("close", () => {
+    player.remove();
+    link.focus({preventScroll: true});
+  });
+  document.body.append(player);
+  player.showModal();
+}
 document.addEventListener("fullscreenchange", () => {
   const active = !!document.fullscreenElement;
   fullscreen.setAttribute("aria-pressed", String(active));
-  fullscreen.textContent = active ? "Выйти из полноэкранного режима" : "На весь экран";
+  fullscreen.textContent = active ? "Свернуть" : "На весь экран";
   scaleToWindow();
 });
 document.addEventListener("keydown", event => {
-  if (menu.open || event.altKey || event.ctrlKey || event.metaKey ||
+  if (menu.open || questions.open || event.altKey || event.ctrlKey || event.metaKey ||
       event.target.closest("input, select, textarea, [contenteditable]") ||
       (event.key === " " && event.target.closest("a, button"))) return;
   switch (event.key) {
@@ -101,10 +219,18 @@ document.addEventListener("keydown", event => {
       show(current - 1, true);
       break;
     case "Home":
+      answerOrigin = null;
       show(0, true);
       break;
     case "End":
-      show(slides.length - 1, true);
+      answerOrigin = null;
+      show(mainCount - 1, true);
+      break;
+    case "q": case "Q": case "й": case "Й":
+      questions.showModal();
+      break;
+    case "Escape":
+      if (!resume.hidden) returnToTalk();
       break;
     case "f": case "F": case "а": case "А":
       goFullscreen();
@@ -128,18 +254,23 @@ const exampleNumber = new Intl.NumberFormat("ru", { maximumFractionDigits: 2 });
 const examplePercent = new Intl.NumberFormat("ru", { style: "percent", maximumFractionDigits: 1 });
 
 function showInteraction() {
-  const coefficients = { none: [0, 0], repel: [.25, .25], roles: [-.33, .33] };
+  const coefficients = { none: [0, 0], repel: [.25, .25], roles: [-.33, .33], release: [.33, -.33] };
   const [ab, ba] = coefficients[mode.value];
-  const distanceWeight = Math.exp(-.6);
+  const distanceWeight = mode.value === "release" ? 1 : Math.exp(-.6);
   const a = 2 + ab * distanceWeight * 5;
   const b = 5 + ba * distanceWeight * 2;
-  const shareA = b / (a + b);
-  const calc = document.querySelector('#interaction-calculation');
-  if (calc) {
-    const fmt = x => exampleNumber.format(Math.abs(x));
-    const expr = (base,coef,other,val) => `${base} ${coef<0?'−':'+'} ${fmt(coef)} × ${exampleNumber.format(distanceWeight)} × ${other} ≈ ${exampleNumber.format(val)}`;
-    calc.textContent = `A: ${expr(2,ab,5,a)} · B: ${expr(5,ba,2,b)}`;
-  }
+  const eta = 1e-12;
+  const shareA = (b + eta) / (a + b + 2 * eta);
+  document.querySelector("#quota-a").textContent = Math.round(100 * shareA);
+  const format = x => exampleNumber.format(Math.abs(x));
+  const expr = (base, coefficient, other, value) => {
+    if (!coefficient) return String(base);
+    const weight = distanceWeight === 1 ? "" : " × exp(−0,6)";
+    return `${base} ${coefficient < 0 ? '−' : '+'} ${format(coefficient)}${weight} × ${other} ≈ ${format(value)}`;
+  };
+  document.querySelector('#interaction-calculation').textContent = mode.value === "none"
+    ? "Обратные веса 1/2 и 1/5 дают виду A долю (1/2) / (1/2 + 1/5) = 5/7."
+    : `A = ${expr(2, ab, 5, a)}.    B = ${expr(5, ba, 2, b)}.`;
   for (const [label, cost, share] of [["a", a, shareA], ["b", b, 1 - shareA]]) {
     document.querySelector("#cost-" + label).value = exampleNumber.format(cost);
     document.querySelector("#share-" + label).value = examplePercent.format(share);
@@ -197,8 +328,128 @@ if (landscapeNext) {
   const captions = ['Начало: особи разбросаны по области поиска.', 'Отбор: большинство особей оказалось справа.', 'Позднее: популяция сконцентрировалась у локального минимума.'];
   landscapeNext.addEventListener('click', () => {
     stage = (stage + 1) % captions.length;
-    document.querySelector('#landscape-stage').src = `assets/landscape-stage-${stage}.svg`;
+    document.querySelector('#landscape-stage').src = window.landscapeImages?.[stage] ?? `assets/landscape-stage-${stage}.svg`;
     document.querySelector('#landscape-caption').textContent = captions[stage];
     landscapeNext.textContent = stage === 2 ? 'Сначала' : 'Следующий этап';
   });
 }
+
+// Этапы внутри слайда переключаются отдельно от навигации по презентации.
+function selectPanel(buttons, selected) {
+  buttons.forEach((button, index) => {
+    button.setAttribute('aria-pressed', String(index === selected));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = index !== selected;
+  });
+}
+
+function walkthrough(slide, labels, notes, reset) {
+  const tabs = slide.querySelector('.walk-steps');
+  const buttons = [...tabs.querySelectorAll('button')];
+  const actions = slide.querySelector('.walk-controls');
+  const advance = actions.querySelector('button');
+  let current = 0;
+
+  function display(index) {
+    current = index;
+    selectPanel(buttons, current);
+    actions.querySelector('p').textContent = notes[current];
+    advance.textContent = labels[current];
+  }
+
+  buttons.forEach((button, index) => button.addEventListener('click', () => display(index)));
+  advance.addEventListener('click', () => {
+    const next = (current + 1) % buttons.length;
+    if (next === 0 && reset) notes = reset();
+    display(next);
+    if (window.matchMedia('screen and (max-aspect-ratio: 999/1000)').matches) {
+      buttons[next].focus({ preventScroll: true });
+      tabs.scrollIntoView({ block: 'start' });
+    }
+  });
+  tabs.hidden = actions.hidden = false;
+  display(0);
+  return updated => {
+    notes = updated;
+    display(current);
+  };
+}
+
+function setupGeneration(slide) {
+  const one = selector => slide.querySelector(selector);
+  const scenarios = [...slide.querySelectorAll('.gen-switch button')];
+  const cost = one('#gen-cost-a');
+  const format = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+  const decimal = (n, digits) => n.toFixed(digits).replace('.', ',');
+
+  function showScenario(index) {
+    selectPanel(scenarios, index);
+    one('#gen-distinct').innerHTML = index === 0
+      ? '102 − 5 повторов = <strong>97</strong>'
+      : '102 − 0 повторов = <strong>102</strong>';
+  }
+
+  function calculate() {
+    // Значения после межвидовой поправки. В примере обе группы допущены к скрещиванию.
+    const weightA = 1 / (cost.valueAsNumber + 1e-12);
+    const weightB = 1 / (4.34 + 1e-12);
+    const share = 100 * weightA / (weightA + weightB);
+    const a = Math.round(share);
+    const b = Math.round(100 - share);
+    // Около границы округления показываем ещё 1–2 цифры, чтобы, например, 49,49% не выглядели как 49,5%.
+    const precision = [1, 2, 3].find(n =>
+      Math.round(Number(share.toFixed(n))) === a && Math.round(Number((100 - share).toFixed(n))) === b);
+    const raw = 0.75 * a;
+    const ca = Math.round(raw);
+    const cb = Math.round(0.75 * b);
+    const pairs = Math.ceil(ca / 2);
+    const values = {
+      cost: decimal(cost.valueAsNumber, 2),
+      shareA: decimal(share, precision) + '%', shareB: decimal(100 - share, precision) + '%',
+      a, b, raw: format.format(raw), ca, cb, pairs, calls: 2 * pairs,
+      ta: 50 + ca, tb: 50 + cb
+    };
+    slide.querySelectorAll('[data-gen]').forEach(node => {
+      node.textContent = values[node.dataset.gen];
+    });
+    one('.gen-quota-bar').style.setProperty('--share', a + '%');
+    one('#gen-last-pair').textContent = ca % 2
+      ? 'У последней пары оцениваем обоих детей, в отбор берём первого.'
+      : 'Число детей чётное. У каждой пары в отбор идут оба ребёнка.';
+    return [
+      'Квота — число мест после отбора в группе. Для A округляем 100 × ' + values.shareA + ' до ' + a + '.',
+      'Для B считаем так же. ' + b + ' × 0,75 = ' + format.format(0.75 * b) + ' → ' + cb + '.',
+      'При этих настройках Reference пропускает мутации между скрещиванием и отбором.',
+      'Резерв используем, только если осталось меньше двух групп и меньше 20 особей.',
+      'Рекорд храним отдельно. После пяти проб в популяции по-прежнему 100 особей.'
+    ];
+  }
+
+  const update = walkthrough(slide,
+    ['К турнирам →', 'К отбору →', 'До 100 особей →', 'К пяти пробам →', 'Сначала ↺'],
+    calculate(),
+    () => {
+      cost.value = cost.defaultValue;
+      showScenario(0);
+      return calculate();
+    }
+  );
+  scenarios.forEach((button, index) => button.addEventListener('click', () => showScenario(index)));
+  cost.addEventListener('input', () => update(calculate()));
+  one('.gen-cost button').addEventListener('click', () => {
+    cost.value = cost.defaultValue;
+    update(calculate());
+  });
+  one('.gen-summary').hidden = true;
+  one('.gen-cost').hidden = false;
+}
+
+setupGeneration(document.querySelector('#pseudocode'));
+
+walkthrough(document.querySelector('#paper-experiment'),
+  ['К примеру →', 'К итогам →', 'Сначала ↺'],
+  [
+    'За те же 10 секунд разные алгоритмы успевают проверить разное число решений.',
+    'За те же 10 секунд GSAIS проверил примерно в пять раз меньше решений, чем ГА, и получил меньшую среднюю ошибку.',
+    'В своём эксперименте мы дали всем по 10 000 проверок. Как изменились результаты?'
+  ]
+);

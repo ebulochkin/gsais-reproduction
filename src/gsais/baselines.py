@@ -5,7 +5,7 @@ import numpy as np
 from .core import initial_points
 
 
-def ga(evaluator, rng, population, *, initial=None):
+def ga(evaluator, rng, population, *, initial=None, callback=None):
     """Elitist real-coded GA with tournament selection and BLX-0.5 crossover."""
     if population < 2:
         raise ValueError("GA needs a population size of at least two")
@@ -14,6 +14,8 @@ def ga(evaluator, rng, population, *, initial=None):
     dimension = evaluator.dimension
 
     while evaluator.remaining:
+        if callback is not None:
+            callback(evaluator.evaluations, points.copy(), np.zeros(len(points), dtype=int))
         # A cached elite competes alongside the children of each generation.
         count = min(population - 1, evaluator.remaining)
         competitors = rng.integers(population, size=(count, 2, 3))

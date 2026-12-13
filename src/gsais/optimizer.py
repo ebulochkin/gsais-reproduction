@@ -264,13 +264,23 @@ def gsais(
         points, values = next_points[order], next_values[order]
 
 
-def minimize(objective, bounds, *, max_evals=10_000, seed=None, config=Config(), vectorized=False):
+def minimize(objective, bounds, *, max_evals=10_000, seed=None, config=None, vectorized=False):
     """Minimize a finite scalar objective over a box.
 
     By default objective receives one decoded point. With vectorized=True it
-    receives an (n, d) array and returns n values.
+    receives an (n, d) array and returns n values. The default implements the
+    released algorithm. Pass the original Config to replay the paper model.
     """
+    from .reference import ReferenceConfig, reference
+
     evaluate = objective if vectorized else lambda points: np.array([objective(x) for x in points])
     ev = Evaluator(evaluate, bounds, max_evals)
-    gsais(ev, np.random.default_rng(seed), config)
+    if config is None:
+        config = ReferenceConfig()
+    if isinstance(config, ReferenceConfig):
+        reference(ev, np.random.default_rng(seed), config)
+    elif isinstance(config, Config):
+        gsais(ev, np.random.default_rng(seed), config)
+    else:
+        raise TypeError("config must be a ReferenceConfig or Config")
     return Result(ev.best_x, ev.best_value, ev.evaluations, ev.trace.copy())
