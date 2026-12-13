@@ -435,13 +435,25 @@ table .soft-row { background: var(--soft); }
 .lead { font-size: 26px; font-weight: 600; }
 #robot-results table, #holdout table, #recovery table, #control table { font-size: 23px; }
 #ablation .plot img, #convergence .plot img { max-height: 410px; }
-#robot-paths .plot img, #appendix-guarantee .plot img { max-height: 330px; }
+#robot-paths .plot img { max-height: 275px; }
+#recovery .plot img { max-height: 256px; }
+#recovery .body { gap: 12px; }
 #robot-results .split { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 30px; }
 #robot-results figure img { max-height: 292px; }
 #robot-results figcaption { text-align: center; }
 #robot-results th, #robot-results td { padding-inline: .35em; }
 #robot-results table { font-size: 21px; }
-#robot-paths .replay-link { margin: 0; }
+#robot-paths .replay-link, #backup .replay-link { margin: 0; font-size: 21px; }
+.route-split { grid-template-columns: minmax(0, .87fr) minmax(0, 1fr); gap: 38px; }
+.route-split img { max-height: 320px; }
+.route-split figcaption { text-align: center; }
+.closure-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 38px; align-items: center; }
+.closure-layout > * { min-width: 0; }
+#robot-paths .body { gap: 12px; }
+#robot-paths .stack { gap: 12px; }
+#route-comparison table, #robot-paths table { font-size: 23px; }
+#route-comparison .callout b, #conclusion dd b { color: var(--accent); }
+#route-comparison .callout { font-size: 24px; }
 .link-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 25px; }
 #sources .overview-links { font-size: 24px; }
 #conclusion .definition { gap: 23px; }
@@ -464,6 +476,9 @@ table .soft-row { background: var(--soft); }
 }
 @media screen and (max-aspect-ratio: 999/1000) {
   #robot-results .split { grid-template-columns: 1fr; }
+  .route-split, .closure-layout { grid-template-columns: 1fr; gap: 18px; }
+  #route-comparison table, #robot-paths table { font-size: 18px; }
+  #route-comparison .callout { font-size: 19px; }
   .recovery-breakdown { grid-template-columns: repeat(2, 1fr); }
   .recovery-breakdown div { font-size: 16px; }
   .recovery-breakdown strong { font-size: 31px; }

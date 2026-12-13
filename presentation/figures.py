@@ -3,6 +3,7 @@
 import csv
 from collections import defaultdict
 import gzip
+import json
 from pathlib import Path
 
 import matplotlib
@@ -289,6 +290,38 @@ def gates():
     plt.close(fig)
 
 
+def backup_routes():
+    """Draw the actual 100 stored paths in the demo before the new disk is added."""
+    data = (ASSETS.parent / "demo/replays.js").read_text(encoding="utf-8")
+    runs = json.loads(data.removeprefix("window.REPLAYS = ").rstrip(";\n"))
+    trial = next(run for run in runs if run["id"] == "backup" and run["seed"] == 31)
+    frame = trial["phases"][1]["gsais"][0]
+    routes = NAMED["island"].waypoints(frame["points"])
+    cx, cy, r = NAMED["island"].obstacles[0]
+    center = trial["xs"].index(cx) + 1
+    above = routes[:, center, 1] > cy
+    if len(routes) != 100 or above.sum() != 1 or frame["feasible"] != 1:
+        raise ValueError("Unexpected archive for Reference, trial 31")
+    fig, axis = plt.subplots(figsize=(5.5, 3.95))
+    margin = trial["robotRadius"] + trial["margin"]
+    axis.add_patch(Circle((cx, cy), r, fc="#d2dada", ec=GRAY))
+    axis.add_patch(Circle((cx, cy), r+margin, fc="none", ec=GRAY, ls="--"))
+    for route in routes[~above]:
+        axis.plot(*route.T, color=RUST, lw=1.5, alpha=.19)
+    axis.plot(*routes[above][0].T, color=TEAL, lw=2.6, marker="o", markersize=4)
+    axis.scatter(*routes[0, [0, -1]].T, color=INK, s=35, zorder=4)
+    axis.text(cx, 7.35, "1 путь сверху", color=TEAL, ha="center", va="center", weight="bold")
+    axis.text(cx, 1.05, "99 путей снизу", color=RUST, ha="center", va="center", weight="bold")
+    axis.set(xlim=(0, 12), ylim=(0, 8), aspect="equal", xlabel="x, м", ylabel="y, м")
+    axis.set_xticks([0, 3, 6, 9, 12])
+    axis.set_yticks([0, 2, 4, 6, 8])
+    for spine in axis.spines.values():
+        spine.set_color("#92a5ad")
+    fig.subplots_adjust(left=.13, right=.97, top=.96, bottom=.18)
+    _save(fig, ASSETS / "talk-reserve.svg")
+    plt.close(fig)
+
+
 def closure(examples=False):
     paths = {r["phase"]: r for r in read("planning/grid.csv") if r["map"] == "island"}
     panels = [(NAMED["island"], paths["static"], "До перекрытия"),
@@ -332,5 +365,6 @@ if __name__ == "__main__":
         convergence()
         map_differences()
         gates()
+        backup_routes()
         closure()
         closure(examples=True)

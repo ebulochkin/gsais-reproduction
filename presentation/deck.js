@@ -70,10 +70,10 @@ const topics = [
   ["Робот", [
     ["Как считали штраф за столкновение?", "appendix-penalty"],
     ["Почему путь бывает короче сеточного?", "robot-baseline"],
-    ["Как сравнили время на новых картах?", "appendix-holdout"],
-    ["Что меняется при расширении ворот?", "appendix-widths"],
-    ["Сколько путей действительно перекрылось?", "appendix-recovery"],
-    ["Что дали первые 100 проверок?", "backup"],
+    ["На каких картах Reference уступил GA?", "holdout"],
+    ["Что меняется при расширении ворот?", "robot-results"],
+    ["Откуда взялись 17 успехов с архивом?", "recovery"],
+    ["Значима ли разница после перекрытия?", "appendix-recovery"],
     ["Что гарантирует резервный обход?", "appendix-guarantee"]
   ]]
 ];
@@ -123,7 +123,8 @@ function show(index, updateHash) {
 
 function showHash() {
   const target = location.hash.slice(1);
-  show(slides.findIndex(slide => slide.id === target), false);
+  const id = target === "replanning" ? "robot-paths" : target;
+  show(slides.findIndex(slide => slide.id === id), false);
 }
 
 function scaleToWindow() {

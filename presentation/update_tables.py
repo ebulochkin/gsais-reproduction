@@ -121,15 +121,41 @@ def recovery_table(planning):
                   "Оценок с архивом", "С нуля"], rows)
 
 
-def backup_table():
-    data = {(r["method"], r["policy"]): r for r in read("planning/archive-summary.csv")}
+def closure_table(planning, runs):
+    rows = [[], [], []]
+    for method in ("reference", "ga"):
+        warm = planning["island", "warm", method]
+        fresh = planning["island", "restart", method]
+        blocked = [r for r in runs if r["map"] == "island" and r["phase"] == "warm"
+                   and r["method"] == method and r["incumbent_blocked"] == "1"]
+        if len(blocked) != int(warm["blocked"]):
+            raise ValueError(f"Inconsistent number of blocked paths for {method}")
+        restored = sum(r["feasible"] == "1" for r in blocked)
+        rows[0].append(f'{warm["feasible"]}/{warm["trials"]}')
+        rows[1].append(f'<strong class="emph">{restored}/{len(blocked)}</strong>')
+        rows[2].append(f'{fresh["feasible"]}/{fresh["trials"]}')
+    return table(["Путь найден", "Reference", "GA"], [
+        ["С архивом · все старты", *rows[0]],
+        ["С архивом · путь перекрыт", *rows[1]],
+        ["С новой популяцией", *rows[2]],
+    ])
+
+
+def backup_table(data, *, detail=False):
     rows = []
     for method in ROBOT:
         warm, diverse = data[method, "warm"], data[method, "diverse"]
-        rows.append([METHODS[method], f'{warm["feasible"]}/{warm["trials"]}',
-                     f'{diverse["valid_at_100"]}/{diverse["trials"]}',
-                     f'{warm["restored"]}/{warm["blocked"]} → {diverse["restored"]}/{diverse["blocked"]}'])
-    return table(["Метод", "100 лучших", "Оба обхода", "Восстановлено при блокировке"], rows)
+        if diverse["valid_at_100"] != diverse["trials"]:
+            raise ValueError("Recheck the claim about a feasible path within the first 100 evaluations")
+        row = [METHODS[method], f'{warm["feasible"]}/{warm["trials"]}',
+               f'{diverse["feasible"]}/{diverse["trials"]}']
+        if detail:
+            row.append(f'{warm["restored"]}/{warm["blocked"]} → {diverse["restored"]}/{diverse["blocked"]}')
+        rows.append(row)
+    header = ["Метод", "100 лучших", "Оба обхода"]
+    if detail:
+        header.append("Восстановлено при блокировке")
+    return table(header, rows)
 
 
 def compact_benchmarks(summary):
@@ -216,6 +242,13 @@ def main():
                     f'Разность медиан — {number(100 * gap, 1)} см.</p>')
     reference_ms = number(planning["holdout", "static", "reference"]["median_ms"], 1)
     ga_ms = number(planning["holdout", "static", "ga"]["median_ms"], 1)
+    gate_lengths = [number(planning["gap50", "static", m]["median_length"], 3) + " м"
+                    for m in ("reference", "ga")]
+    routes = table(["Показатель", "Reference", "GA"], [
+        ["Ворота · длина пути", *gate_lengths],
+        ["Новые карты · победы", f'{holdout["wins"]}/30', f'{holdout["losses"]}/30'],
+        ["Новые карты · время", f"{reference_ms} мс", f"{ga_ms} мс"],
+    ])
     stages = read("reference/stages.csv")
     probe = [float(r["best"]) for r in read("author-probe.csv")
              if r["function_id"] == "2" and r["dimension"] == "100"]
@@ -245,32 +278,32 @@ def main():
     holdout_result = (f'<p class="small quiet">Три общих старта на карту. Столбец показывает медиану трёх разностей. '
                       f'<i>p</i> после поправки Холма = {number(holdout["p_holm"])}. '
                       f'Медиана времени поиска у Reference {reference_ms} мс, у GA {ga_ms} мс.</p>')
-    hits = [int(r["first_fe"]) for r in read("planning/runs.csv")
+    runs = read("planning/runs.csv")
+    archives = {(r["method"], r["policy"]): r for r in read("planning/archive-summary.csv")}
+    hits = [int(r["first_fe"]) for r in runs
             if r["map"] == "island" and r["phase"] == "warm"
             and r["method"] == "reference" and r["first_fe"]]
     kept = sum(hit == 1 for hit in hits)
     archive = sum(1 < hit <= 100 for hit in hits)
     reserve = sum(100 < hit <= 110 for hit in hits)
     later = sum(hit > 110 for hit in hits)
-    recovery_result = table(["После перекрытия", "100 лучших", "Новый старт"], [
-        [METHODS[m], *(f'{planning["island", phase, m]["feasible"]}/{planning["island", phase, m]["trials"]}'
-                       for phase in ("warm", "restart"))] for m in ROBOT
-    ])
     categories = [(kept, "старый путь сохранился"), (archive, "другой путь из архива"),
                   (reserve, "случайный резерв"), (later, "дальнейший поиск")]
-    recovery_result += (f'<p class="lead">Откуда взялись {len(hits)} успехов Reference с архивом?</p>'
+    recovery_result = (f'<p class="lead">Откуда взялись {len(hits)} успехов Reference с архивом?</p>'
                         + '<div class="recovery-breakdown">'
                         + ''.join(f'<div><strong>{count}</strong><span>{label}</span></div>'
                                   for count, label in categories) + '</div>')
     difference = float(holdout["median_difference"])
-    delta_caption = f'Медианный выигрыш по картам {number(-1000 * difference, 1)} мм.'
     if any(planning["holdout", "static", m]["trials"] != planning["holdout", "static", m]["feasible"]
            for m in ("reference", "ga")):
-        delta_caption = f'Медианная разность штрафных стоимостей равна {number(difference)}.'
+        raise ValueError("The length comparison requires feasible paths on all held-out maps")
+    route_note = (f'В воротах Reference выиграл {narrow["wins"]} из 30 пар. Разность медиан — '
+                  f'<b>{number(100 * gap, 1)} см</b>. На новых картах медианный выигрыш — '
+                  f'<b>{number(-1000 * difference, 1)} мм</b>.')
     conclusions = f"""<dl class="definition">
-<dt>Поиск</dt><dd>При 10 000 оценок Reference обошёл наш GA в {ga} из 12 постановок. Преимущество над версией с одной группой подтвердилось в {single} из 3 задач.</dd>
-<dt>Маршрут</dt><dd>Reference нашёл более короткий путь на {holdout["wins"]} из 30 новых карт. {delta_caption} GA работал быстрее.</dd>
-<dt>Запасной путь</dt><dd>Сотня лучших путей может вести в один проход. На «Острове» сохранение обоих обходов помогло всем трём методам.</dd>
+<dt>Поиск</dt><dd>При 10 000 оценок Reference выиграл у нашего GA <b>{victories} из {pairs} пар</b>. Преимущество значимо во всех {ga} постановках.</dd>
+<dt>Виды</dt><dd>При одинаковых операторах преимущество перед версией с одной группой подтвердилось <b>в {single} из 3 задач</b>.</dd>
+<dt>Робот</dt><dd>Reference нашёл более короткий путь на <b>{holdout["wins"]} из 30 карт</b>. GA работал быстрее. На «Острове» сохранение обоих обходов помогло всем трём методам.</dd>
 </dl>"""
     markers = {
         "timed-probe": timed_probe, "stage-check": stage_note,
@@ -287,7 +320,9 @@ def main():
                                                     "gates": "Ворота", "corridors": "Три коридора"}),
         "holdout-table": holdout_table(planning), "holdout-note": holdout_result,
         "recovery-table": recovery_table(planning), "recovery-note": recovery_result,
-        "backup-table": backup_table(),
+        "routes-table": routes, "routes-note": route_note,
+        "closure-table": closure_table(planning, runs),
+        "backup-table": backup_table(archives), "backup-detail": backup_table(archives, detail=True),
         "legacy-text": legacy, "legacy-table": old_table, "conclusions": conclusions,
     }
     path = HERE / "index.html"
