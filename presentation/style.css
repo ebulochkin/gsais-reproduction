@@ -423,7 +423,7 @@ table .soft-row { background: var(--soft); }
 
 /* Пошаговые примеры */
 #pseudocode .body { gap: 12px; font-size: 23px; font-variant-numeric: tabular-nums; }
-:is(#pseudocode, #mutation, #paper-experiment) .body [hidden] { display: none; }
+:is(#pseudocode, #paper-experiment) .body [hidden] { display: none; }
 #pseudocode .body h3 { margin: 0; font-size: 27px; }
 #pseudocode .body .small { font-size: 20px; }
 .walk-steps button, .walk-controls button, #pseudocode .gen-options button { cursor: pointer; border: 0; background: none; color: var(--ink); }
@@ -549,20 +549,13 @@ table .soft-row { background: var(--soft); }
 #mutation .stack + .stack .numeric { color: var(--warm); }
 #mutation .numeric { display: flex; align-items: center; gap: 24px; line-height: 1.15; }
 #mutation .numeric span { font: bold 24px Arial, sans-serif; }
-#mutation .stack strong, .mutation-check strong { color: var(--accent); }
+#mutation .stack strong, #mutation-result strong { color: var(--accent); }
 #mutation .stack + .stack strong { color: var(--warm); }
-.mutation-check {
+#mutation-result {
   border-top: 1px solid var(--rule);
   padding-top: 14px;
-  min-height: 79px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
+  font-size: 23px;
 }
-.mutation-check button { margin: 0; flex-shrink: 0; }
-.mutation-check button[aria-expanded="false"] { background: var(--accent); color: white; }
-.mutation-check button[aria-expanded="false"]:hover { background: #00524f; }
-#mutation-result { font-size: 22px; }
 
 /* Условия эксперимента, один пример и итоговые места */
 #paper-experiment .body { gap: 12px; font-size: 24px; }
@@ -598,7 +591,6 @@ table .soft-row { background: var(--soft); }
   #mutation .body, #paper-experiment .body { font-size: 19px; gap: 20px; }
   #mutation .numeric { font-size: 38px; }
   #mutation-result, #paper-ranks .small, #legacy .body .small { font-size: 17px; }
-  .mutation-check { flex-direction: column-reverse; align-items: stretch; }
   .paper-panel { flex: 0 0 auto; gap: 16px; }
   .paper-panel h3 { font-size: 21px; }
   .paper-counts { flex-direction: column; font-size: 17px; gap: 6px; }
@@ -610,8 +602,7 @@ table .soft-row { background: var(--soft); }
   #legacy .plot img { max-height: none; }
 }
 @media print {
-  #mutation-question, #paper-experiment #paper-setup { display: none; }
-  #mutation .body #mutation-result { display: block; }
+  #paper-experiment #paper-setup { display: none; }
   #paper-experiment .body {
     display: grid;
     grid-template-columns: 1fr 1fr;

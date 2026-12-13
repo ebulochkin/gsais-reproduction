@@ -321,17 +321,6 @@ function setupGeneration(slide) {
 
 setupGeneration(document.querySelector('#pseudocode'));
 
-const resultButton = document.querySelector('.mutation-check button');
-function showMutationResult(expanded) {
-  resultButton.setAttribute('aria-expanded', String(expanded));
-  resultButton.textContent = expanded ? 'Скрыть результат' : 'Показать результат';
-  document.querySelector('#mutation-result').hidden = !expanded;
-  document.querySelector('#mutation-question').hidden = expanded;
-}
-resultButton.addEventListener('click', () => showMutationResult(resultButton.getAttribute('aria-expanded') !== 'true'));
-resultButton.hidden = false;
-showMutationResult(false);
-
 walkthrough(document.querySelector('#paper-experiment'),
   ['К примеру →', 'К итогам →', 'Сначала ↺'],
   [
