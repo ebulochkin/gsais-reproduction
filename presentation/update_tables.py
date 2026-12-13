@@ -187,6 +187,15 @@ def main():
                   'Для первых 12 стартов сравниваем и конечную ошибку.')
     ga = count_improvements(tests, "main", "ga")
     modified = count_improvements(tests, "main", "modified")
+    mutation_pairs = [r for r in tests if r["suite"] == "main" and r["budget"] == "10000"
+                      and r["first"] == "reference" and r["second"] == "modified"]
+    if not mutation_pairs:
+        raise ValueError("No paired Reference and Modified runs at 10,000 evaluations")
+    mutation_wins = sum(int(r["wins"]) for r in mutation_pairs)
+    mutation_total = sum(int(r[k]) for r in mutation_pairs for k in ("wins", "losses", "ties"))
+    mutation_result = (f'В нашем эксперименте Reference дал меньшую ошибку, чем Modified, '
+                       f'<strong>в {mutation_wins} из {mutation_total} пар запусков</strong>. '
+                       'На каждый запуск мы дали 10 000 оценок функции.')
     single = count_improvements(tests, "ablation", "single")
     roles = count_improvements(tests, "ablation", "no_interaction")
     warm = planning["island", "warm", "reference"]
@@ -222,6 +231,7 @@ def main():
 <dt>Робот</dt><dd>Reference выиграл на {holdout["wins"]} из 30 новых карт. {delta_caption} После перекрытия помогло сохранение разных обходов.</dd>
 </dl>"""
     markers = {
+        "mutation-result": mutation_result,
         "stage-check": stage_note, "paired-finding": paired, "main-bench": benchmark_table(summary, 100),
         "main-tests": benchmark_result, "small-bench": benchmark_table(summary, 30),
         "parity-table": parity_table(), "single-table": group_table(summary, tests),

@@ -129,7 +129,7 @@ def plot_errors(rows, target):
         for axis, dimension in zip(axes, (30, 100)):
             for name, legend, color, marker, offset in (
                 ("matlab", "Авторский код в Octave", "#006a67", "o", -0.11),
-                ("python", "Реконструкция на Python", "#ad5228", "D", 0.11),
+                ("python", "Реконструкция на Python*", "#ad5228", "D", 0.11),
             ):
                 ratios = [by_case[key, dimension, name] / by_case[key, dimension, "ga"]
                           for key in labels]

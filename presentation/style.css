@@ -210,18 +210,6 @@ table .soft-row { background: var(--soft); }
 .overview-links li + li { margin-top: 0; }
 .overview-links a { text-decoration-thickness: .055em; }
 
-.pseudocode {
-  margin: 0;
-  padding: 19px 24px;
-  background: var(--soft);
-  border-left: 4px solid var(--accent);
-  list-style: none;
-  font-size: 22px;
-  line-height: 1.28;
-}
-.pseudocode li.nested { margin-inline-start: 19px; }
-.pseudocode li + li { margin-top: 9px; }
-
 .demo-select {
   display: flex;
   align-items: center;
@@ -344,7 +332,6 @@ table .soft-row { background: var(--soft); }
   .kicker { margin-bottom: 8px; }
   .plot { overflow-x: auto; }
   .plot > img { min-width: min(740px, 138vw); }
-  .pseudocode { font-size: 18px; }
   table { font-size: 18px; }
 }
 
@@ -404,13 +391,9 @@ table .soft-row { background: var(--soft); }
 .role-plot figcaption { font-size: 17px; margin-top: 4px; }
 .calculation { font-variant-numeric: tabular-nums; border-top: 1px solid var(--rule); padding-top: 10px; }
 .numeric { font-size: 47px; font-family: Georgia, serif; color: var(--accent); }
-#mutation .stack { border-top: 1px solid var(--accent); padding-top: 18px; }
-#pseudocode .flow-steps { display: grid; gap: 13px; font-size: 23px; list-style: decimal; padding: 0 0 0 1.4em; border: none; background: transparent; }
-#pseudocode .flow-steps li { padding-left: 8px; margin: 0; }
-#pseudocode .flow-steps li::marker { font-weight: bold; color: var(--accent); }
 .lead { font-size: 26px; font-weight: 600; }
 #robot-results table, #holdout table, #recovery table, #control table { font-size: 23px; }
-#legacy .plot img, #ablation .plot img, #convergence .plot img { max-height: 410px; }
+#ablation .plot img, #convergence .plot img { max-height: 410px; }
 #robot-paths .plot img { max-height: 355px; }
 #robot-paths .replay-link { margin: 0; }
 .link-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 25px; }
@@ -432,9 +415,209 @@ table .soft-row { background: var(--soft); }
   .slide-number { top: auto; bottom: 0; }
   .body .lead, #roles .body .small { font-size: 20px; }
   #roles .formula { font-size: 24px; }
-  #pseudocode .flow-steps { font-size: 19px; }
 }
 @media print {
   .intro-button { display: none; }
   .slide:last-child { break-after: auto; }
+}
+
+/* Пошаговые примеры */
+#pseudocode .body { gap: 12px; font-size: 23px; font-variant-numeric: tabular-nums; }
+:is(#pseudocode, #paper-experiment) .body [hidden] { display: none; }
+#pseudocode .body h3 { margin: 0; font-size: 27px; }
+#pseudocode .body .small { font-size: 20px; }
+.walk-steps button, .walk-controls button, #pseudocode .gen-options button { cursor: pointer; border: 0; background: none; color: var(--ink); }
+.walk-steps {
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 5), 1fr);
+  border-bottom: 1px solid var(--rule);
+}
+.walk-steps button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 21px;
+  color: var(--muted);
+  padding: 5px 0 12px;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+}
+.walk-steps span {
+  width: 31px;
+  line-height: 29px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  font-size: 18px;
+}
+.walk-steps button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.walk-steps button[aria-pressed="true"] span { background: var(--accent); border-color: var(--accent); color: white; }
+#pseudocode .gen-panel {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 52px;
+}
+#pseudocode .gen-panel > div { display: grid; gap: 14px; }
+#pseudocode .gen-quota-bar { display: flex; color: #fff; font-size: 21px; }
+#pseudocode .gen-quota-bar span { background: var(--accent); padding: 9px; text-align: center; width: var(--share, 54%); }
+#pseudocode .gen-quota-bar span + span { background: var(--warm); flex: 1; }
+#pseudocode .gen-options { display: flex; align-items: center; gap: 12px; font-size: 20px; }
+#pseudocode .gen-options button { border: 1px solid var(--accent); color: var(--accent); padding: 8px 14px; }
+#pseudocode .gen-cost input { flex: 1; min-width: 0; min-height: 36px; accent-color: var(--accent); cursor: pointer; }
+#pseudocode .gen-cost input:focus-visible { outline: 3px solid #d28528; outline-offset: 3px; }
+#pseudocode .gen-options button[aria-pressed="true"],
+.walk-controls button { background: var(--accent); color: #fff; }
+#pseudocode .gen-duel, #pseudocode .gen-cross, #pseudocode .gen-mutations,
+#pseudocode .gen-trimmed, #pseudocode .gen-counts { display: flex; gap: 16px; align-items: center; }
+#pseudocode .gen-duel span, #pseudocode .gen-duel strong {
+  width: 58px;
+  line-height: 56px;
+  text-align: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+}
+#pseudocode .gen-duel strong { color: #fff; background: var(--accent); border-color: var(--accent); }
+#pseudocode .gen-equation { font-size: 34px; letter-spacing: -.02em; }
+#pseudocode .gen-equation strong, #pseudocode .gen-mutations b,
+#pseudocode .gen-cross b:first-child, #pseudocode .gen-duel b { color: var(--accent); }
+#pseudocode .gen-cross b + b, #pseudocode .gen-trimmed s { color: var(--warm); }
+#pseudocode .gen-counts, #pseudocode .gen-mutations, #pseudocode .gen-trimmed {
+  padding: 12px 0;
+  border-block: 1px solid var(--rule);
+  justify-content: space-between;
+  text-align: center;
+}
+#pseudocode .gen-counts span, #pseudocode .gen-mutations small,
+#pseudocode .gen-trimmed small { display: block; font-size: 19px; color: var(--muted); }
+#pseudocode .gen-counts b { display: block; color: var(--accent); font-size: 32px; }
+#pseudocode .gen-trimmed s { text-decoration-thickness: 2px; }
+.walk-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  font-size: 21px;
+}
+.walk-controls button { flex-shrink: 0; padding: 10px 20px; font-weight: 650; }
+.walk-steps button:hover, #pseudocode .gen-options button:hover:not([aria-pressed="true"]) { background: var(--soft); }
+.walk-controls button:hover { background: #00524f; }
+#pseudocode .gen-summary { font-size: 18px; }
+#pseudocode .gen-summary li::marker { color: var(--accent); font-weight: bold; }
+@media screen and (max-aspect-ratio: 999/1000) {
+  #pseudocode .body { font-size: 19px; gap: 22px; }
+  #pseudocode .body .small, #pseudocode .gen-options, .walk-controls { font-size: 17px; }
+  #pseudocode .body h3 { font-size: 23px; }
+  .walk-steps { grid-template-columns: repeat(auto-fit, minmax(139px, 1fr)); gap: 6px; border: 0; }
+  .walk-steps button { gap: 6px; font-size: 16px; padding: 6px 0; }
+  .walk-steps span { width: 24px; line-height: 22px; font-size: 15px; }
+  #pseudocode .gen-panel { grid-template-columns: 1fr; gap: 24px; }
+  #pseudocode .gen-panel > div { gap: 12px; }
+  #pseudocode .gen-panel table { font-size: clamp(14px, 4.5vw, 19px); }
+  #pseudocode .gen-panel :is(th,td) { padding-inline: .25em; }
+  #pseudocode .gen-cost { display: grid; grid-template-columns: 1fr auto; gap: 2px; }
+  #pseudocode .gen-cost input { grid-row: 2; grid-column: 1 / -1; width: 100%; }
+  #pseudocode .gen-equation { font-size: clamp(22px, 6vw, 29px); }
+  #pseudocode .gen-duel, #pseudocode .gen-cross, #pseudocode .gen-counts,
+  #pseudocode .gen-mutations, #pseudocode .gen-trimmed { font-size: clamp(15px, 4.8vw, 20px); gap: 5px; }
+  #pseudocode .gen-mutations { font-size: clamp(14px, 4vw, 20px); }
+  #pseudocode .gen-duel span, #pseudocode .gen-duel strong { width: 42px; line-height: 40px; }
+  #pseudocode .gen-counts span, #pseudocode .gen-mutations small, #pseudocode .gen-trimmed small { font-size: 14px; }
+  #pseudocode .gen-counts { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .walk-controls { flex-direction: column; align-items: stretch; gap: 12px; }
+}
+@media print {
+  .walk-steps, .walk-controls, #pseudocode .gen-cost,
+  #pseudocode .gen-panel { display: none; }
+  #pseudocode .body #gen-quota { display: grid; }
+  #pseudocode .body .gen-summary { display: block; }
+}
+
+/* Сравнение условий мутации */
+#mutation .body { font-size: 24px; gap: 20px; }
+#mutation .stack {
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 2px solid var(--accent);
+}
+#mutation .split { align-items: stretch; }
+#mutation .stack { grid-template-rows: auto auto 1fr auto; }
+#mutation .stack h3 { margin: 0; }
+#mutation .stack + .stack { border-color: var(--warm); }
+#mutation .stack + .stack .numeric { color: var(--warm); }
+#mutation .numeric { display: flex; align-items: center; gap: 24px; line-height: 1.15; }
+#mutation .numeric span { font: bold 24px Arial, sans-serif; }
+#mutation .stack strong, #mutation-result strong { color: var(--accent); }
+#mutation .stack + .stack strong { color: var(--warm); }
+#mutation-result {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  font-size: 23px;
+}
+
+/* Условия эксперимента, один пример и итоговые места */
+#paper-experiment .body { gap: 12px; font-size: 24px; }
+#paper-experiment .walk-steps { --steps: 3; }
+.paper-panel { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.paper-panel h3 { margin: 0; font-size: 26px; }
+.paper-counts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  border-block: 1px solid var(--rule);
+  padding: 18px 0;
+  font-size: 21px;
+}
+.paper-counts strong { display: block; font-size: 50px; line-height: 1.2; color: var(--accent); }
+.paper-counts span { align-self: flex-start; line-height: 60px; font-size: 32px; color: var(--muted); }
+.paper-counts div { flex: 1; min-height: 118px; }
+.paper-counts div:nth-child(3) { flex: 1.3; }
+.paper-panel :is(th,td) { padding-inline: 14px; }
+#paper-example td { font-size: 32px; }
+#paper-ranks { gap: 9px; }
+#paper-ranks :is(th,td) { padding-block: .26em; }
+#paper-ranks .small { font-size: 20px; }
+
+/* Полная диаграмма с примечанием к первой реконструкции */
+#legacy .body { gap: 9px; }
+#legacy .plot img { max-height: 367px; }
+#legacy .body .small { font-size: 20px; line-height: 1.22; }
+#legacy .legacy-note { border-top: 1px solid var(--rule); padding-top: 7px; }
+.legacy-note strong { color: var(--warm); }
+@media screen and (max-aspect-ratio: 999/1000) {
+  #mutation .body, #paper-experiment .body { font-size: 19px; gap: 20px; }
+  #mutation .numeric { font-size: 38px; }
+  #mutation-result, #paper-ranks .small, #legacy .body .small { font-size: 17px; }
+  .paper-panel { flex: 0 0 auto; gap: 16px; }
+  .paper-panel h3 { font-size: 21px; }
+  .paper-counts { flex-direction: column; font-size: 17px; gap: 6px; }
+  .paper-counts div { min-height: 0; }
+  .paper-counts strong, .paper-counts span { align-self: center; font-size: 25px; line-height: 1.2; }
+  .paper-panel table { table-layout: fixed; font-size: clamp(14px, 3.8vw, 19px); }
+  .paper-panel :is(th,td) { white-space: normal; overflow-wrap: anywhere; padding-inline: .24em; }
+  #paper-example td { font-size: clamp(16px, 4vw, 22px); }
+  #legacy .plot img { max-height: none; }
+}
+@media print {
+  #paper-experiment #paper-setup { display: none; }
+  #paper-experiment .body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 36px;
+    align-content: center;
+    font-size: 21px;
+  }
+  #paper-experiment .body::before {
+    content: "Шесть алгоритмов решали 11 задач с 30 и 100 переменными. На каждый вариант дали по 30 независимых запусков по 10 секунд.";
+    grid-column: 1 / -1;
+    margin-bottom: 12px;
+    font-size: 24px;
+  }
+  #paper-experiment .body :is(#paper-example, #paper-ranks) { display: flex; justify-content: flex-start; }
+  #paper-experiment .paper-panel h3 { font-size: 22px; }
+  #paper-experiment .paper-panel :is(td,th) { font-size: 19px; white-space: normal; padding-inline: .32em; }
+  #paper-example { gap: 12px; }
 }

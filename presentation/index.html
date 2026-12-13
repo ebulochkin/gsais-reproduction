@@ -151,11 +151,151 @@
 <header><p class="kicker">Реализация</p>
 <h2 id="title-pseudocode">Одно поколение Reference</h2></header>
 <div class="body">
-<div class="split equal edge">
-<div class="stack"><div class="formula compact"><math display="block"><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><msub><mover><mi>c</mi><mo>¯</mo></mover><mi>i</mi></msub><mo>*</mo></msup><mo>+</mo><mi>η</mi></mrow></mfrac><mo>,</mo><msub><mi>π</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mrow><mi>j</mi></mrow></munder><msub><mi>F</mi><mi>j</mi></msub></mrow></mfrac></mrow></math></div>
-<p>Долю π<sub>i</sub> умножаем на размер популяции и округляем до ближайшего целого.</p>
-<p class="small quiet">Для групп с одинаковой стоимостью доли равны. Добавка η = 10<sup>−12</sup> защищает от нулевого знаменателя.</p></div>
-<ol class="pseudocode flow-steps"><li>Вычислить разбиение, роли и квоты групп.</li><li>Провести турниры внутри групп и скрестить родителей.</li><li>Отобрать лучших по <i>f</i>, скрестить элиты разных групп и убрать дубликаты.</li><li>При недоборе использовать резерв и мутации лучшего решения.</li><li>Проверить пять точек около текущего лучшего решения.</li></ol></div>
+  <div class="walk-steps" role="group" aria-label="Этапы одного поколения" hidden>
+    <button type="button" aria-controls="gen-quota" aria-pressed="true"><span>1</span> Квоты</button>
+    <button type="button" aria-controls="gen-parents" aria-pressed="false"><span>2</span> Турниры</button>
+    <button type="button" aria-controls="gen-select" aria-pressed="false"><span>3</span> Отбор и элиты</button>
+    <button type="button" aria-controls="gen-size" aria-pressed="false"><span>4</span> Ровно 100</button>
+    <button type="button" aria-controls="gen-local" aria-pressed="false"><span>5</span> Пять проб</button>
+  </div>
+
+  <div class="gen-panel" id="gen-quota">
+    <div>
+      <h3>Как разделить 100 мест?</h3>
+      <p>DBSCAN выделил две группы по 50 особей. Обе прошли фильтр. Для каждой мы уже скорректировали среднюю стоимость.</p>
+      <div class="formula compact"><math display="block">
+        <msub><mi>F</mi><mi>i</mi></msub><mo>=</mo>
+        <mfrac><mn>1</mn><mrow><msubsup><mover><mi>c</mi><mo>¯</mo></mover><mi>i</mi><mo>*</mo></msubsup><mo>+</mo><mi>η</mi></mrow></mfrac>
+        <mo>,</mo><mspace width=".55em"></mspace>
+        <msub><mi>π</mi><mi>i</mi></msub><mo>=</mo>
+        <mfrac><msub><mi>F</mi><mi>i</mi></msub><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>F</mi><mi>j</mi></msub></mrow></mfrac>
+      </math></div>
+      <p>Чем меньше стоимость группы, тем больше её вес <i>Fᵢ</i> и доля <i>πᵢ</i>.</p>
+      <p class="small quiet">η = 10<sup>−12</sup> защищает от деления на ноль.</p>
+    </div>
+    <div>
+      <table aria-label="Доли и квоты после поправки стоимости">
+        <thead><tr><th>Вид</th><th class="num">Стоимость</th><th class="num">Доля</th><th class="num">Мест</th></tr></thead>
+        <tbody>
+          <tr><th class="accent">A</th><td class="num" data-gen="cost">3,65</td><td class="num" data-gen="shareA">54,3%</td><td class="num accent" data-gen="a">54</td></tr>
+          <tr><th class="warm">B</th><td class="num">4,34</td><td class="num" data-gen="shareB">45,7%</td><td class="num warm" data-gen="b">46</td></tr>
+        </tbody>
+      </table>
+      <div class="gen-quota-bar" aria-hidden="true"><span>A · <b data-gen="a">54</b></span><span>B · <b data-gen="b">46</b></span></div>
+      <div class="gen-options gen-cost" hidden>
+        <label for="gen-cost-a">Стоимость A</label>
+        <input id="gen-cost-a" type="range" min="2" max="8" value="3.65" step="0.01">
+        <button type="button">Вернуть 3,65</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gen-panel" id="gen-parents" hidden>
+    <div>
+      <h3>Одна пара внутри группы A</h3>
+      <p>В каждой случайной тройке побеждает особь с минимальным <i>f</i>.</p>
+      <div class="gen-duel" aria-label="Из трёх значений функции выбираем 1,3"><span>2,4</span><strong>1,3</strong><span>1,9</span> → <b>Родитель 1</b></div>
+      <div class="gen-duel" aria-label="Во втором турнире выбираем 1,4"><span>1,5</span><span>2,2</span><strong>1,4</strong> → <b>Родитель 2</b></div>
+      <p class="small quiet">Один турнир даёт одного родителя. Одна особь может выиграть несколько раз. Пара даёт двух детей.</p>
+    </div>
+    <div>
+      <h3>Сколько детей нужно группе A?</h3>
+      <div class="gen-equation"><span data-gen="a">54</span> × 0,75 = <span data-gen="raw">40,5</span> → <strong data-gen="ca">41</strong></div>
+      <p class="small quiet">Доля скрещивания задана в настройках. Округляем до ближайшего целого, при 0,5 — вверх.</p>
+      <div class="gen-counts">
+        <span><b data-gen="calls">42</b>Турниров</span>
+        <span><b data-gen="pairs">21</b>Скрещиваний</span>
+        <span><b data-gen="calls">42</b>Оценок <i>f</i></span>
+        <span><b data-gen="ca">41</b>В отбор</span>
+      </div>
+      <p id="gen-last-pair">У последней пары оцениваем обоих детей, в отбор берём первого.</p>
+    </div>
+  </div>
+
+  <div class="gen-panel" id="gen-select" hidden>
+    <div>
+      <h3>Кто займёт места?</h3>
+      <p>Ранжируем исходные решения и детей вместе. Оставляем лучших по <i>f</i> в пределах квоты.</p>
+      <table class="table-tight" aria-label="Кандидаты на отбор по группам">
+        <thead><tr><th>Вид</th><th class="num">Было</th><th class="num">Дети</th><th class="num">Всего</th><th class="num">Взяли</th></tr></thead>
+        <tbody>
+          <tr><th class="accent">A</th><td class="num">50</td><td class="num" data-gen="ca">41</td><td class="num" data-gen="ta">91</td><td class="num accent" data-gen="a">54</td></tr>
+          <tr><th class="warm">B</th><td class="num">50</td><td class="num" data-gen="cb">35</td><td class="num" data-gen="tb">85</td><td class="num warm" data-gen="b">46</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Скрещиваем лидеров двух групп</h3>
+      <div class="gen-cross"><b>Лучший A</b> × <b>Лучший B</b> → <strong>2 ребёнка</strong></div>
+      <p>От каждой группы берём одну особь с минимальным <i>f</i>. Оба лидера уже в отобранной сотне.</p>
+      <div class="gen-equation"><b class="accent" data-gen="a">54</b> + <b class="warm" data-gen="b">46</b> + 2 = <strong>102</strong></div>
+    </div>
+  </div>
+
+  <div class="gen-panel" id="gen-size" hidden>
+    <div>
+      <h3>Убираем точные копии</h3>
+      <p>В списке 102 кандидата. Если у нескольких решений совпадают все координаты, оставляем одно.</p>
+      <div class="gen-options gen-switch" role="group" aria-label="Сценарий после удаления повторов">
+        <button type="button" aria-pressed="true" aria-controls="gen-fill">Недобор</button>
+        <button type="button" aria-pressed="false" aria-controls="gen-trim">Перебор</button>
+      </div>
+      <div class="gen-equation" id="gen-distinct">102 − 5 повторов = <strong>97</strong></div>
+    </div>
+    <div id="gen-fill">
+      <h3>Мутируем прежнего лидера</h3>
+      <p>Берём лучшее решение на начало поколения. В этом примере меняем по одной координате в каждой копии.</p>
+      <div class="gen-mutations" aria-label="В каждой копии изменена одна из трёх координат">
+        <span><small>Лидер</small>(2, 4, 6)</span> →
+        <span><small>Копия 1</small>(<b>3</b>, 4, 6)</span>
+        <span><small>Копия 2</small>(2, <b>5</b>, 6)</span>
+        <span><small>Копия 3</small>(2, 4, <b>7</b>)</span>
+      </div>
+      <div class="gen-equation">97 + 3 = <strong>100</strong></div>
+    </div>
+    <div id="gen-trim" hidden>
+      <h3>Оставляем 100 лучших</h3>
+      <p>Сортируем общий список по возрастанию <i>f</i>. Отсекаем два решения с наибольшими значениями.</p>
+      <div class="gen-trimmed" aria-label="Отсекаем места 101 и 102">
+        <span><small>98-е</small>6,1</span><span><small>99-е</small>6,3</span><span><small>100-е</small>6,5</span><span><small>101-е</small><s>7,2</s></span><span><small>102-е</small><s>7,5</s></span>
+      </div>
+      <div class="gen-equation">102 − 2 = <strong>100</strong></div>
+    </div>
+  </div>
+
+  <div class="gen-panel" id="gen-local" hidden>
+    <div>
+      <h3>Уточняем лучшее решение</h3>
+      <p>Делаем пять проб около лидера. Если новая точка лучше, следующую пробу начинаем уже от неё.</p>
+      <p class="small quiet">Добавляем гауссов шум. Стандартное отклонение по каждой координате равно 1% её диапазона.</p>
+      <div class="gen-equation">Рекорд <i>f</i> &nbsp; 1,20 → <strong>0,96</strong></div>
+    </div>
+    <div>
+      <table class="table-tight" aria-label="Пример последовательного обновления рекорда функции">
+        <thead><tr><th>Проба</th><th class="num">Значение <i>f</i></th><th class="num">Рекорд</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td class="num">1,32</td><td class="num">1,20</td></tr>
+          <tr class="soft-row"><th>2</th><td class="num">1,14</td><td class="num emph">1,14 ↓</td></tr>
+          <tr class="soft-row"><th>3</th><td class="num">1,09</td><td class="num emph">1,09 ↓</td></tr>
+          <tr><th>4</th><td class="num">1,15</td><td class="num">1,09</td></tr>
+          <tr class="soft-row"><th>5</th><td class="num">0,96</td><td class="num emph">0,96 ↓</td></tr>
+        </tbody>
+      </table>
+      <p class="small quiet">Пример. Стрелка отмечает улучшение.</p>
+    </div>
+  </div>
+
+  <div class="walk-controls" hidden>
+    <p aria-live="polite" aria-atomic="true"></p>
+    <button type="button">Далее →</button>
+  </div>
+
+  <ol class="gen-summary" start="2">
+    <li>В группе A два турнира по три особи дают пару родителей. Пар — <b data-gen="pairs">21</b>. Вычислений <i>f</i> — <b data-gen="calls">42</b>, в отбор берём <b data-gen="a">54</b> × 0,75 ≈ <b data-gen="ca">41</b>.</li>
+    <li>По <i>f</i> берём в группе A <b data-gen="a">54</b> из <b data-gen="ta">91</b>, в группе B <b data-gen="b">46</b> из <b data-gen="tb">85</b>. Скрещиваем лидеров групп и добавляем двух детей. Итого 102 кандидата.</li>
+    <li>Убираем повторы. Из 102 разных точек берём 100 лучших. Если осталось 97, добираем три мутации лидера.</li>
+    <li>Пять локальных проб могут обновить рекорд. Размер популяции остаётся равным 100.</li>
+  </ol>
 </div>
 <footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=6">Статья, формулы (10)–(13)</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Algorithm_GSAIS_DBSCAN_Benchmark.m">Опубликованный цикл</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/SelectNewGeneration.m">Отбор нового поколения</a><span class="slide-number">10/26</span></footer>
 </section>
@@ -164,36 +304,82 @@
 <header><p class="kicker">Реализация</p>
 <h2 id="title-mutation">Когда появляются дополнительные мутации?</h2></header>
 <div class="body">
-<p class="lead">Возьмём группу с квотой 100. После скрещивания уже есть 75 потомков. Квота мутации равна 20.</p>
-<div class="split equal edge"><div class="stack"><h3>Reference</h3><div class="numeric">75 &lt; 20</div><p>Код сравнивает общее число потомков с квотой мутации. Условие ложно, отдельная фаза пропускается.</p></div>
-<div class="stack"><h3>Modified</h3><div class="numeric">75 &lt; 75 + 20</div><p>По схеме на рис. 4 нужны ещё 20 мутантов. Мы изменили только условие завершения этой фазы.</p></div></div>
-<p class="small quiet">В обеих версиях остаются мутации при доборе и локальные пробы. Дополнительные оценки расходуют общий бюджет.</p>
+  <p class="lead">У группы 100 особей и квота 100 мест. Уже есть 75 потомков от скрещивания (75%). Квота мутации — 20 особей (20%). Мы изменили только условие цикла.</p>
+  <div class="split equal edge">
+    <div class="stack">
+      <h3>Reference · как в коде авторов</h3>
+      <p class="numeric">75 &lt; 20 <span>нет</span></p>
+      <p>Код сравнивает число всех потомков с квотой мутации. Потомков уже больше 20, поэтому цикл пропускается.</p>
+      <p class="small"><strong>100 + 75 = 175</strong> кандидатов на 100 мест.</p>
+    </div>
+    <div class="stack">
+      <h3>Modified · условие из статьи</h3>
+      <p class="numeric">75 &lt; 75 + 20 <span>да</span></p>
+      <p>Цель — 95 потомков. Ещё 20 раз случайно выбираем одну из 100 исходных особей и меняем её копию.</p>
+      <p class="small"><strong>100 + 75 + 20 = 195</strong> кандидатов на 100 мест.</p>
+    </div>
+  </div>
+  <p class="small quiet">Это мутации до отбора. При недоборе после отбора обе версии меняют копии лучшего решения.</p>
+  <p id="mutation-result"><!-- BEGIN mutation-result -->В нашем эксперименте Reference дал меньшую ошибку, чем Modified, <strong>в 294 из 360 пар запусков</strong>. На каждый запуск мы дали 10 000 оценок функции.<!-- END mutation-result --></p>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=7">Статья, рис. 4, строка 28</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/GenerateClusterOffspring.m#L19-L75">Фаза мутации в MATLAB</a><a href="../src/gsais/reference.py">Вариант Modified</a><span class="slide-number">11/26</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=7">Статья, рис. 4, строка 28</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/GenerateClusterOffspring.m#L19-L75">Фаза мутации в MATLAB</a><a href="../src/gsais/reference.py">Вариант Modified</a><a href="../results/reference/comparisons.csv">Наши результаты</a><span class="slide-number">11/26</span></footer>
 </section>
 
 <section aria-labelledby="title-paper-experiment" class="slide" id="paper-experiment">
-<header><p class="kicker">Эксперименты</p>
-<h2 id="title-paper-experiment">Что показали эксперименты авторов?</h2><p class="subtitle">Один запуск длился 10 секунд в MATLAB R2024a на оборудовании НИУ ВШЭ</p></header>
+<header><p class="kicker">Эксперимент авторов · MATLAB R2024a, НИУ ВШЭ</p>
+<h2 id="title-paper-experiment">Кто нашёл лучшее решение за 10 секунд?</h2></header>
 <div class="body">
-<div class="split equal edge">
-<div class="stack">
-<p>11 стандартных функций, две размерности, по 30 независимых запусков. Сравнение с ГА и четырьмя адаптивными вариантами DE.</p>
-<p>На F9 при <i>d</i> = 100 ГА оценил около 1,01 млн решений, GSAIS — около 197 тыс.</p>
+  <div class="walk-steps" role="group" aria-label="Эксперимент авторов" hidden>
+    <button type="button" aria-controls="paper-setup" aria-pressed="true"><span>1</span> Условия</button>
+    <button type="button" aria-controls="paper-example" aria-pressed="false"><span>2</span> Задача Розенброка</button>
+    <button type="button" aria-controls="paper-ranks" aria-pressed="false"><span>3</span> Все 11 задач</button>
+  </div>
+  <div class="paper-panel" id="paper-setup">
+    <h3>Шесть алгоритмов решали одни и те же задачи за одинаковое время</h3>
+    <div class="paper-counts">
+      <div><strong>11</strong>тестовых функций</div><span>×</span>
+      <div><strong>2</strong>варианта каждой функции<br>с 30 и 100 переменными</div><span>×</span>
+      <div><strong>30</strong>независимых запусков<br>по 10 секунд</div><span>=</span>
+      <div><strong>660</strong>запусков на алгоритм</div>
+    </div>
+    <p>В сравнении участвовали GSAIS, обычный генетический алгоритм (ГА) и четыре варианта дифференциальной эволюции — jSO-PA, LSHADE-RSP, L-SRTDE и RDE.</p>
+  </div>
+  <div class="paper-panel" id="paper-example">
+    <h3>Одна задача · функция Розенброка (F9), 100 переменных</h3>
+    <div class="table-scroll">
+      <table aria-label="Число проверок и средняя ошибка на функции Розенброка">
+        <thead><tr><th scope="col">Алгоритм</th><th scope="col" class="num">В среднем проверок за 10 секунд</th><th scope="col" class="num">Средняя ошибка за 30 запусков</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Обычный ГА</th><td class="num">1 009 252</td><td class="num">8 846,2</td></tr>
+          <tr class="soft-row"><th scope="row">GSAIS</th><td class="num">197 246</td><td class="num emph">56,4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Одна проверка — вычисление функции в одной точке. Чем ближе результат к нулю, тем лучше.</p>
+  </div>
+  <div class="paper-panel" id="paper-ranks">
+    <h3>Итоговые места по среднему рангу Фридмана</h3>
+    <div class="table-scroll">
+      <table class="table-tight" aria-label="Итоговые места по всем 11 функциям">
+        <thead><tr><th scope="col">Алгоритм</th><th class="num" scope="col">30 переменных</th><th class="num" scope="col">100 переменных</th></tr></thead>
+        <tbody>
+          <tr class="soft-row"><th scope="row">GSAIS</th><td class="num">3-е</td><td class="num emph">1-е</td></tr>
+          <tr><th scope="row">jSO-PA</th><td class="num">2-е</td><td class="num">2-е</td></tr>
+          <tr><th scope="row">LSHADE-RSP</th><td class="num emph">1-е</td><td class="num">3-е</td></tr>
+          <tr><th scope="row">Обычный ГА</th><td class="num">4-е</td><td class="num">4-е</td></tr>
+          <tr><th scope="row">L-SRTDE</th><td class="num">5-е</td><td class="num">5-е</td></tr>
+          <tr><th scope="row">RDE</th><td class="num">6-е</td><td class="num">6-е</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small quiet">Чем ниже средний ранг, тем выше место. У GSAIS средние ранги 2,55 и 1,50 соответственно.</p>
+  </div>
+  <div class="walk-controls" hidden>
+    <p aria-live="polite"></p>
+    <button type="button">К примеру →</button>
+  </div>
 </div>
-<div class="stack">
-<div class="table-scroll"><table>
-<thead><tr><th scope="col">Размерность</th><th class="num" scope="col">Ранг GSAIS</th><th class="num" scope="col">Средний ранг</th></tr></thead>
-<tbody>
-<tr><td>30</td><td class="num">3 из 6</td><td class="num">2,55</td></tr>
-<tr><td>100</td><td class="num emph">1 из 6</td><td class="num">1,50</td></tr>
-</tbody>
-</table></div>
-<p class="small quiet">Таблица 5. Меньший средний ранг означает лучшее место.</p>
-</div>
-</div>
-</div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=9">Gromov et al. §3.3–3.5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=13">Gromov et al. табл. 5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=16">Gromov et al. табл. 7</a><span class="slide-number">12/26</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=9">Gromov et al. §3.3–3.5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=13">Gromov et al. табл. 4–5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=16">Gromov et al. табл. 7</a><span class="slide-number">12/26</span></footer>
 </section>
 
 <section class="slide" id="legacy" aria-labelledby="title-legacy">
@@ -201,6 +387,7 @@
 <h2 id="title-legacy">Почему важна версия алгоритма?</h2></header>
 <div class="body">
 <figure class="plot"><img src="../results/author-comparison.svg" alt="Ошибка авторского кода и первой реконструкции относительно GA, размерности 30 и 100."></figure><!-- BEGIN paired-finding --><p class="small quiet">Слева от единицы ошибка ниже, чем у GA. Код авторов в Octave выиграл у GA 143 из 144 пар. Оранжевым показана первая реконструкция по формулам статьи.</p><!-- END paired-finding -->
+<p class="small quiet legacy-note"><strong>*</strong> В первой версии мы не объединяли шумовые точки DBSCAN в одну группу. Когда все точки попадали в шум, скрещивание становилось невозможным. Это могло ухудшить результат.</p>
 </div>
 <footer class="sources"><a href="../results/author-paired.csv">Прямое сравнение</a><a href="../results/author-comparisons.csv">Парные проверки</a><a href="../experiments/author_probe/README.md">Протокол Octave</a><span class="slide-number">13/26</span></footer>
 </section>
