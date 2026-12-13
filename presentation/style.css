@@ -440,6 +440,19 @@ table .soft-row { background: var(--soft); }
 }
 #question figure img { max-height: 390px; }
 #clusters .stack { gap: 12px; }
+#interactions .body { gap: 12px; }
+#interactions .influence-mean { text-align: center; }
+#interactions .small { font-size: 20px; }
+#interactions .num { font-weight: 650; }
+#interactions .influence-examples { gap: 48px; }
+#interactions .stack { gap: 14px; }
+#interactions .table-tight td { padding-block: .52em; }
+@media screen and (max-aspect-ratio: 999/1000) {
+  #interactions .influence-examples { gap: 15px; }
+  #interactions figure { width: min(100%, 660px); margin-inline: auto; }
+  #interactions .small { font-size: clamp(16px, 3.2vw, 20px); }
+  #interactions table { font-size: clamp(16px, 3.6vw, 22px); }
+}
 #roles .body, #roles .stack { gap: 16px; }
 #roles .formula { font-size: 30px; }
 #roles .body .small { font-size: 20px; }
