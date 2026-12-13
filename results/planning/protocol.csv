@@ -1,0 +1,16 @@
+field,value
+suite,all
+seed,20261213
+map_seed,871043
+named_repeats,30
+holdout_repeats,3
+holdout_maps,30
+budget,5000
+post_budget,3000
+population,100
+grid_levels,161
+jobs,2
+python,3.12.3
+numpy,2.3.0
+system,Darwin
+machine,arm64
