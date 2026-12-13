@@ -1,0 +1,163 @@
+"""Short, projector-sized views of the measured series for the oral presentation."""
+
+import csv
+from collections import defaultdict
+import gzip
+from pathlib import Path
+
+import matplotlib
+import numpy as np
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Circle
+from matplotlib.ticker import MaxNLocator
+
+from experiments.planning import NAMED, blocked_island
+from experiments.report import _save
+
+ASSETS = Path(__file__).resolve().parent / "assets"
+RESULTS = ASSETS.parents[1] / "results"
+TEAL, RUST, INK, GRAY = "#006a67", "#a14b20", "#172936", "#485f69"
+
+
+def read(path):
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(RESULTS / path, "rt", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
+
+
+def clean(axis):
+    axis.spines[["top", "right"]].set_visible(False)
+    axis.spines[["left", "bottom"]].set_color("#8da2aa")
+    axis.grid(axis="y", color="#dce4e4", linewidth=0.8)
+    axis.set_axisbelow(True)
+
+
+def convergence():
+    groups = defaultdict(lambda: defaultdict(list))
+    for r in read("reference/dynamics.csv.gz"):
+        if r["dimension"] == "100" and int(r["nfe"]) >= 100:
+            groups[r["case"], r["method"]][int(r["nfe"])].append(float(r["best"]))
+    figure, axes = plt.subplots(1, 3, figsize=(12, 4))
+    for ax, (case, name) in zip(axes, (("sphere", "Сфера"), ("rastrigin", "Растригин"),
+                                       ("rosenbrock", "Розенброк"))):
+        clean(ax)
+        ax.set_title(name, loc="left", fontsize=16, fontweight="semibold")
+        for method, label, color, line in (("ga", "GA", RUST, "--"),
+                                          ("modified", "Modified", "#635193", ":"),
+                                          ("reference", "Reference", TEAL, "-")):
+            runs = groups[case, method]
+            counts = sorted(runs)
+            series = np.array([runs[n] for n in counts])
+            q1, median, q3 = np.quantile(series, [.25, .5, .75], axis=1)
+            x = np.asarray(counts) / 1000
+            ax.fill_between(x, q1, q3, color=color, alpha=.12, lw=0)
+            ax.plot(x, median, line, color=color, linewidth=2.3, label=label)
+        ax.set_yscale("log")
+        ax.set_xlim(0, 10)
+        ax.set_xticks([0, 2, 4, 6, 8, 10])
+        ax.set_xlabel("Оценки функции, тыс.")
+    axes[0].set_ylabel("Лучшая ошибка")
+    handles, labels = axes[0].get_legend_handles_labels()
+    figure.legend(handles[::-1], labels[::-1], loc="lower center", ncol=3, frameon=False)
+    figure.subplots_adjust(top=.85, bottom=.31, left=.08, right=.985, wspace=.34)
+    _save(figure, ASSETS / "talk-convergence.svg")
+    plt.close(figure)
+
+
+def map_differences():
+    pairs = defaultdict(dict)
+    for r in read("planning/runs.csv"):
+        if r["map"].startswith("random-") and r["method"] in ("ga", "reference"):
+            if r["feasible"] != "1":
+                raise ValueError("Length comparison requires feasible paths for both solvers")
+            pairs[r["map"], r["trial"]][r["method"]] = float(r["length"])
+    by_map = defaultdict(list)
+    for (name, _), pair in pairs.items():
+        by_map[name].append(1000 * (pair["ga"] - pair["reference"]))
+    if len(by_map) != 30 or any(len(group) != 3 for group in by_map.values()):
+        raise ValueError("Expected three shared starts on each of 30 maps")
+    values = np.sort([np.median(group) for group in by_map.values()])
+    mid = np.median(values)
+    fig, axis = plt.subplots(figsize=(11.6, 3.9))
+    clean(axis)
+    axis.bar(np.arange(1, len(values) + 1), values, width=.78,
+             color=[TEAL if v > 0 else RUST for v in values])
+    axis.axhline(0, color=INK, lw=1.1)
+    axis.axhline(mid, color=INK, lw=1.25, ls="--")
+    axis.set(xlim=(.35, 30.65), ylim=(-25, 82), ylabel="Длина GA − длина Reference, мм",
+             xlabel="Карты по возрастанию разности длин")
+    axis.set_xticks([1, 5, 10, 15, 20, 25, 30])
+    axis.text(1, 65, f"Reference короче на {sum(values > 0)} картах", color=TEAL,
+              fontsize=16, fontweight="semibold")
+    axis.text(1, 49, f"GA короче на {sum(values < 0)} картах", color=RUST, fontsize=15)
+    axis.text(1, mid+3, f"Медиана {mid:.1f} мм".replace(".", ","), color=INK, fontsize=14)
+    fig.subplots_adjust(left=.085, right=.98, bottom=.23, top=.97)
+    _save(fig, ASSETS / "talk-holdout.svg")
+    plt.close(fig)
+
+
+def gates():
+    problem = NAMED["gap50"]
+    runs = [r for r in read("planning/runs.csv") if r["map"] == "gap50"
+            and r["method"] == "reference" and r["feasible"] == "1"]
+    row = sorted(runs, key=lambda x: float(x["length"]))[(len(runs) - 1) // 2]
+    route = problem.waypoints(np.fromstring(row["waypoint_y"], sep=" "))
+    fig, axis = plt.subplots(figsize=(5.4, 3.95))
+    for x, y, radius in problem.obstacles:
+        axis.add_patch(Circle((x, y), radius, fc="#d2dada", ec=GRAY))
+        axis.add_patch(Circle((x, y), radius+problem.robot_radius+problem.safety_margin,
+                              ls="--", fc="none", ec=GRAY))
+    axis.plot(*route.T, color=TEAL, lw=2.5, marker="o", markersize=4)
+    axis.scatter(*route[[0,-1]].T, color=INK, s=35, zorder=4)
+    axis.set(xlim=(0, 12), ylim=(0, 8), aspect="equal", xlabel="x, м", ylabel="y, м")
+    axis.set_xticks([0, 3, 6, 9, 12])
+    axis.set_yticks([0, 2, 4, 6, 8])
+    for spine in axis.spines.values():
+        spine.set_color("#92a5ad")
+    fig.subplots_adjust(left=.13, right=.97, top=.96, bottom=.18)
+    _save(fig, ASSETS / "talk-gates.svg")
+    plt.close(fig)
+
+
+def closure(examples=False):
+    paths = {r["phase"]: r for r in read("planning/grid.csv") if r["map"] == "island"}
+    panels = [(NAMED["island"], paths["static"], "До перекрытия"),
+              (blocked_island(), paths["closed"], "После перекрытия")]
+    if examples:
+        runs = {r["trial"]: r for r in read("planning/runs.csv")
+                if r["map"] == "island" and r["phase"] == "warm" and r["method"] == "reference"}
+        panels = [(blocked_island(), runs[n], f"Запуск {n}") for n in ("1", "0")]
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 3.95))
+    for ax, (problem, row, title) in zip(axes, panels):
+        route = problem.waypoints(np.fromstring(row["waypoint_y"], sep=" "))
+        valid = bool(problem.metrics(route[1:-1, 1])["feasible"])
+        for i, (cx, cy, r) in enumerate(problem.obstacles):
+            color = RUST if i else "#60747e"
+            ax.add_patch(Circle((cx, cy), r, fc="#edc0a3" if i else "#d2dada", ec=color, lw=1.4))
+            ax.add_patch(Circle((cx, cy), r+problem.robot_radius+problem.safety_margin,
+                                fc="none", ec=color, ls="--", lw=1.4))
+        ax.plot(*route.T, color=TEAL if valid else RUST, lw=2.8, marker="o", markersize=5,
+                ls="-" if valid else "--")
+        ax.scatter(*route[[0,-1]].T, color=INK, s=42, zorder=4)
+        ax.set(xlim=(0, 12), ylim=(0, 8), aspect="equal", xlabel="x, м", ylabel="y, м")
+        status = f'{float(row["length"]):.3f} м'.replace(".", ",") if valid else "путь недопустим"
+        ax.set_title(f"{title}   ·   {status}", fontsize=15, color=INK, fontweight="semibold")
+        ax.yaxis.set_major_locator(MaxNLocator(nbins=4, integer=True))
+        for spine in ax.spines.values():
+            spine.set_color("#92a5ad")
+    fig.subplots_adjust(left=.05, right=.99, top=.86, bottom=.18, wspace=.12)
+    _save(fig, ASSETS / ("talk-examples.svg" if examples else "talk-closure.svg"))
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    with plt.rc_context({"svg.hashsalt": "gsais-talk", "font.size": 13, "text.color": INK,
+                         "axes.labelcolor": INK, "axes.titlecolor": INK,
+                         "xtick.color": GRAY, "ytick.color": GRAY}):
+        convergence()
+        map_differences()
+        gates()
+        closure()
+        closure(examples=True)

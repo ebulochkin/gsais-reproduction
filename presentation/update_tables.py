@@ -94,7 +94,7 @@ def map_table(planning, grid, maps):
             row = planning[name, "static", method]
             cells.append(f'{row["feasible"]}/{row["trials"]}<br/>{number(row["median_length"], 3)}')
         rows.append([label, *cells, number(grid[name], 3)])
-    heading = "Ширина прохода" if "gap50" in maps else "Карта"
+    heading = "Просвет" if "gap50" in maps else "Карта"
     return table([heading, *(METHODS[m] for m in ROBOT), "Граф, м"], rows)
 
 
@@ -124,14 +124,55 @@ def backup_table():
     data = {(r["method"], r["policy"]): r for r in read("planning/archive-summary.csv")}
     rows = []
     for method in ROBOT:
-        cells = [METHODS[method]]
-        for policy in ("warm", "diverse", "restart"):
-            record = data[method, policy]
-            cells.append(f'{record["feasible"]}/{record["trials"]}')
-        kept = data[method, "diverse"]
-        cells.append(f'{kept["valid_at_100"]}/{kept["trials"]}')
+        warm, diverse = data[method, "warm"], data[method, "diverse"]
+        rows.append([METHODS[method], f'{warm["feasible"]}/{warm["trials"]}',
+                     f'{diverse["valid_at_100"]}/{diverse["trials"]}',
+                     f'{warm["restored"]}/{warm["blocked"]} → {diverse["restored"]}/{diverse["blocked"]}'])
+    return table(["Метод", "100 лучших", "Оба обхода", "Восстановлено при блокировке"], rows)
+
+
+def compact_benchmarks(summary):
+    rows = []
+    for case, label in CASES.items():
+        ref = summary["main", case, 100, "reference"]
+        cells = [number(summary["main", case, 100, m]["median"]) for m in ROBOT]
+        interval = f'{number(ref["q1"])} – {number(ref["q3"])}'
+        rows.append([label, *cells, interval])
+    return table(["Функция", "Reference", "Modified", "GA", "Q₁ – Q₃ у Reference"], rows)
+
+
+def mechanism_table(tests):
+    data = {(t["case"], t["second"]): t for t in tests if t["suite"] == "ablation"}
+    variants = [("no_interaction", "Без поправок к стоимости"),
+                ("gaussian", "Только гауссова мутация"),
+                ("random_roles", "Случайные роли"),
+                ("no_local", "Без локальных проб")]
+    rows = []
+    for variant, name in variants:
+        cells = [name]
+        for case in ("sphere", "rastrigin", "rosenbrock"):
+            t = data[case, variant]
+            total = sum(int(t[k]) for k in ("wins", "ties", "losses"))
+            label = f'{t["wins"]}/{total}'
+            if float(t["p_holm"]) < 0.05:
+                label = f'<strong class="emph">{label}*</strong>'
+            cells.append(label)
         rows.append(cells)
-    return table(["Метод", "100 лучших", "Оба обхода", "С нуля", "Оба обхода к 100-й оценке"], rows)
+    return table(["Изменение в контроле", "Сфера", "Растригин", "Розенброк"], rows)
+
+
+def objectives_table():
+    records = {(r["function_id"], r["point_id"]): r for r in read("author-objectives.csv")
+               if r["dimension"] == "100"}
+    rows = []
+    for fid, point, desc in (("F1", "zero", "все 0"), ("F6", "cancel_pair", "1, −1, далее 0"),
+                             ("F7", "ones", "все 1"), ("F10", "shifted_minimum", "все 100")):
+        r = records[fid, point]
+        def value(key):
+            v = float(r[key])
+            return str(int(v)) if v.is_integer() else number(v, 3)
+        rows.append([f"{fid}, {desc}", value("table11_literal"), value("public_octave")])
+    return table(["Функция и точка", "Формула из таблицы 11", "Функция из архива MATLAB"], rows)
 
 
 def prior_results():
@@ -139,9 +180,8 @@ def prior_results():
                   and r["first"] == "matlab" and r["second"] == "ga"]
     wins = sum(int(r["wins"]) for r in comparison)
     total = sum(int(r["trials"]) for r in comparison)
-    paired = (f'<p class="small quiet">Слева от единицы ошибка ниже, чем у GA. '
-              f'Код авторов в Octave выиграл у GA {wins} из {total} пар. '
-              'Оранжевым показана первая реконструкция по формулам статьи.</p>')
+    paired = (f'<p class="lead">Код авторов в Octave выиграл у нашего GA {wins} из {total} пар.</p>'
+              '<p class="small quiet">6 функций × 2 размерности × 12 общих стартов. По 10 000 оценок на метод. Ромбы — первая реконструкция. Слева от вертикали ошибка меньше, чем у GA.</p>')
     first = [r for r in read("comparisons.csv") if r["family"] == "benchmark" and r["comparison"] == "ga"]
     wins = sum(int(r["losses"]) for r in first)
     total = sum(int(r[k]) for r in first for k in ("wins", "losses", "ties"))
@@ -177,27 +217,25 @@ def main():
                   and r["first"] == "reference" and r["second"] == "ga")
     gap = (float(planning["gap50", "static", "ga"]["median_length"])
            - float(planning["gap50", "static", "reference"]["median_length"]))
-    gate_finding = (f'<p class="callout small">В проходе 0,50 м разность медиан GA и Reference равна '
-                    f'{number(100 * gap, 1)} см. Победы Reference по штрафной стоимости — '
-                    f'{narrow["wins"]}/30.</p>')
+    gate_finding = (f'<p class="lead">При просвете 0,50 м у Reference {narrow["wins"]} побед из 30 над GA. '
+                    f'Разность медиан — {number(100 * gap, 1)} см.</p>')
     reference_ms = number(planning["holdout", "static", "reference"]["median_ms"], 1)
     ga_ms = number(planning["holdout", "static", "ga"]["median_ms"], 1)
     stages = read("reference/stages.csv")
-    stage_note = (f'Разбиения и отбор групп совпали с Octave на {len(stages)} снимках. '
-                  'Для первых 12 стартов сравниваем и конечную ошибку.')
+    stage_note = (f'На {len(stages)} общих снимках Python и Octave дали одинаковые группы, допуск и квоты. '
+                  'По четыре снимка первого старта каждой задачи.')
     ga = count_improvements(tests, "main", "ga")
     modified = count_improvements(tests, "main", "modified")
     single = count_improvements(tests, "ablation", "single")
     roles = count_improvements(tests, "ablation", "no_interaction")
-    warm = planning["island", "warm", "reference"]
-    fresh = planning["island", "restart", "reference"]
-    benchmark_result = (f'<p class="callout small">С учётом обеих размерностей Reference обходит GA '
-                        f'в {victories} из {pairs} пар. Преимущество перед Modified подтверждается в {modified} из 12 постановок после поправки Холма.</p>')
-    ablation = (f'<p class="small quiet">У Reference преимущество перед режимом без поправок стоимости '
-                f'в {roles} из 3 постановок по тесту знаков с поправкой Холма. По 30 парных стартов, d = 100.</p>')
-    holdout_result = (f'<p class="small quiet">При неудаче учитываем 5 001 оценку. Справа сравниваем '
-                      f'медиану парных разностей по трём стартам на карту. Reference выиграл у GA на {holdout["wins"]} картах '
-                      f'из 30, <i>p</i><sub>Холм</sub> = {number(holdout["p_holm"])}. Медиана времени — {reference_ms} мс у Reference и {ga_ms} мс у GA.</p>')
+    benchmark_result = (f'<p class="lead">При <i>d</i> = 30 и 100 у Reference {victories} побед из {pairs} пар против GA.</p>'
+                        f'<p class="small quiet">Преимущество перед GA значимо в {ga} из 12 постановок, '
+                        f'перед Modified — в {modified} из 12. Парный тест знаков с поправкой Холма.</p>')
+    ablation = (f'<p class="lead">Поправки к стоимости помогли в {roles} из 3 задач. '
+                'Они меняют и квоты, и отсев групп по знаку стоимости.</p>')
+    holdout_result = (f'<p class="small quiet">Три общих старта на карту. Столбец показывает медиану трёх разностей. '
+                      f'<i>p</i> после поправки Холма = {number(holdout["p_holm"])}. '
+                      f'Медиана времени поиска у Reference {reference_ms} мс, у GA {ga_ms} мс.</p>')
     hits = [int(r["first_fe"]) for r in read("planning/runs.csv")
             if r["map"] == "island" and r["phase"] == "warm"
             and r["method"] == "reference" and r["first_fe"]]
@@ -205,24 +243,31 @@ def main():
     archive = sum(1 < hit <= 100 for hit in hits)
     reserve = sum(100 < hit <= 110 for hit in hits)
     later = sum(hit > 110 for hit in hits)
-    recovery_result = (
-        f'<p class="small quiet">С архивом у Reference {len(hits)}/{warm["trials"]} успехов. '
-        f'Прежний путь сохранился в {kept} случаях, другие пути архива дали {archive}, '
-        f'случайный резерв — {reserve}, дальнейший поиск — {later}. '
-        f'С новой популяцией успешны {fresh["feasible"]}/{fresh["trials"]} запусков.</p>'
-    )
+    recovery_result = table(["После перекрытия", "100 лучших", "Новый старт"], [
+        [METHODS[m], *(f'{planning["island", phase, m]["feasible"]}/{planning["island", phase, m]["trials"]}'
+                       for phase in ("warm", "restart"))] for m in ROBOT
+    ])
+    categories = [(kept, "старый путь сохранился"), (archive, "другой путь из архива"),
+                  (reserve, "случайный резерв"), (later, "дальнейший поиск")]
+    recovery_result += (f'<p class="lead">Откуда взялись {len(hits)} успехов Reference с архивом?</p>'
+                        + '<div class="recovery-breakdown">'
+                        + ''.join(f'<div><strong>{count}</strong><span>{label}</span></div>'
+                                  for count, label in categories) + '</div>')
     difference = float(holdout["median_difference"])
-    delta_caption = f'Медианная разность длин Reference и GA равна {number(1000 * difference, 1)} мм.'
+    delta_caption = f'Медианный выигрыш по картам {number(-1000 * difference, 1)} мм.'
     if any(planning["holdout", "static", m]["trials"] != planning["holdout", "static", m]["feasible"]
            for m in ("reference", "ga")):
         delta_caption = f'Медианная разность штрафных стоимостей равна {number(difference)}.'
     conclusions = f"""<dl class="definition">
-<dt>Качество</dt><dd>При 10 000 оценок преимущество Reference перед GA подтверждается в {ga} из 12 постановок.</dd>
-<dt>Виды</dt><dd>С теми же операторами Reference превосходит режим с одной группой в {single} из 3 постановок после поправки Холма.</dd>
-<dt>Робот</dt><dd>Reference выиграл на {holdout["wins"]} из 30 новых карт. {delta_caption} После перекрытия помогло сохранение разных обходов.</dd>
+<dt>Поиск</dt><dd>При 10 000 оценок Reference обошёл наш GA в {ga} из 12 постановок. Преимущество над версией с одной группой подтвердилось в {single} из 3 задач.</dd>
+<dt>Маршрут</dt><dd>Reference нашёл более короткий путь на {holdout["wins"]} из 30 новых карт. {delta_caption} GA работал быстрее.</dd>
+<dt>Запасной путь</dt><dd>Сотня лучших путей может вести в один проход. На «Острове» сохранение обоих обходов помогло всем трём методам.</dd>
 </dl>"""
     markers = {
-        "stage-check": stage_note, "paired-finding": paired, "main-bench": benchmark_table(summary, 100),
+        "stage-check": stage_note, "paired-finding": paired, "main-bench": compact_benchmarks(summary),
+        "detailed-bench": benchmark_table(summary, 100),
+        "mechanisms": mechanism_table(tests),
+        "objectives-table": objectives_table(),
         "main-tests": benchmark_result, "small-bench": benchmark_table(summary, 30),
         "parity-table": parity_table(), "single-table": group_table(summary, tests),
         "ablation-note": ablation,
