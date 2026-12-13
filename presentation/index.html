@@ -73,21 +73,18 @@
 <section aria-labelledby="title-roles" class="slide" id="roles">
 <header><p class="kicker">Математическая модель</p>
 <h2 id="title-roles">От доли хищников к роли вида</h2></header>
-<div class="body"><p class="lead">Пусть <i>q</i> — доля хищников в виде. Как по её распределению выбрать одну роль для группы?</p>
-<div class="split equal edge">
+<div class="body">
+<p class="lead">В модели статьи <i>q</i> — доля хищников в виде. Чем крупнее вид, тем сильнее распределение сосредоточено около нуля.</p>
+<div class="split equal">
 <div class="stack">
-<h3>Модель статьи</h3>
+<h3>Плотность на отрезке [0, 1]</h3>
 <div class="formula compact"><math display="block"><mrow><msub><mi>δ</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mi>i</mi></msub><mi>s</mi></mrow><mrow><mi>N</mi></mrow></mfrac><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>ω</mi></mrow></mfrac><mo>)</mo></mrow></math></div>
 <div class="formula compact"><math display="block"><mrow><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>(</mo><mi>q</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>δ</mi><mi>i</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><mrow><mi>exp</mi><mo>(</mo><mo>−</mo><msub><mi>δ</mi><mi>i</mi></msub><mo>)</mo></mrow></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>δ</mi><mi>i</mi></msub><mi>q</mi></mrow></msup></mrow></math></div>
-<p class="small"><i>N</i><sub>i</sub> особей в виде, <i>N</i> особей во всех <i>s</i> видах. Параметр ω задаёт баланс ролей, <i>q</i> ∈ [0, 1].</p>
+<p class="small"><i>N</i><sub>i</sub> — размер вида, <i>N</i> — размер популяции, <i>s</i> — число видов. Параметр <i>ω</i> задаёт баланс ролей.</p>
 </div>
-<div class="stack">
-<h3>Наш первый вариант</h3>
-<div class="formula compact"><math display="block"><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mi>𝔼</mi><mo>[</mo><msub><mi>Q</mi><mi>i</mi></msub><mo>]</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>δ</mi><mi>i</mi></msub></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>e</mi><msub><mi>δ</mi><mi>i</mi></msub></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math></div>
-<figure class="role-plot"><img src="assets/role-probability.svg" alt="Вероятность стать хищником убывает с размером вида"/><figcaption>Шанс стать хищником при N = 100, s = 5, ω = 0,5.</figcaption></figure>
+<figure class="role-plot"><img src="assets/talk-role-density.svg" alt="Плотность при 40 особях убывает быстрее, чем при 20. Площадь под каждой кривой равна единице."/><figcaption>Пример по формулам (8)–(9) при <i>N</i> = 100, <i>s</i> = 5, <i>ω</i> = 0,5.</figcaption></figure>
 </div>
-</div>
-<p class="callout small">В первом варианте при доле <i>q</i> мы назначали роль хищника с вероятностью <i>q</i>. В MATLAB роль определяет ранг средней стоимости.</p>
+<p class="callout small">В MATLAB и Python Reference роль получает весь вид. Хищниками становятся виды с наименьшей средней стоимостью.</p>
 </div>
 <footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=6">Gromov et al. §2.4, формулы (8)–(9)</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=21">Gromov et al. приложение A, формулы (27)–(38)</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/AssignPredatorPreyRoles.m">Правило в MATLAB</a><span class="slide-number">8/29</span></footer>
 </section>
@@ -383,13 +380,14 @@
 </section>
 
 <section class="slide" id="legacy" aria-labelledby="title-legacy">
-<header><p class="kicker">Эксперименты</p>
+<header><p class="kicker">Эксперименты · 10 000 оценок функции</p>
 <h2 id="title-legacy">Почему важна версия алгоритма?</h2></header>
 <div class="body">
-<figure class="plot"><img src="../results/author-comparison.svg" alt="Ошибка авторского кода и первой реконструкции относительно GA, размерности 30 и 100."></figure><!-- BEGIN paired-finding --><p class="small quiet">Слева от единицы ошибка ниже, чем у GA. Код авторов в Octave выиграл у GA 143 из 144 пар. Оранжевым показана первая реконструкция по формулам статьи.</p><!-- END paired-finding -->
-<p class="small quiet legacy-note"><strong>*</strong> В первой версии мы не объединяли шумовые точки DBSCAN в одну группу. Когда все точки попадали в шум, скрещивание становилось невозможным. Это могло ухудшить результат.</p>
+<figure class="plot"><img src="assets/talk-versions.svg" alt="На 144 общих стартах против GA первая реконструкция выиграла 0 пар, авторский код в Octave — 143, актуальный перенос Python Reference — 144."/></figure>
+<p class="small quiet">6 функций × 2 размерности × 12 общих стартов. Точки — отношения медиан, победы считаем по парам.</p>
+<p class="small quiet legacy-note"><strong>*</strong> В первой версии по формулам статьи шумовые точки мутировали поодиночке. В текущей версии Reference и коде авторов они образуют общую группу для скрещивания.</p>
 </div>
-<footer class="sources"><a href="../results/author-paired.csv">Прямое сравнение</a><a href="../results/author-comparisons.csv">Парные проверки</a><a href="../experiments/author_probe/README.md">Протокол Octave</a><span class="slide-number">14/29</span></footer>
+<footer class="sources"><a href="../results/author-paired.csv">Первая версия и Octave</a><a href="../results/reference/runs.csv">Запуски Reference</a><a href="../results/reference/parity.csv">Медианы на общих стартах</a><a href="../experiments/author_probe/README.md">Протокол Octave</a><span class="slide-number">14/29</span></footer>
 </section>
 
 <section class="slide" id="protocol" aria-labelledby="title-protocol">

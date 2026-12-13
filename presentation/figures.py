@@ -10,6 +10,7 @@ import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 from matplotlib.patches import Circle
 from matplotlib.ticker import MaxNLocator
 
@@ -33,6 +34,85 @@ def clean(axis):
     axis.spines[["left", "bottom"]].set_color("#8da2aa")
     axis.grid(axis="y", color="#dce4e4", linewidth=0.8)
     axis.set_axisbelow(True)
+
+
+def role_density():
+    """Equations (8)–(9) of the paper, before any assignment of discrete roles."""
+    population, species, omega = 100, 5, 0.5
+    q = np.linspace(0, 1, 401)
+    fig, axis = plt.subplots(figsize=(6, 3.5))
+    clean(axis)
+    for size, color, line in ((20, TEAL, "-"), (40, RUST, "--")):
+        delta = size * species / population * (1 + 1 / omega)
+        density = delta * np.exp(-delta * q) / -np.expm1(-delta)
+        axis.plot(q, density, color=color, ls=line, lw=2.8, label=f"{size} особей")
+    axis.set(xlim=(0, 1), ylim=(0, 6.4), xlabel="Доля хищников q", ylabel="Плотность pᵢ(q)")
+    axis.set_xticks(np.linspace(0, 1, 6), ["0", "0,2", "0,4", "0,6", "0,8", "1"])
+    axis.set_yticks([0, 2, 4, 6])
+    axis.legend(loc="upper right", frameon=False, fontsize=14)
+    fig.subplots_adjust(left=.14, right=.965, bottom=.22, top=.94)
+    _save(fig, ASSETS / "talk-role-density.svg")
+    plt.close(fig)
+
+
+def version_comparison():
+    """Match the current port to exactly the trials used in the Octave comparison."""
+    def key(row):
+        return row["case"], int(row["dimension"]), int(row["trial"])
+
+    cases = {"sphere": "F2   Sphere", "sum_squares": "F3   Sum Squares",
+             "schwefel222": "F5   Schwefel 2.22", "rastrigin": "F8   Rastrigin",
+             "rosenbrock": "F9   Rosenbrock", "ackley": "F11  Ackley"}
+    main = {(key(r), r["method"]): r for r in read("reference/runs.csv")
+            if r["suite"] == "main" and int(r["budget"]) == 10_000}
+    pairs = {}
+    for row in read("author-paired.csv"):
+        k = key(row)
+        ref = main[k, "reference"]
+        if (k in pairs or int(row["budget"]) != 10_000
+                or float(row["ga"]) != float(main[k, "ga"]["best"])
+                or not np.isclose(float(row["initial_best"]), float(ref["initial_best"]),
+                                  rtol=2e-13, atol=1e-12)):
+            raise ValueError(f"Unmatched or duplicate trial: {k}")
+        pairs[k] = (float(row["python"]), float(row["matlab"]), float(ref["best"]), float(row["ga"]))
+
+    if set(pairs) != {(c, d, t) for c in cases for d in (30, 100) for t in range(12)}:
+        raise ValueError("Expected 12 shared starts for each of the 12 tasks")
+    runs = np.array(list(pairs.values()))
+    wins = (runs[:, :3] < runs[:, 3:]).sum(axis=0)
+    series = [("Первая версия Python*", RUST, "D"), ("Код авторов в Octave", TEAL, "o"),
+              ("Python Reference по MATLAB", INK, "s")]
+    fig, axes = plt.subplots(1, 2, figsize=(13.5, 4.85))
+    fig.subplots_adjust(left=.177, right=.975, bottom=.18, top=.73, wspace=.125)
+    for i, (x, (label, color, marker)) in enumerate(zip((.027, .352, .651), series)):
+        fig.add_artist(Line2D([x], [.943], marker=marker, ls="none", color=color, ms=9, mew=2,
+                              mfc="white" if i == 1 else color, transform=fig.transFigure))
+        fig.text(x+.016, .943, label, fontsize=15, weight="bold", va="center", color=color)
+        fig.text(x+.016, .877, f"Победы над GA — {wins[i]} из {len(pairs)}", va="center",
+                 fontsize=14, color=INK)
+    for axis, d in zip(axes, (30, 100)):
+        medians = np.array([np.median([pairs[c, d, t] for t in range(12)], axis=0) for c in cases])
+        ratios = medians[:, :3] / medians[:, 3:]
+        axis.set(xscale="log", xlim=(6e-6, 2600), ylim=(5.5, -.5))
+        axis.set_title(f"{d} переменных", loc="left", fontsize=14, weight="bold", pad=6)
+        axis.set_xticks([1e-5, 1e-4, .001, .01, .1, 1, 10, 100, 1000],
+                        ["10⁻⁵", "10⁻⁴", "10⁻³", "0,01", "0,1", "1", "10", "100", "1 000"])
+        axis.set_yticks(range(6), list(cases.values()) if d == 30 else [])
+        axis.tick_params(which="both", length=0, pad=6, labelsize=12)
+        axis.spines[:].set_visible(False)
+        axis.grid(axis="x", color="#ccd7d6", ls=":", lw=.9)
+        axis.set_axisbelow(True)
+        for y in np.arange(-.5, 6):
+            axis.axhline(y, color="#dce4e4", lw=.9)
+        axis.axvline(1, color=GRAY, lw=1.5)
+        axis.text(1, -.58, "GA", color=GRAY, ha="center", va="bottom", weight="bold")
+        for i, (_, color, marker) in enumerate(series):
+            axis.scatter(ratios[:, i], np.arange(6)+(i-1)*.25, marker=marker, s=48, zorder=3,
+                         edgecolor=color, facecolor="white" if i == 1 else color, lw=1.8 if i == 1 else .6)
+    fig.text(.57, .025, "Медиана ошибки метода / медиана ошибки GA    ·    Левее 1 — лучше GA",
+             ha="center", fontsize=14)
+    _save(fig, ASSETS / "talk-versions.svg")
+    plt.close(fig)
 
 
 def island():
@@ -244,6 +324,8 @@ if __name__ == "__main__":
     with plt.rc_context({"svg.hashsalt": "gsais-talk", "font.size": 13, "text.color": INK,
                          "axes.labelcolor": INK, "axes.titlecolor": INK,
                          "xtick.color": GRAY, "ytick.color": GRAY}):
+        role_density()
+        version_comparison()
         island()
         graph()
         scaling()

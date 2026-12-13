@@ -420,13 +420,13 @@ table .soft-row { background: var(--soft); }
 #db-alpha { accent-color: var(--accent); width: 180px; }
 #question figure img { max-height: 390px; }
 #clusters .stack { gap: 12px; }
-#roles .body, #roles .stack { gap: 10px; }
-#roles .formula { font-size: 27px; }
+#roles .body, #roles .stack { gap: 16px; }
+#roles .formula { font-size: 30px; }
 #roles .body .small { font-size: 20px; }
 #clusters .body .small { font-size: 19px; }
 #roles .lead { font-size: 24px; }
-.role-plot img { max-height: 175px; }
-.role-plot figcaption { font-size: 17px; margin-top: 4px; }
+.role-plot img { max-height: 294px; }
+.role-plot figcaption { font-size: 19px; text-align: center; }
 .calculation { font-variant-numeric: tabular-nums; border-top: 1px solid var(--rule); padding-top: 10px; }
 #example .formula p { font-size: 24px; }
 #quota-a { color: var(--accent); }
@@ -651,7 +651,7 @@ table .soft-row { background: var(--soft); }
 
 /* Полная диаграмма с примечанием к первой реконструкции */
 #legacy .body { gap: 9px; }
-#legacy .plot img { max-height: 367px; }
+#legacy .plot img { max-height: 406px; }
 #legacy .body .small { font-size: 20px; line-height: 1.22; }
 #legacy .legacy-note { border-top: 1px solid var(--rule); padding-top: 7px; }
 .legacy-note strong { color: var(--warm); }

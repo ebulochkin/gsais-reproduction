@@ -177,13 +177,6 @@ def objectives_table():
 
 
 def prior_results():
-    comparison = [r for r in read("author-comparisons.csv") if r["family"] == "benchmark"
-                  and r["first"] == "matlab" and r["second"] == "ga"]
-    wins = sum(int(r["wins"]) for r in comparison)
-    total = sum(int(r["trials"]) for r in comparison)
-    paired = (f'<p class="small quiet">Слева от единицы ошибка ниже, чем у GA. '
-              f'Код авторов в Octave выиграл у GA {wins} из {total} пар. '
-              'Оранжевым показана первая реконструкция по формулам статьи.</p>')
     first = [r for r in read("comparisons.csv") if r["family"] == "benchmark" and r["comparison"] == "ga"]
     wins = sum(int(r["losses"]) for r in first)
     total = sum(int(r[k]) for r in first for k in ("wins", "losses", "ties"))
@@ -194,7 +187,7 @@ def prior_results():
               if r["dimension"] == "100" and r["domain"] == "benchmark"}
     rows = [[CASES[k], *(number(values[k, m]) for m in ("gsais", "ga", "de"))]
             for k in ("sphere", "schwefel222", "rastrigin", "rosenbrock")]
-    return paired, label, table(["Примеры при d = 100", "Первая версия", "GA", "DE"], rows)
+    return label, table(["Примеры при d = 100", "Первая версия", "GA", "DE"], rows)
 
 
 def count_improvements(tests, suite, other):
@@ -211,7 +204,7 @@ def main():
     map_tests = read("planning/comparisons.csv")
     holdout = next(r for r in map_tests if r["family"] == "holdout" and r["metric"] == "best"
                    and r["first"] == "reference" and r["second"] == "ga")
-    paired, legacy, old_table = prior_results()
+    legacy, old_table = prior_results()
     ga_pairs = [r for r in tests if r["suite"] == "main" and r["second"] == "ga"]
     victories = sum(int(r["wins"]) for r in ga_pairs)
     pairs = sum(int(r[k]) for r in ga_pairs for k in ("wins", "losses", "ties"))
@@ -281,7 +274,7 @@ def main():
 </dl>"""
     markers = {
         "timed-probe": timed_probe, "stage-check": stage_note,
-        "paired-finding": paired, "main-bench": compact_benchmarks(summary),
+        "main-bench": compact_benchmarks(summary),
         "detailed-bench": benchmark_table(summary, 100),
         "mechanisms": mechanism_table(tests),
         "objectives-table": objectives_table(),
