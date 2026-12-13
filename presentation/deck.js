@@ -209,3 +209,134 @@ if (landscapeNext) {
     landscapeNext.textContent = stage === 2 ? 'Сначала' : 'Следующий этап';
   });
 }
+
+// Этапы внутри слайда переключаются отдельно от навигации по презентации.
+function selectPanel(buttons, selected) {
+  buttons.forEach((button, index) => {
+    button.setAttribute('aria-pressed', String(index === selected));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = index !== selected;
+  });
+}
+
+function walkthrough(slide, labels, notes, reset) {
+  const tabs = slide.querySelector('.walk-steps');
+  const buttons = [...tabs.querySelectorAll('button')];
+  const actions = slide.querySelector('.walk-controls');
+  const advance = actions.querySelector('button');
+  let current = 0;
+
+  function display(index) {
+    current = index;
+    selectPanel(buttons, current);
+    actions.querySelector('p').textContent = notes[current];
+    advance.textContent = labels[current];
+  }
+
+  buttons.forEach((button, index) => button.addEventListener('click', () => display(index)));
+  advance.addEventListener('click', () => {
+    const next = (current + 1) % buttons.length;
+    if (next === 0 && reset) notes = reset();
+    display(next);
+    if (window.matchMedia('screen and (max-aspect-ratio: 999/1000)').matches) {
+      buttons[next].focus({ preventScroll: true });
+      tabs.scrollIntoView({ block: 'start' });
+    }
+  });
+  tabs.hidden = actions.hidden = false;
+  display(0);
+  return updated => {
+    notes = updated;
+    display(current);
+  };
+}
+
+function setupGeneration(slide) {
+  const one = selector => slide.querySelector(selector);
+  const scenarios = [...slide.querySelectorAll('.gen-switch button')];
+  const cost = one('#gen-cost-a');
+  const format = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+  const decimal = (n, digits) => n.toFixed(digits).replace('.', ',');
+
+  function showScenario(index) {
+    selectPanel(scenarios, index);
+    one('#gen-distinct').innerHTML = index === 0
+      ? '102 − 5 повторов = <strong>97</strong>'
+      : '102 − 0 повторов = <strong>102</strong>';
+  }
+
+  function calculate() {
+    // Значения после межвидовой поправки. В примере обе группы допущены к скрещиванию.
+    const weightA = 1 / (cost.valueAsNumber + 1e-12);
+    const weightB = 1 / (4.34 + 1e-12);
+    const share = 100 * weightA / (weightA + weightB);
+    const a = Math.round(share);
+    const b = Math.round(100 - share);
+    // Около границы округления показываем ещё 1–2 цифры, чтобы, например, 49,49% не выглядели как 49,5%.
+    const precision = [1, 2, 3].find(n =>
+      Math.round(Number(share.toFixed(n))) === a && Math.round(Number((100 - share).toFixed(n))) === b);
+    const raw = 0.75 * a;
+    const ca = Math.round(raw);
+    const cb = Math.round(0.75 * b);
+    const pairs = Math.ceil(ca / 2);
+    const values = {
+      cost: decimal(cost.valueAsNumber, 2),
+      shareA: decimal(share, precision) + '%', shareB: decimal(100 - share, precision) + '%',
+      a, b, raw: format.format(raw), ca, cb, pairs, calls: 2 * pairs,
+      ta: 50 + ca, tb: 50 + cb
+    };
+    slide.querySelectorAll('[data-gen]').forEach(node => {
+      node.textContent = values[node.dataset.gen];
+    });
+    one('.gen-quota-bar').style.setProperty('--share', a + '%');
+    one('#gen-last-pair').textContent = ca % 2
+      ? 'У последней пары оцениваем обоих детей, в отбор берём первого.'
+      : 'Число детей чётное. У каждой пары в отбор идут оба ребёнка.';
+    return [
+      'Квота — число мест после отбора в группе. Для A округляем 100 × ' + values.shareA + ' до ' + a + '.',
+      'Для B считаем так же. ' + b + ' × 0,75 = ' + format.format(0.75 * b) + ' → ' + cb + '.',
+      'При этих настройках Reference пропускает мутации между скрещиванием и отбором.',
+      'Резерв используем, только если осталось меньше двух групп и меньше 20 особей.',
+      'Рекорд храним отдельно. После пяти проб в популяции по-прежнему 100 особей.'
+    ];
+  }
+
+  const update = walkthrough(slide,
+    ['К турнирам →', 'К отбору →', 'До 100 особей →', 'К пяти пробам →', 'Сначала ↺'],
+    calculate(),
+    () => {
+      cost.value = cost.defaultValue;
+      showScenario(0);
+      return calculate();
+    }
+  );
+  scenarios.forEach((button, index) => button.addEventListener('click', () => showScenario(index)));
+  cost.addEventListener('input', () => update(calculate()));
+  one('.gen-cost button').addEventListener('click', () => {
+    cost.value = cost.defaultValue;
+    update(calculate());
+  });
+  one('.gen-summary').hidden = true;
+  one('.gen-cost').hidden = false;
+}
+
+setupGeneration(document.querySelector('#pseudocode'));
+
+const resultButton = document.querySelector('.mutation-check button');
+function showMutationResult(expanded) {
+  resultButton.setAttribute('aria-expanded', String(expanded));
+  resultButton.textContent = expanded ? 'Скрыть результат' : 'Показать результат';
+  document.querySelector('#mutation-result').hidden = !expanded;
+  document.querySelector('#mutation-question').hidden = expanded;
+}
+resultButton.addEventListener('click', () => showMutationResult(resultButton.getAttribute('aria-expanded') !== 'true'));
+resultButton.hidden = false;
+showMutationResult(false);
+
+walkthrough(document.querySelector('#paper-experiment'),
+  ['К примеру →', 'К итогам →', 'Сначала ↺'],
+  [
+    'За те же 10 секунд разные алгоритмы успевают проверить разное число решений.',
+    'За те же 10 секунд GSAIS проверил примерно в пять раз меньше решений, чем ГА, и получил меньшую среднюю ошибку.',
+    'В своём эксперименте мы дали всем по 10 000 проверок. Как изменились результаты?'
+  ]
+);
