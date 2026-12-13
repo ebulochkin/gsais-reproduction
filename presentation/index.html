@@ -53,18 +53,23 @@
 <h2 id="title-interactions">Как соседи меняют вес вида при отборе</h2></header>
 <div class="body">
 <div class="formula center"><math display="block"><mrow><msup><msub><mover><mi>c</mi><mo>¯</mo></mover><mi>i</mi></msub><mo>*</mo></msup><mo>=</mo><msub><mover><mi>c</mi><mo>¯</mo></mover><mi>i</mi></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>I</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup><msub><mover><mi>c</mi><mo>¯</mo></mover><mi>j</mi></msub></mrow></math></div>
-<div class="split equal edge">
-<div class="stack"><p>Стоимость вида c̄<sub>i</sub> равна среднему значению <i>f</i> у его особей.</p>
-<p>Вес <i>e<sup>−d</sup></i> убывает с расстоянием между центрами видов.</p>
-<p class="small">Для квот используем скорректированное среднее. Особей сравниваем по исходной <i>f</i>.</p></div>
-<table class="table-tight">
-<thead><tr><th scope="col">Вид <i>i</i> и его сосед <i>j</i></th><th class="num" scope="col"><i>I</i><sub>ij</sub></th></tr></thead>
+<p class="small quiet influence-mean">c̄<sub>i</sub> — среднее значение <i>f</i> у вида <i>i</i>. Чем дальше центры видов, тем слабее влияние.</p>
+<div class="split influence-examples">
+<figure>
+<img src="assets/talk-species-influence.svg" alt="Волк влияет на зайца с коэффициентом плюс гамма, заяц на волка с минус гамма. Два волка или два зайца влияют друг на друга с плюс альфа."/>
+</figure>
+<div class="stack">
+<table class="table-tight" aria-label="Коэффициенты взаимодействия по формуле (7)">
+<thead><tr><th scope="col">Сосед <i>j</i> → вид <i>i</i></th><th class="num" scope="col"><i>I</i><sub>ij</sub> в примере</th></tr></thead>
 <tbody>
-<tr><td>Одинаковые роли</td><td class="num">+α</td></tr>
-<tr><td>Хищник под влиянием жертвы</td><td class="num">−γ</td></tr>
-<tr><td>Жертва под влиянием хищника</td><td class="num">+γ</td></tr>
+<tr><td>Хищник → жертва</td><td class="num warm">+γ = +0,33</td></tr>
+<tr><td>Жертва → хищник</td><td class="num accent">−γ = −0,33</td></tr>
+<tr><td>Одинаковые роли</td><td class="num">+α = +0,25</td></tr>
 </tbody>
 </table>
+<p class="small">Стрелка показывает, кто получает штраф (+) или преимущество (−).</p>
+<p class="small quiet">Поправка влияет на квоты. Особей сравниваем по исходной <i>f</i>.</p>
+</div>
 </div>
 </div>
 <footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Gromov et al. §2.3, формулы (2)–(7)</a><span class="slide-number">7/29</span></footer>

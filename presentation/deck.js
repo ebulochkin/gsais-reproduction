@@ -299,9 +299,56 @@ const dbSlider = document.querySelector('#db-alpha');
 if (dbSlider) {
   const points = [[90,100],[120,78],[145,110],[105,135],[155,145],[188,98],[340,95],[375,80],[400,112],[360,145],[415,150],[445,100],[275,235],[520,235]];
   const dist = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
-  const distances = points.flatMap((a,i)=>points.slice(i+1).map(b=>dist(a,b))).sort((a,b)=>a-b);
-  const mid = Math.floor(distances.length/2);
-  const median = distances.length%2 ? distances[mid] : (distances[mid-1]+distances[mid])/2;
+  // Keep the endpoints so the middle bar and the segment refer to the same pair.
+  const pairs = points.flatMap((a, i) => points.slice(i + 1).map(b => ({a, b, d: dist(a, b)})))
+    .sort((p, q) => p.d - q.d);
+  const mid = Math.floor(pairs.length / 2);
+  const {a, b, d: median} = pairs[mid]; // 14 points give 91 pairs, with one middle value.
+  const decimal = value => value.toFixed(1).replace('.', ',');
+  const angle = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+  const formula = document.querySelector('#clusters .formula');
+  formula.insertAdjacentHTML('beforebegin', `
+    <figure>
+      <h3 id="db-pairs">${points.length} точек дают ${pairs.length} пару</h3>
+      <p class="small">Сортируем расстояния по возрастанию.</p>
+      <svg id="db-order" role="img" viewBox="0 0 460 146"
+        aria-label="Медиана — ${mid + 1}-е расстояние из ${pairs.length}, примерно ${decimal(median)}. ${mid} меньше, ${mid} больше."></svg>
+    </figure>`);
+  const order = document.querySelector('#db-order');
+  dbSlider.closest('label').insertAdjacentHTML('afterend',
+    '<p class="small">Радиус ε — <strong class="accent" id="db-share"></strong> медианы.</p>');
+  formula.insertAdjacentHTML('beforeend', '<output id="db-radius" for="db-alpha" aria-label="Радиус соседства"></output>');
+  const step = 460 / pairs.length;
+  const height = d => 100 * d / pairs[pairs.length - 1].d;
+  const medianY = 112 - height(median);
+  order.innerHTML = `
+    ${pairs.map(({d}, i) => `<rect x="${i * step + .5}" y="${112 - height(d)}" width="${step - 1}" height="${height(d)}"
+      fill="${i === mid ? 'var(--median)' : '#9bafbb'}"/>`).join('')}
+    <g fill="var(--median)" font-weight="700">
+      <path d="M230 36 V${medianY}" stroke="var(--median)" stroke-width="1.5"/>
+      <circle cx="230" cy="${medianY}" r="5"/>
+      <text x="230" y="27">Медиана ≈ ${decimal(median)}</text>
+      <text x="230" y="137">${mid + 1}-е</text>
+    </g>
+    <text x="99" y="137">${mid} меньше</text>
+    <text x="361" y="137">${mid} больше</text>`;
+
+  // Use one end of the median segment as the centre of the example neighbourhood.
+  const svg = document.querySelector('#db-demo');
+  svg.setAttribute('aria-label', 'Медианное расстояние между двумя точками и радиус соседства с общим началом.');
+  svg.innerHTML = `
+    <circle id="db-neighbourhood" cx="${a[0]}" cy="${a[1]}" fill="var(--accent)" fill-opacity=".05" stroke="var(--accent)" stroke-dasharray="6 5"/>
+    <g transform="translate(${a[0]} ${a[1]})">
+      <g transform="rotate(${angle})" fill="var(--median)">
+        <path d="M0 0 H${median}" stroke="var(--median)" stroke-width="3"/>
+        <text x="${median/2}" y="-10">Медиана ≈ ${decimal(median)}</text>
+      </g>
+      <g transform="rotate(20)" fill="var(--accent)">
+        <path id="db-ray" stroke="var(--accent)" stroke-width="3"/>
+        <text id="db-eps" y="23"></text>
+      </g>
+    </g>
+    <g id="db-points"></g>`;
   function updateDB() {
     const alpha=Number(dbSlider.value), eps=alpha*median;
     const neighbors=points.map(a=>points.map((b,j)=>dist(a,b)<=eps?j:-1).filter(j=>j>=0));
@@ -313,8 +360,16 @@ if (dbSlider) {
       count++;
     }
     const colors=['#006a67','#984821','#426ba0','#8564a0','#827328'];
-    const svg=document.querySelector('#db-demo');
-    svg.innerHTML=`<defs><clipPath id="db-clip"><rect width="580" height="300"/></clipPath></defs><g clip-path="url(#db-clip)"><circle cx="145" cy="110" r="${eps}" fill="#006a67" fill-opacity=".05" stroke="#006a67" stroke-dasharray="6 5"/>${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="7" fill="${labels[i]<0?'#929a9e':colors[labels[i]%colors.length]}" stroke="white" stroke-width="1.5"/>`).join('')}</g>`;
+    svg.querySelector('#db-neighbourhood').setAttribute('r', eps);
+    svg.querySelector('#db-ray').setAttribute('d', `M0 0 H${eps} m0 -6 v12`);
+    const label = svg.querySelector('#db-eps');
+    label.setAttribute('x', Math.max(42, eps / 2));
+    label.textContent = `ε ≈ ${decimal(eps)}`;
+    svg.querySelector('#db-points').innerHTML = points.map(([x, y], i) =>
+      `<circle cx="${x}" cy="${y}" r="7" fill="${labels[i]<0?'#929a9e':colors[labels[i]%colors.length]}" stroke="white" stroke-width="1.5"/>`
+    ).join('');
+    document.querySelector('#db-radius').value = `≈ ${decimal(eps)}`;
+    document.querySelector('#db-share').textContent = Math.round(alpha * 100) + ' %';
     document.querySelector('#db-value').value=alpha.toFixed(2).replace('.',',');
     document.querySelector('#db-status').textContent=`Видов: ${count} · шумовых точек: ${labels.filter(x=>x<0).length} · MinPts = 2. Серые точки — шум.`;
   }

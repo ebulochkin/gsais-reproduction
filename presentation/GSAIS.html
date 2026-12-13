@@ -424,10 +424,43 @@ table .soft-row { background: var(--soft); }
 .intro-button:disabled { opacity: .4; cursor: default; }
 .stage-button { font-size: 16px; padding: 5px 8px; margin: 4px 0 0; }
 .replay-link { display: inline-block; font-size: 23px; text-decoration: none; }
-#db-demo { background: #fff; border: 1px solid var(--rule); border-radius: 4px; }
-#db-alpha { accent-color: var(--accent); width: 180px; }
+#clusters { --median: #643e9d; }
+#db-demo { background: #fff; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+#db-demo text, #db-order text { text-anchor: middle; font-size: 19px; font-variant-numeric: tabular-nums; }
+#db-demo text { font-size: 17px; font-weight: 650; paint-order: stroke; stroke: white; stroke-width: 4px; }
+#db-order { fill: var(--muted); }
+#clusters .stack > p { font-size: 19px; }
+#clusters .stack:last-child { gap: 8px; }
+#clusters #db-pairs { margin-bottom: 4px; }
+#db-alpha { accent-color: var(--accent); flex: 1; min-width: 90px; max-width: 290px; }
+#db-radius, #db-value { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 650; }
+#db-radius { margin-left: .35em; white-space: nowrap; }
+@media screen and (max-width: 389px) {
+  #clusters .demo-select { font-size: 17px; gap: 6px; }
+  #db-alpha { min-width: 60px; }
+  #db-demo text { font-size: 19px; }
+}
+@media screen and (min-width: 760px) and (max-aspect-ratio: 999/1000) {
+  #db-order { max-width: 600px; }
+  #clusters .formula { font-size: min(3.3vw, 32px); }
+  #clusters .stack:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+  #clusters .stack:last-child figure { grid-row: span 5; align-self: center; }
+}
 #question figure img { max-height: 390px; }
 #clusters .stack { gap: 12px; }
+#interactions .body { gap: 12px; }
+#interactions .influence-mean { text-align: center; }
+#interactions .small { font-size: 20px; }
+#interactions .num { font-weight: 650; }
+#interactions .influence-examples { gap: 48px; }
+#interactions .stack { gap: 14px; }
+#interactions .table-tight td { padding-block: .52em; }
+@media screen and (max-aspect-ratio: 999/1000) {
+  #interactions .influence-examples { gap: 15px; }
+  #interactions figure { width: min(100%, 660px); margin-inline: auto; }
+  #interactions .small { font-size: clamp(16px, 3.2vw, 20px); }
+  #interactions table { font-size: clamp(16px, 3.6vw, 22px); }
+}
 #roles .body, #roles .stack { gap: 16px; }
 #roles .formula { font-size: 30px; }
 #roles .body .small { font-size: 20px; }
@@ -744,18 +777,23 @@ table .soft-row { background: var(--soft); }
 <h2 id="title-interactions">Как соседи меняют вес вида при отборе</h2></header>
 <div class="body">
 <div class="formula center"><math display="block"><mrow><msup><msub><mover><mi>c</mi><mo>¯</mo></mover><mi>i</mi></msub><mo>*</mo></msup><mo>=</mo><msub><mover><mi>c</mi><mo>¯</mo></mover><mi>i</mi></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>I</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msup><msub><mover><mi>c</mi><mo>¯</mo></mover><mi>j</mi></msub></mrow></math></div>
-<div class="split equal edge">
-<div class="stack"><p>Стоимость вида c̄<sub>i</sub> равна среднему значению <i>f</i> у его особей.</p>
-<p>Вес <i>e<sup>−d</sup></i> убывает с расстоянием между центрами видов.</p>
-<p class="small">Для квот используем скорректированное среднее. Особей сравниваем по исходной <i>f</i>.</p></div>
-<table class="table-tight">
-<thead><tr><th scope="col">Вид <i>i</i> и его сосед <i>j</i></th><th class="num" scope="col"><i>I</i><sub>ij</sub></th></tr></thead>
+<p class="small quiet influence-mean">c̄<sub>i</sub> — среднее значение <i>f</i> у вида <i>i</i>. Чем дальше центры видов, тем слабее влияние.</p>
+<div class="split influence-examples">
+<figure>
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjM0MCIgdmlld0JveD0iMCAwIDY0MCAzNDAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSBkZXNjcmlwdGlvbiI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+0JLQu9C40Y/QvdC40LUg0YHQvtGB0LXQtNC90LjRhSDQstC40LTQvtCyINC/0L4g0YTQvtGA0LzRg9C70LUgKDcpPC90aXRsZT4KICA8ZGVzYyBpZD0iZGVzY3JpcHRpb24iPtCa0LDQttC00L7QtSDQvtCx0LvQsNC60L4g0YLQvtGH0LXQuiDQvtCx0L7Qt9C90LDRh9Cw0LXRgiDQstC40LQuINCh0YLRgNC10LvQutCwINC40LTRkdGCINC+0YIg0YHQvtGB0LXQtNCwINC6INCy0LjQtNGDLCDRgyDQutC+0YLQvtGA0L7Qs9C+INC80LXQvdGP0LXRgtGB0Y8g0YHRgtC+0LjQvNC+0YHRgtGMLiDQodCy0LXRgNGF0YMg0L/QvtC60LDQt9Cw0L3RiyDRgNCw0LfQvdGL0LUg0YDQvtC70LgsINGB0L3QuNC30YMg0L7QtNC40L3QsNC60L7QstGL0LUuPC9kZXNjPgogIDxzdHlsZT4KICAgIHRleHQgeyB0ZXh0LWFuY2hvcjogbWlkZGxlOyBmb250OiA2NTAgMzBweCAiSGVsdmV0aWNhIE5ldWUiLCBBcmlhbCwgc2Fucy1zZXJpZjsgfQogICAgLmFuaW1hbCB7IGZvbnQ6IDU2cHggIkFwcGxlIENvbG9yIEVtb2ppIiwgIlNlZ29lIFVJIEVtb2ppIiwgIk5vdG8gQ29sb3IgRW1vamkiLCBzYW5zLXNlcmlmOyB9CiAgICAubmFtZSB7IGZvbnQtc2l6ZTogMjJweDsgZm9udC13ZWlnaHQ6IDU1MDsgZmlsbDogIzE3MjkzNjsgfQogIDwvc3R5bGU+CiAgPGRlZnM+CiAgICA8ZyBpZD0id29sZiI+CiAgICAgIDxnIGZpbGw9IiMwMDZhNjciPgogICAgICAgIDxjaXJjbGUgY3g9Ii01NiIgY3k9Ii03IiByPSI2LjUiLz48Y2lyY2xlIGN4PSItMzciIGN5PSItMjIiIHI9IjYiLz4KICAgICAgICA8Y2lyY2xlIGN4PSI0MCIgY3k9Ii0xNiIgcj0iNyIvPjxjaXJjbGUgY3g9IjU3IiBjeT0iOCIgcj0iNS41Ii8+CiAgICAgICAgPGNpcmNsZSBjeD0iLTM4IiBjeT0iOCIgcj0iNiIvPjxjaXJjbGUgY3g9Ii01MSIgY3k9IjI2IiByPSI1Ii8+CiAgICAgICAgPGNpcmNsZSBjeD0iLTI1IiBjeT0iMzAiIHI9IjciLz48Y2lyY2xlIGN4PSItNCIgY3k9IjM2IiByPSI1LjUiLz4KICAgICAgICA8Y2lyY2xlIGN4PSIxNyIgY3k9IjI5IiByPSI2LjUiLz48Y2lyY2xlIGN4PSI0MyIgY3k9IjI0IiByPSI2Ii8+CiAgICAgICAgPGNpcmNsZSBjeD0iMzQiIGN5PSI1IiByPSI1Ii8+CiAgICAgIDwvZz4KICAgICAgPHRleHQgY2xhc3M9ImFuaW1hbCIgeT0iMTIiPvCfkLo8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0iaGFyZSI+CiAgICAgIDxnIGZpbGw9IiM5ODQ4MjEiPgogICAgICAgIDxjaXJjbGUgY3g9Ii01NSIgY3k9IjQiIHI9IjYiLz48Y2lyY2xlIGN4PSItMzciIGN5PSItMTUiIHI9IjYuNSIvPgogICAgICAgIDxjaXJjbGUgY3g9IjQxIiBjeT0iLTE5IiByPSI2Ii8+PGNpcmNsZSBjeD0iNTUiIGN5PSIyIiByPSI3Ii8+CiAgICAgICAgPGNpcmNsZSBjeD0iLTM0IiBjeT0iMTAiIHI9IjUuNSIvPjxjaXJjbGUgY3g9Ii00NSIgY3k9IjI4IiByPSI2LjUiLz4KICAgICAgICA8Y2lyY2xlIGN4PSItMTgiIGN5PSIzMSIgcj0iNiIvPjxjaXJjbGUgY3g9IjYiIGN5PSIzNCIgcj0iNi41Ii8+CiAgICAgICAgPGNpcmNsZSBjeD0iMjkiIGN5PSIyNiIgcj0iNSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMjQiIHI9IjUuNSIvPgogICAgICAgIDxjaXJjbGUgY3g9IjM1IiBjeT0iMiIgcj0iNiIvPgogICAgICA8L2c+CiAgICAgIDx0ZXh0IGNsYXNzPSJhbmltYWwiIHk9IjEyIj7wn5CwPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9InNhbWUiIGZpbGw9IiMxNzI5MzYiPgogICAgICA8cGF0aCBkPSJNLTM5IDBIMzkiIHN0cm9rZT0iIzE3MjkzNiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxwYXRoIGQ9Ik0tNTMgMGwxNyAtOHYxNnogTTUzIDBsLTE3IC04djE2eiIvPgogICAgICA8dGV4dCB5PSItMTUiPivOsTwvdGV4dD4KICAgIDwvZz4KICA8L2RlZnM+CgogIDwhLS0gSW4gdGhlIHBhcGVyJ3MgY29udmVudGlvbiB0aGUgYXJyb3doZWFkIHBvaW50cyB0byB0aGUgcmVjaXBpZW50IGkuIC0tPgogIDx1c2UgeGxpbms6aHJlZj0iI3dvbGYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwNCA4OSkgc2NhbGUoMS4xNikiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNoYXJlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzYgODkpIHNjYWxlKDEuMTYpIi8+CiAgPHRleHQgY2xhc3M9Im5hbWUiIHg9IjEwNCIgeT0iMTY2Ij7QpdC40YnQvdC40Lo8L3RleHQ+CiAgPHRleHQgY2xhc3M9Im5hbWUiIHg9IjUzNiIgeT0iMTY2Ij7QltC10YDRgtCy0LA8L3RleHQ+CiAgPGcgZmlsbD0iIzk4NDgyMSI+CiAgICA8cGF0aCBkPSJNMTkwIDcyIFEzMjAgMTcgNDM4IDY3IiBzdHJva2U9IiM5ODQ4MjEiIHN0cm9rZS13aWR0aD0iMy41IiBmaWxsPSJub25lIi8+CiAgICA8cGF0aCBkPSJNNDUwIDcybC0yMSAxIDcgLTE2eiIvPgogICAgPHRleHQgeD0iMzIwIiB5PSIzMCI+K86zPC90ZXh0PgogIDwvZz4KICA8ZyBmaWxsPSIjMDA2YTY3Ij4KICAgIDxwYXRoIGQ9Ik00NTAgMTA0IFEzMjAgMTU5IDIwMiAxMDkiIHN0cm9rZT0iIzAwNmE2NyIgc3Ryb2tlLXdpZHRoPSIzLjUiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xOTAgMTA0bDIxIC0xIC03IDE2eiIvPgogICAgPHRleHQgeD0iMzIwIiB5PSIxNjYiPuKIks6zPC90ZXh0PgogIDwvZz4KCiAgPHBhdGggZD0iTTE2IDIwMEg2MjQiIHN0cm9rZT0iI2M5ZDJjZiIvPgogIDx1c2UgeGxpbms6aHJlZj0iI3dvbGYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzIDI3NSkgc2NhbGUoLjgpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjc2FtZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU1IDI3NSkgc2NhbGUoLjg0KSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI3dvbGYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NyAyNzUpIHNjYWxlKC44KSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI2hhcmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM4MyAyNzUpIHNjYWxlKC44KSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI3NhbWUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4NSAyNzUpIHNjYWxlKC44NCkiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNoYXJlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1ODcgMjc1KSBzY2FsZSguOCkiLz4KPC9zdmc+Cg==" alt="Волк влияет на зайца с коэффициентом плюс гамма, заяц на волка с минус гамма. Два волка или два зайца влияют друг на друга с плюс альфа."/>
+</figure>
+<div class="stack">
+<table class="table-tight" aria-label="Коэффициенты взаимодействия по формуле (7)">
+<thead><tr><th scope="col">Сосед <i>j</i> → вид <i>i</i></th><th class="num" scope="col"><i>I</i><sub>ij</sub> в примере</th></tr></thead>
 <tbody>
-<tr><td>Одинаковые роли</td><td class="num">+α</td></tr>
-<tr><td>Хищник под влиянием жертвы</td><td class="num">−γ</td></tr>
-<tr><td>Жертва под влиянием хищника</td><td class="num">+γ</td></tr>
+<tr><td>Хищник → жертва</td><td class="num warm">+γ = +0,33</td></tr>
+<tr><td>Жертва → хищник</td><td class="num accent">−γ = −0,33</td></tr>
+<tr><td>Одинаковые роли</td><td class="num">+α = +0,25</td></tr>
 </tbody>
 </table>
+<p class="small">Стрелка показывает, кто получает штраф (+) или преимущество (−).</p>
+<p class="small quiet">Поправка влияет на квоты. Особей сравниваем по исходной <i>f</i>.</p>
+</div>
 </div>
 </div>
 <footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Gromov et al. §2.3, формулы (2)–(7)</a><span class="slide-number">7/29</span></footer>
@@ -1987,9 +2025,56 @@ const dbSlider = document.querySelector('#db-alpha');
 if (dbSlider) {
   const points = [[90,100],[120,78],[145,110],[105,135],[155,145],[188,98],[340,95],[375,80],[400,112],[360,145],[415,150],[445,100],[275,235],[520,235]];
   const dist = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
-  const distances = points.flatMap((a,i)=>points.slice(i+1).map(b=>dist(a,b))).sort((a,b)=>a-b);
-  const mid = Math.floor(distances.length/2);
-  const median = distances.length%2 ? distances[mid] : (distances[mid-1]+distances[mid])/2;
+  // Keep the endpoints so the middle bar and the segment refer to the same pair.
+  const pairs = points.flatMap((a, i) => points.slice(i + 1).map(b => ({a, b, d: dist(a, b)})))
+    .sort((p, q) => p.d - q.d);
+  const mid = Math.floor(pairs.length / 2);
+  const {a, b, d: median} = pairs[mid]; // 14 points give 91 pairs, with one middle value.
+  const decimal = value => value.toFixed(1).replace('.', ',');
+  const angle = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+  const formula = document.querySelector('#clusters .formula');
+  formula.insertAdjacentHTML('beforebegin', `
+    <figure>
+      <h3 id="db-pairs">${points.length} точек дают ${pairs.length} пару</h3>
+      <p class="small">Сортируем расстояния по возрастанию.</p>
+      <svg id="db-order" role="img" viewBox="0 0 460 146"
+        aria-label="Медиана — ${mid + 1}-е расстояние из ${pairs.length}, примерно ${decimal(median)}. ${mid} меньше, ${mid} больше."></svg>
+    </figure>`);
+  const order = document.querySelector('#db-order');
+  dbSlider.closest('label').insertAdjacentHTML('afterend',
+    '<p class="small">Радиус ε — <strong class="accent" id="db-share"></strong> медианы.</p>');
+  formula.insertAdjacentHTML('beforeend', '<output id="db-radius" for="db-alpha" aria-label="Радиус соседства"></output>');
+  const step = 460 / pairs.length;
+  const height = d => 100 * d / pairs[pairs.length - 1].d;
+  const medianY = 112 - height(median);
+  order.innerHTML = `
+    ${pairs.map(({d}, i) => `<rect x="${i * step + .5}" y="${112 - height(d)}" width="${step - 1}" height="${height(d)}"
+      fill="${i === mid ? 'var(--median)' : '#9bafbb'}"/>`).join('')}
+    <g fill="var(--median)" font-weight="700">
+      <path d="M230 36 V${medianY}" stroke="var(--median)" stroke-width="1.5"/>
+      <circle cx="230" cy="${medianY}" r="5"/>
+      <text x="230" y="27">Медиана ≈ ${decimal(median)}</text>
+      <text x="230" y="137">${mid + 1}-е</text>
+    </g>
+    <text x="99" y="137">${mid} меньше</text>
+    <text x="361" y="137">${mid} больше</text>`;
+
+  // Use one end of the median segment as the centre of the example neighbourhood.
+  const svg = document.querySelector('#db-demo');
+  svg.setAttribute('aria-label', 'Медианное расстояние между двумя точками и радиус соседства с общим началом.');
+  svg.innerHTML = `
+    <circle id="db-neighbourhood" cx="${a[0]}" cy="${a[1]}" fill="var(--accent)" fill-opacity=".05" stroke="var(--accent)" stroke-dasharray="6 5"/>
+    <g transform="translate(${a[0]} ${a[1]})">
+      <g transform="rotate(${angle})" fill="var(--median)">
+        <path d="M0 0 H${median}" stroke="var(--median)" stroke-width="3"/>
+        <text x="${median/2}" y="-10">Медиана ≈ ${decimal(median)}</text>
+      </g>
+      <g transform="rotate(20)" fill="var(--accent)">
+        <path id="db-ray" stroke="var(--accent)" stroke-width="3"/>
+        <text id="db-eps" y="23"></text>
+      </g>
+    </g>
+    <g id="db-points"></g>`;
   function updateDB() {
     const alpha=Number(dbSlider.value), eps=alpha*median;
     const neighbors=points.map(a=>points.map((b,j)=>dist(a,b)<=eps?j:-1).filter(j=>j>=0));
@@ -2001,8 +2086,16 @@ if (dbSlider) {
       count++;
     }
     const colors=['#006a67','#984821','#426ba0','#8564a0','#827328'];
-    const svg=document.querySelector('#db-demo');
-    svg.innerHTML=`<defs><clipPath id="db-clip"><rect width="580" height="300"/></clipPath></defs><g clip-path="url(#db-clip)"><circle cx="145" cy="110" r="${eps}" fill="#006a67" fill-opacity=".05" stroke="#006a67" stroke-dasharray="6 5"/>${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="7" fill="${labels[i]<0?'#929a9e':colors[labels[i]%colors.length]}" stroke="white" stroke-width="1.5"/>`).join('')}</g>`;
+    svg.querySelector('#db-neighbourhood').setAttribute('r', eps);
+    svg.querySelector('#db-ray').setAttribute('d', `M0 0 H${eps} m0 -6 v12`);
+    const label = svg.querySelector('#db-eps');
+    label.setAttribute('x', Math.max(42, eps / 2));
+    label.textContent = `ε ≈ ${decimal(eps)}`;
+    svg.querySelector('#db-points').innerHTML = points.map(([x, y], i) =>
+      `<circle cx="${x}" cy="${y}" r="7" fill="${labels[i]<0?'#929a9e':colors[labels[i]%colors.length]}" stroke="white" stroke-width="1.5"/>`
+    ).join('');
+    document.querySelector('#db-radius').value = `≈ ${decimal(eps)}`;
+    document.querySelector('#db-share').textContent = Math.round(alpha * 100) + ' %';
     document.querySelector('#db-value').value=alpha.toFixed(2).replace('.',',');
     document.querySelector('#db-status').textContent=`Видов: ${count} · шумовых точек: ${labels.filter(x=>x<0).length} · MinPts = 2. Серые точки — шум.`;
   }
