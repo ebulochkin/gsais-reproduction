@@ -15,6 +15,7 @@ from matplotlib.ticker import MaxNLocator
 
 from experiments.planning import NAMED, blocked_island
 from experiments.report import _save
+from gsais.robot import grid_plan
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 RESULTS = ASSETS.parents[1] / "results"
@@ -32,6 +33,93 @@ def clean(axis):
     axis.spines[["left", "bottom"]].set_color("#8da2aa")
     axis.grid(axis="y", color="#dce4e4", linewidth=0.8)
     axis.set_axisbelow(True)
+
+
+def island():
+    problem = NAMED["island"]
+    cx, cy, r = problem.obstacles[0]
+    fig, axis = plt.subplots(figsize=(5.4, 2.95))
+    axis.set(xlim=(0, 12), ylim=(1, 7.4), aspect="equal")
+    axis.axis("off")
+    axis.add_patch(Circle((cx, cy), r, fc="#dbe3e1", ec=GRAY))
+    axis.add_patch(Circle((cx, cy), r+problem.robot_radius+problem.safety_margin,
+                          ls="--", fc="none", ec=GRAY))
+    runs = {r["trial"]: r for r in read("planning/runs.csv")
+            if r["map"] == "island" and r["method"] == "reference" and r["phase"] == "static"}
+    for seed, color, y in (("0", RUST, 1.65), ("7", TEAL, 6.72)):
+        row = runs[seed]
+        route = problem.waypoints(np.fromstring(row["waypoint_y"], sep=" "))
+        axis.plot(*route.T, color=color, lw=2.7, marker="o", markersize=5)
+        axis.text(cx, y, f'{float(row["length"]):.3f} м'.replace(".", ","),
+                  ha="center", va="center", color=color, weight="bold", size=16)
+    axis.scatter(*route[[0,-1]].T, color=INK, s=60, zorder=4)
+    for x, label in ((problem.start[0], "А"), (problem.goal[0], "Б")):
+        axis.text(x, 4.55, label, ha="center", weight="bold")
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+    _save(fig, ASSETS / "talk-island.svg")
+    plt.close(fig)
+
+
+def graph():
+    problem = NAMED["island"]
+    levels = 7
+    best, _ = grid_plan(problem, levels)
+    ys = np.linspace(*problem.bounds[0], levels)
+    fig, axis = plt.subplots(figsize=(6, 4))
+    cx, cy, r = problem.obstacles[0]
+    axis.add_patch(Circle((cx, cy), r+problem.robot_radius+problem.safety_margin,
+                          fc="#e4e9e9", ec=GRAY, ls="--"))
+    layers = [np.array([problem.start])]
+    for x in problem.stations:
+        layer = np.column_stack((np.full(levels, x), ys))
+        safe = np.hypot(x-cx, ys-cy) >= r+problem.robot_radius+problem.safety_margin
+        layers.append(layer[safe])
+    layers.append(np.array([problem.goal]))
+    for left, right in zip(layers, layers[1:]):
+        for a in left:
+            for b in right:
+                # Show a subset of feasible edges for clarity. The solver checks them all.
+                if abs(a[1]-b[1]) <= 2.5 and np.min(problem._obstacle_clearance(a, b-a)) >= 0:
+                    axis.plot(*np.stack([a, b]).T, color="#b4c3c6", lw=.85, zorder=1)
+    axis.scatter(*np.vstack(layers).T, color=GRAY, s=22, zorder=2)
+    axis.plot(*problem.waypoints(best).T, marker="o", color=TEAL, lw=3, zorder=3)
+    axis.set(xlim=(0, 12), ylim=(0, 8), aspect="equal", xlabel="x, м", ylabel="y, м")
+    axis.set_xticks([0, 3, 6, 9, 12])
+    axis.set_yticks([0, 2, 4, 6, 8])
+    for spine in axis.spines.values():
+        spine.set_color("#92a5ad")
+    fig.subplots_adjust(left=.1, right=.97, top=.94, bottom=.18)
+    _save(fig, ASSETS / "talk-graph.svg")
+    plt.close(fig)
+
+
+def scaling():
+    records = defaultdict(dict)
+    for row in read("reference/runs.csv"):
+        if row["suite"] in ("main", "scale", "budget") and row["case"] == "rastrigin":
+            key = row["method"], int(row["dimension"]), int(row["budget"])
+            records[key][int(row["trial"])] = float(row["best"])
+    fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.2))
+    panels = [
+        ([10, 30, 50, 100], "Размерность", "10 000 оценок", 30),
+        ([5, 10, 25, 50], "Бюджет, тыс. оценок", "100 переменных", 12),
+    ]
+    for i, (axis, (xs, name, fixed, n)) in enumerate(zip(axes, panels)):
+        clean(axis)
+        for method, color, label, marker in (("reference", TEAL, "Reference", "o"),
+                                             ("ga", RUST, "GA", "s")):
+            data = [records[method, x, 10000] if i == 0 else records[method, 100, x*1000]
+                    for x in xs]
+            values = [np.median([group[t] for t in range(n)]) for group in data]
+            axis.plot(xs, values, color=color, marker=marker, lw=2.4, ms=7, label=label)
+        axis.set(xlabel=name, xticks=xs, yscale="log", ylim=(1e-13, 1e5))
+        axis.set_yticks([1e-12, 1e-8, 1e-4, 1, 1e4])
+        axis.set_title(f"{fixed}  ·  {n} стартов", loc="left", fontsize=16, weight="semibold")
+    axes[0].set_ylabel("Медиана ошибки")
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False)
+    fig.subplots_adjust(left=.1, right=.98, bottom=.3, top=.84, wspace=.28)
+    _save(fig, ASSETS / "talk-scaling.svg")
+    plt.close(fig)
 
 
 def convergence():
@@ -156,6 +244,9 @@ if __name__ == "__main__":
     with plt.rc_context({"svg.hashsalt": "gsais-talk", "font.size": 13, "text.color": INK,
                          "axes.labelcolor": INK, "axes.titlecolor": INK,
                          "xtick.color": GRAY, "ytick.color": GRAY}):
+        island()
+        graph()
+        scaling()
         convergence()
         map_differences()
         gates()

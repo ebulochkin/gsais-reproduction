@@ -4,6 +4,7 @@ import csv
 from html import escape
 from pathlib import Path
 import re
+from statistics import mean
 
 
 HERE = Path(__file__).resolve().parent
@@ -222,7 +223,12 @@ def main():
     reference_ms = number(planning["holdout", "static", "reference"]["median_ms"], 1)
     ga_ms = number(planning["holdout", "static", "ga"]["median_ms"], 1)
     stages = read("reference/stages.csv")
-    stage_note = (f'На {len(stages)} общих снимках Python и Octave дали одинаковые группы, допуск и квоты. '
+    probe = [float(r["best"]) for r in read("author-probe.csv")
+             if r["function_id"] == "2" and r["dimension"] == "100"]
+    timed_probe = (f'Сфера, <i>d</i> = 100. Средняя ошибка в статье — 1,01 × 10<sup>−23</sup> '
+                   f'за 30 запусков. В нашей проверке в Octave — {number(mean(probe), 2)} '
+                   f'за {len(probe)} запуска.')
+    stage_note = (f'Совпали группы, допуск и квоты на {len(stages)} снимках. '
                   'По четыре снимка первого старта каждой задачи.')
     ga = count_improvements(tests, "main", "ga")
     modified = count_improvements(tests, "main", "modified")
@@ -264,7 +270,8 @@ def main():
 <dt>Запасной путь</dt><dd>Сотня лучших путей может вести в один проход. На «Острове» сохранение обоих обходов помогло всем трём методам.</dd>
 </dl>"""
     markers = {
-        "stage-check": stage_note, "paired-finding": paired, "main-bench": compact_benchmarks(summary),
+        "timed-probe": timed_probe, "stage-check": stage_note,
+        "paired-finding": paired, "main-bench": compact_benchmarks(summary),
         "detailed-bench": benchmark_table(summary, 100),
         "mechanisms": mechanism_table(tests),
         "objectives-table": objectives_table(),

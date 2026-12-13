@@ -13,17 +13,21 @@ const fullscreen = document.querySelector("#fullscreen");
 const menu = document.querySelector("#slide-menu");
 const questions = document.querySelector("#qa");
 const resume = document.querySelector("#resume");
-const speakers = ["Даниил Цымбал", "Юрий Степанов", "Илья Гринюк", "Тимур Закиров", "Егор Островенко"];
-const speakerFor = index => speakers[Math.min(Math.floor(index / 5), speakers.length - 1)];
+const sections = {
+  start: "Поиск и виды",
+  interactions: "Математическая модель",
+  "paper-experiment": "Воспроизведение",
+  "final-errors": "Эксперименты и абляции",
+  robot: "Робот и выводы",
+  sources: "Материалы для вопросов"
+};
 let lastMain = mainCount - 1;
 const menuItems = slides.map((slide, index) => {
   const item = document.createElement("li");
   const link = document.createElement("a");
   link.href = '#' + slide.id;
   link.dataset.page = index < mainCount ? String(index + 1) : "Д" + (index + 1 - mainCount);
-  if ((index < mainCount && index % 5 === 0 && index < 25) || index === mainCount) {
-    item.dataset.section = index === mainCount ? "Материалы для вопросов" : speakerFor(index);
-  }
+  if (sections[slide.id]) item.dataset.section = sections[slide.id];
   link.textContent = slide.querySelector("h1, h2").textContent;
   link.addEventListener("click", event => {
     event.preventDefault();
@@ -59,7 +63,7 @@ const topics = [
     ["Каков результат всех методов при d = 30?", "appendix-benchmark"],
     ["Каков результат всех методов при d = 100?", "appendix-full-bench"],
     ["Как отделили вклад разбиения на группы?", "control"],
-    ["Как меняется результат с бюджетом?", "appendix-scaling"],
+    ["Как меняется результат с бюджетом?", "scaling"],
     ["Все восемь проверок компонентов", "appendix-all-ablations"],
     ["Что показывает число групп?", "appendix-dynamics"]
   ]],
@@ -107,7 +111,6 @@ function show(index, updateHash) {
   const active = slides[current];
   if (current < mainCount && answerOrigin == null) lastMain = current;
   resume.hidden = current < mainCount && answerOrigin == null;
-  document.querySelector("#speaker").textContent = current < mainCount ? speakerFor(current) : "Приложение";
   counter.textContent = current < mainCount ? (current + 1) + " / " + mainCount : "Доп. " + (current-mainCount+1) + " / " + (slides.length-mainCount);
   status.textContent = "Слайд " + counter.textContent + ". " + active.querySelector("h1, h2").textContent;
   previous.disabled = current === 0;
@@ -256,15 +259,18 @@ function showInteraction() {
   const distanceWeight = mode.value === "release" ? 1 : Math.exp(-.6);
   const a = 2 + ab * distanceWeight * 5;
   const b = 5 + ba * distanceWeight * 2;
-  const shareA = b / (a + b);
+  const eta = 1e-12;
+  const shareA = (b + eta) / (a + b + 2 * eta);
+  document.querySelector("#quota-a").textContent = Math.round(100 * shareA);
   const format = x => exampleNumber.format(Math.abs(x));
   const expr = (base, coefficient, other, value) => {
     if (!coefficient) return String(base);
     const weight = distanceWeight === 1 ? "" : " × exp(−0,6)";
     return `${base} ${coefficient < 0 ? '−' : '+'} ${format(coefficient)}${weight} × ${other} ≈ ${format(value)}`;
   };
-  document.querySelector('#interaction-calculation').textContent =
-    `A: ${expr(2, ab, 5, a)}.    B: ${expr(5, ba, 2, b)}.`;
+  document.querySelector('#interaction-calculation').textContent = mode.value === "none"
+    ? "Обратные веса 1/2 и 1/5 дают виду A долю (1/2) / (1/2 + 1/5) = 5/7."
+    : `A = ${expr(2, ab, 5, a)}.    B = ${expr(5, ba, 2, b)}.`;
   for (const [label, cost, share] of [["a", a, shareA], ["b", b, 1 - shareA]]) {
     document.querySelector("#cost-" + label).value = exampleNumber.format(cost);
     document.querySelector("#share-" + label).value = examplePercent.format(share);

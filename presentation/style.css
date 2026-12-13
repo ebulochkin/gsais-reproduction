@@ -317,7 +317,6 @@ table .soft-row { background: var(--soft); }
   font-size: 17px;
 }
 .qa-index button:hover { background: var(--soft); }
-#speaker { padding-left: 15px; border-left: 1px solid #6b8286; }
 .player {
   width: 100vw;
   height: 100dvh;
@@ -403,9 +402,13 @@ table .soft-row { background: var(--soft); }
 .slide { position: relative; }
 .sources { position: relative; padding-right: 120px; }
 .slide-number { position: absolute; right: 0; top: 8px; color: var(--accent); font-weight: 650; font-size: 17px; }
-.cover header { align-self: start; max-width: 1110px; }
-.cover .body { padding-top: 0; gap: 31px; }
-.cover .cover-question { color: var(--accent); font-size: 33px; font-weight: 570; }
+.cover header { align-self: start; max-width: 1160px; margin-top: 0; }
+.cover header h1 { font-size: 55px; }
+.cover .body { padding-top: 8px; gap: 24px; }
+.cover .cover-question { color: var(--accent); font-size: 34px; font-weight: 610; line-height: 1.18; }
+.cover-intro { grid-template-columns: 1.16fr 1fr; gap: 35px; }
+.cover-intro figcaption { text-align: center; }
+.cover .paper-title { font-size: 23px; }
 .cover .paper-credit { display: grid; gap: 7px; }
 .cover .paper-year { font-size: 19px; color: var(--muted); }
 .team { border-top: 1px solid var(--rule); padding-top: 15px; font-size: 23px; line-height: 1.45; }
@@ -438,6 +441,9 @@ table .soft-row { background: var(--soft); }
 .role-plot img { max-height: 175px; }
 .role-plot figcaption { font-size: 17px; margin-top: 4px; }
 .calculation { font-variant-numeric: tabular-nums; border-top: 1px solid var(--rule); padding-top: 10px; }
+#example .formula p { font-size: 24px; }
+#quota-a { color: var(--accent); }
+#related th:first-child { white-space: nowrap; }
 .numeric { font-size: 47px; font-family: Georgia, serif; color: var(--accent); }
 #mutation .stack { border-top: 1px solid var(--accent); padding-top: 18px; }
 #pseudocode .flow-steps { display: grid; gap: 13px; font-size: 23px; list-style: decimal; padding: 0 0 0 1.4em; border: none; background: transparent; }
@@ -469,7 +475,6 @@ table .soft-row { background: var(--soft); }
 }
 .recovery-breakdown strong { color: var(--accent); font-size: 46px; }
 @media screen and (max-width: 860px) {
-  #speaker { display: none; }
   .qa-index { grid-template-columns: 1fr; }
 }
 @media screen and (max-width: 520px) {
@@ -477,6 +482,7 @@ table .soft-row { background: var(--soft); }
 }
 @media screen and (max-aspect-ratio: 999/1000) {
   #robot-results .split { grid-template-columns: 1fr; }
+  .cover-intro { grid-template-columns: 1fr; gap: 18px; }
   .cover .cover-question { font-size: 24px; }
   .recovery-breakdown { grid-template-columns: repeat(2, 1fr); }
   .recovery-breakdown div { font-size: 16px; }
