@@ -1,0 +1,137 @@
+"""Data views for the route comparison. Inputs are the two experiment exports."""
+import csv
+from io import TextIOWrapper
+from math import hypot
+from statistics import median
+from zipfile import ZipFile
+
+TEAL, RUST, BLUE = "#006a67", "#a14b20", "#535b8f"
+MAPS = {"snake": "Змейка", "spiral": "Спираль", "fork": "Развилка"}
+METHODS = {"reference": "GSAIS", "ga": "GA", "single": "Без видов"}
+SPIRAL = ((0, 1.85, 9.3, 2.15), (9, 1.85, 9.3, 5.9),
+          (2.5, 5.6, 9.3, 5.9), (2.5, 3.95, 2.8, 5.9))
+
+
+def records(archive, name):
+    with ZipFile(archive) as z, z.open(name + ".csv") as data:
+        return list(csv.DictReader(TextIOWrapper(data, encoding="utf-8")))
+
+
+def points(row):
+    coord = list(map(float, row["xy"].split()))
+    return list(zip(coord[::2], coord[1::2]))
+
+
+def draw(path, color=TEAL, *, gates=False, initial=None, arrows=False, invalid=False):
+    """Use the same linear scale on both axes. Coordinates are in metres."""
+    def xy(x, y):
+        return f"{50*x:.2f},{400-50*y:.2f}"
+
+    def line(route):
+        return " ".join(xy(x, y) for x, y in route)
+
+    svg = ['<svg viewBox="0 0 600 400" aria-hidden="true">',
+           '<rect width="600" height="400" fill="#eaf1f1"/>']
+    for t in range(50, 600, 50):
+        svg.append(f'<path d="M{t} 0v400 M0 {t}h600" stroke="#d4e0e0"/>')
+    if gates:
+        for x, y in ((3, 4.5), (6, 3.2), (9, 4.5)):
+            for center, r in ((1.5, y-2.1), (6.5, 5.9-y)):
+                svg.append(f'<circle cx="{50*x}" cy="{400-center*50}" r="{50*r}" fill="#9bb0b7"/>')
+    else:
+        for x, y, a, b in SPIRAL:
+            svg.append(f'<rect x="{50*x}" y="{400-50*b}" width="{50*(a-x)}" '
+                       f'height="{50*(b-y)}" fill="#405968"/>')
+    if initial is not None:
+        svg.append(f'<polyline points="{line(initial)}" fill="none" stroke="#607c88" '
+                   'stroke-dasharray="10 7" stroke-width="4"/>')
+    dash = ' stroke-dasharray="10 6"' if invalid else ""
+    svg.append(f'<polyline points="{line(path)}" fill="none" stroke="{color}" '
+               f'stroke-width="6" stroke-linejoin="round"{dash}/>')
+    for x, y in path[1:-1]:
+        svg.append(f'<circle cx="{50*x}" cy="{400-50*y}" r="6" fill="{color}"/>')
+    if arrows:
+        for (x,y),(a,b) in zip(path,path[1:]):
+            norm = hypot(a-x,b-y)
+            if norm < 1.35:
+                continue
+            u,v = (a-x)/norm,(b-y)/norm
+            h,k = (x+a)/2,(y+b)/2
+            triangle = [(h+.25*u,k+.25*v), (h-.15*u-.17*v,k-.15*v+.17*u),
+                        (h-.15*u+.17*v,k-.15*v-.17*u)]
+            svg.append(f'<polygon points="{line(triangle)}" fill="{color}"/>')
+    for (x,y),label in [(path[0],"А"), (path[-1],"Б")]:
+        svg.append(f'<circle cx="{50*x}" cy="{400-50*y}" r="19" fill="#172936"/>'
+                   f'<text x="{50*x}" y="{408-50*y}" font-size="24" text-anchor="middle" '
+                   f'fill="white" font-weight="bold">{label}</text>')
+    return "".join(svg) + "</svg>"
+
+
+def views(folder, runs, table, number):
+    original = folder / "results.zip"
+    control = folder / "seed-results.zip"
+    all_runs = records(control,"runs")
+    by_key = {(r["room"],r["setup"],r["method"],int(r["trial"])):r for r in all_runs}
+    if len(all_runs) != len(by_key) or len(by_key) != 810:
+        raise ValueError("Expected 810 runs with all three initializations")
+    s = {(r["room"],r["setup"],r["method"]):r for r in records(control,"summary")}
+    grid = {r["room"]:r for r in records(original,"graphs")}
+    seeds = records(control,"seeds")
+    initial = next(points(r) for r in seeds if r["room"]=="spiral" and r["trial"]=="0")
+    checks = records(control,"checkpoints")
+    counts = [median(int(r["distinct_after_100"]) for r in checks
+                     if r["room"]=="spiral" and r["method"]==m and r["fe"]=="10000")
+              for m in METHODS]
+    test = {(r["room"],r["first"],r["second"]):r for r in records(control,"comparisons")}
+    comparisons = {(r["room"],r["setup"],r["other"]):r for r in records(original,"comparisons")}
+    gate = next(r for r in runs if r["map"]=="gap50" and r["method"]=="reference" and r["trial"]=="1")
+    gate_y = [4,*map(float,gate["waypoint_y"].split()),4]
+    gate_x = [.6,1.8,3,4.2,5.25,6,6.75,7.8,9,10.2,11.4]
+    markers = {
+        "gates-map": draw(list(zip(gate_x,gate_y)),gates=True,arrows=True),
+        "free-map": draw(points(by_key["spiral","cold","reference",6]), arrows=True),
+    }
+    for mode in ("cold","seed","random"):
+        figures = []
+        for (m,title),color in zip(METHODS.items(), (TEAL,RUST,BLUE)):
+            result = s["spiral",mode,m]
+            score = (result["solved"]+" из 30" if mode=="cold"
+                     else number(result["median"],3)+" м")
+            example = by_key["spiral",mode,m,0]
+            panel = draw(points(example),color,initial=initial if mode=="random" else None,
+                         invalid=not int(example["valid"]))
+            figures.append(f'<figure><h3 style="color:{color}">{title}</h3>{panel}'
+                           f'<figcaption>{score}</figcaption></figure>')
+        markers["spiral-"+mode] = "".join(figures)
+
+    g = test["spiral","random-reference","random-ga"]
+    ng = test["spiral","random-reference","random-single"]
+    markers["spiral-note"] = (f'GSAIS выиграл у GA <b>{g["wins"]} пар из 30</b>. '
+                              f'Медианы числа новых допустимых решений — {counts[0]:.0f} и {counts[1]:.0f}. '
+                              f'Различие с версией без видов незначимо (<i>p</i> = {number(ng["holm"],3)}).')
+    markers["spiral-counts"] = ('Новые допустимые решения на «Спирали», медианы за запуск. '
+                                f'GSAIS — {int(counts[0])}, GA — {counts[1]:.0f}, '
+                                f'без видов — {number(counts[2],1)}.')
+    markers["free-table"] = table(["Карта","Старт A*","GSAIS","GA","Без видов","Граф видимости"],[
+        [title,number(grid[n]["seed"],3),*[number(s[n,"seed",m]["median"],3) for m in METHODS],
+         number(grid[n]["visibility"],3)] for n,title in MAPS.items()])
+    markers["free-wins"] = table(["Победы GSAIS",*MAPS.values()], [
+        [label,*[comparisons[n,"seed",m]["wins"]+"/30" for n in MAPS]]
+        for m,label in (("ga","Против GA"),("single","Против версии без видов"))])
+    markers["control-table"] = table(["Карта","До поиска","GSAIS","GA","Без видов","Победы над GA"],[
+        [title,number(s[n,"random","reference"]["start_median"],3),
+         *[number(s[n,"random",m]["median"],3) for m in METHODS],
+         test[n,"random-reference","random-ga"]["wins"]+"/30"] for n,title in MAPS.items()])
+    markers["cold-table"] = table(["Путь с нуля",*METHODS.values()], [
+        [title,*[s[n,"cold",m]["solved"]+"/30" for m in METHODS]] for n,title in MAPS.items()])
+    drives = {(r["method"],int(r["trial"])):r for r in records(original,"motion")
+              if r["room"]=="fork" and r["setup"]=="seed"}
+    if len(drives)!=60 or any(r["done"]!="1" or r["hit"]!="0" for r in drives.values()):
+        raise ValueError("Review results of the 60 drives on fork")
+    rows = []
+    for metric,label,unit,digits in [("trip","Пробег"," м",2),("seconds","Время проезда"," с",2),("turn","Поворот","°",1)]:
+        a,b = [[float(drives[m,t][metric]) for t in range(30)] for m in ("reference","ga")]
+        rows.append([label,number(median(a),digits)+unit,number(median(b),digits)+unit,
+                     f"{sum(x<y-1e-8 for x,y in zip(a,b))}/30"])
+    markers["fork-table"] = table(["Медиана","GSAIS","GA","Меньше у GSAIS"],rows)
+    return markers

@@ -290,6 +290,43 @@ def gates():
     plt.close(fig)
 
 
+def archive_steps():
+    """Reconstruct both archives from one run, before any post-closure search."""
+    from experiments.archive import route_archives
+    from experiments.planning import _phase, stream, Trial, POPULATION, STATIC_BUDGET, POST_BUDGET
+
+    trial = Trial("island", 31, STATIC_BUDGET, POST_BUDGET)
+    problem = NAMED["island"]
+    init = stream(trial, "static", 0).random((POPULATION, len(problem.stations)))
+    _, memory, _ = _phase(trial, "static", "reference", problem, init, archive_fn=route_archives)
+    lo, hi = problem.bounds.T
+    for stage, norm, closed in [("before",memory[0],False), ("closed",memory[0],True),
+                                ("both",memory[1],True)]:
+        ys = (1-norm)*lo + norm*hi
+        world = blocked_island() if closed else problem
+        valid = world.metrics(ys)["feasible"]
+        assert valid.sum() == {"before":100,"closed":0,"both":1}[stage]
+        svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">',
+               '<rect width="600" height="400" fill="#eaf1f1"/>']
+        for j,(x,y,radius) in enumerate(world.obstacles):
+            fill = "#deb19c" if j else "#9bb0b7"
+            svg.append(f'<circle cx="{50*x}" cy="{400-50*y}" r="{50*radius}" fill="{fill}"/>'
+                       f'<circle cx="{50*x}" cy="{400-50*y}" r="{50*(radius+.35)}" '
+                       'fill="none" stroke="#607883" stroke-dasharray="7 6" stroke-width="2"/>')
+        for path in problem.waypoints(ys)[::-1]:
+            high = path[3,1]>4.2
+            line = " ".join(f"{50*x:.3f},{400-50*y:.3f}" for x,y in path)
+            svg.append(f'<polyline points="{line}" fill="none" stroke="{TEAL if high else RUST}" '
+                       f'stroke-width="{6 if high else 4}" opacity="{1 if high else .18}"/>')
+        for x,label in ((30,'А'),(570,'Б')):
+            svg.append(f'<circle cx="{x}" cy="200" r="18" fill="{INK}"/>'
+                       f'<text x="{x}" y="208" font-family="Arial" font-size="24" text-anchor="middle" fill="white">{label}</text>')
+        if closed:
+            svg.append(f'<path d="M288 265l24 24m0-24l-24 24" stroke="{INK}" stroke-width="6"/>')
+        (ASSETS/f"archive-{stage}.svg").write_text("".join(svg)+"</svg>\n", encoding="utf-8")
+
+
+
 def backup_routes():
     """Draw the actual 100 stored paths in the demo before the new disk is added."""
     data = (ASSETS.parent / "demo/replays.js").read_text(encoding="utf-8")
@@ -366,5 +403,6 @@ if __name__ == "__main__":
         map_differences()
         gates()
         backup_routes()
+        archive_steps()
         closure()
         closure(examples=True)

@@ -12,8 +12,8 @@ SOURCE = "https://github.com/ebulochkin/gsais-reproduction/blob/5e5666ddfc05cf0e
 
 
 def image(name):
-    svg = (HERE / name).read_bytes()
-    return "data:image/svg+xml;base64," + b64encode(svg).decode("ascii")
+    mime = {".svg": "image/svg+xml", ".png": "image/png"}[Path(name).suffix]
+    return "data:" + mime + ";base64," + b64encode((HERE / name).read_bytes()).decode("ascii")
 
 
 def script_value(value):
@@ -41,9 +41,10 @@ def build():
     demo = embed(HERE / "demo", "demo", ["replays.js", "demo.js"])
     html = embed(HERE, "style", ["deck.js"])
     html = re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)(")', lambda m: m[1]+image(m[2])+m[3], html)
-    csv_path = "../results/planning/rover-gap50.csv"
-    csv_data = b64encode((HERE / csv_path).read_bytes()).decode("ascii")
-    html = html.replace(f'href="{csv_path}"', f'href="data:text/csv;base64,{csv_data}"')
+    for path in set(re.findall(r'download="[^"]+" href="(\.\./results/[^"]+)"', html)):
+        media = {".csv": "text/csv", ".zip": "application/zip"}[Path(path).suffix]
+        encoded = b64encode((HERE / path).read_bytes()).decode("ascii")
+        html = html.replace(f'href="{path}"', f'href="data:{media};base64,{encoded}"')
     html = html.replace('href="../', f'href="{SOURCE}')
     html = re.sub(r'href="demo/index.html\?([^"]+)"', r'href="#robot-paths" data-replay="\1"', html)
     stages = [image(f"assets/landscape-stage-{i}.svg") for i in range(3)]

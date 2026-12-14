@@ -744,3 +744,58 @@ table .soft-row { background: var(--soft); }
   #paper-experiment .paper-panel :is(td,th) { font-size: 19px; white-space: normal; padding-inline: .32em; }
   #paper-example { gap: 12px; }
 }
+
+/* Результаты планирования пути */
+.paths-intro h3, .paths-intro figcaption, .trial-maps :is(h3,figcaption) { text-align: center; }
+.paths-intro svg { max-height: 300px; }
+.paths-intro figcaption { color: var(--ink); font-size: 26px; }
+.path-rule { display: flex; align-items: center; gap: 42px; border-top: 1px solid var(--rule); padding-top: 17px; }
+.path-rule math { font-size: 30px; }
+.path-rule p { font-size: 23px; }
+.route-study img { border: 1px solid var(--rule); }
+.route-study figcaption { text-align: center; }
+.route-study .link-row, .example-archive .link-row { justify-content: center; }
+.other-maps { border-top: 1px solid var(--rule); padding-top: 12px; }
+#spiral .body { gap: 10px; }
+.trial-view { display: grid; gap: 10px; }
+.trial-maps svg { max-height: 223px; }
+.trial-view[hidden], #backup [hidden] { display: none; }
+.trial-maps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.trial-maps figcaption { font-size: 27px; color: var(--ink); font-weight: 650; }
+#spiral .trial-view .small { font-size: 20px; }
+#spiral .callout, #backup .callout { font-size: 22px; }
+#spiral .callout { min-height: 68px; }
+#backup .body { gap: 12px; }
+#backup .archive-panel h3 { font-size: 30px; color: var(--accent); }
+#backup .route-split { grid-template-columns: 1fr 1.04fr; }
+.example-archive { gap: 12px; }
+.example-archive figcaption { min-height: 46px; }
+#backup table { font-size: 22px; }
+#conclusion .definition { font-size: 25px; gap: 22px 30px; }
+#free-starts .body, #seed-control .body, #fork-results .body { font-size: 23px; gap: 15px; }
+#free-starts h3, #seed-control h3 { margin: 0; }
+#free-starts .sources { align-items: center; }
+#free-starts .replay-link { margin: 0; font-size: 18px; padding: 5px 9px; }
+#fork-results figcaption { text-align: center; }
+#fork-results table { font-size: 19px; }
+#fork-results .num { padding-inline: .35em; }
+#fork-results .replay-link { margin: 0; justify-self: center; }
+@media screen and (max-aspect-ratio: 999/1000) {
+  #backup .route-split, .trial-maps { grid-template-columns: minmax(0,1fr); }
+  #conclusion .definition, #free-starts .body, #seed-control .body, #fork-results .body,
+  .path-rule p, #spiral .callout, #backup .callout, #spiral .trial-view .small { font-size: 19px; }
+  .path-rule { flex-direction: column; gap: 14px; }
+  .path-rule math, .trial-maps figcaption, .paths-intro figcaption { font-size: 21px; }
+  #backup table, #fork-results table { font-size: 17px; }
+  #spiral .walk-steps { grid-template-columns: 1fr; }
+  .trial-maps { gap: 16px; }
+  .example-archive figcaption { min-height: 0; }
+}
+@media screen and (max-width: 700px) and (orientation: portrait) {
+  :is(#seed-control,#free-starts,#fork-results) table { display: block; font-size: 17px; }
+  :is(#seed-control,#free-starts,#fork-results) table thead { display: none; }
+  :is(#seed-control,#free-starts,#fork-results) table :is(tbody,tr,th) { display: block; }
+  :is(#seed-control,#free-starts,#fork-results) table th { color: var(--accent); }
+  :is(#seed-control,#free-starts,#fork-results) td.num { display: flex; padding-inline: 0; justify-content: space-between; gap: 6px; }
+  :is(#seed-control,#free-starts,#fork-results) td[data-label]::before { content: attr(data-label); text-align: left; white-space: normal; }
+}

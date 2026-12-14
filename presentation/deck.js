@@ -69,10 +69,15 @@ const topics = [
   ]],
   ["Робот", [
     ["Как проверяли проезд ровера? Видео и данные", "rover"],
-    ["Как считали штраф за столкновение?", "appendix-penalty"],
+    ["Как считали штраф за нарушение зазора?", "appendix-penalty"],
     ["Почему путь бывает короче сеточного?", "robot-baseline"],
     ["На каких картах Reference уступил GA?", "holdout"],
     ["Что меняется при расширении ворот?", "robot-results"],
+    ["Как сравнивали три старта на «Спирали»?", "seed-control"],
+    ["Каков вклад видов при старте с A*?", "free-starts"],
+    ["Как ровер выходит из тупика?", "fork-results"],
+    ["Как изменили правило хранения?", "backup"],
+    ["Перекрытие на «Острове» в первой серии", "robot-paths"],
     ["Откуда взялись 17 успехов с архивом?", "recovery"],
     ["Значима ли разница после перекрытия?", "appendix-recovery"],
     ["Что гарантирует резервный обход?", "appendix-guarantee"]
@@ -405,6 +410,31 @@ function selectPanel(buttons, selected) {
     document.getElementById(button.getAttribute('aria-controls')).hidden = index !== selected;
   });
 }
+
+// Narrow screens show one labelled result per line instead of a wide table.
+for (const tbl of document.querySelectorAll('#free-starts table, #seed-control table, #fork-results table')) {
+  for (const row of tbl.tBodies[0].rows) {
+    for (const cell of row.querySelectorAll('td')) {
+      cell.dataset.label = tbl.tHead.rows[0].cells[cell.cellIndex].textContent;
+    }
+  }
+}
+
+const initialModes = [...document.querySelectorAll('#spiral .walk-steps button')];
+initialModes.forEach((button, i) => button.onclick = () => selectPanel(initialModes, i));
+
+const archiveStages = [...document.querySelectorAll('#backup figure')];
+const archivePanels = [...document.querySelectorAll('#backup .archive-panel > div')];
+const archiveTakeaways = [...document.querySelectorAll('#backup .callout')];
+const archiveNext = document.getElementById('archive-next');
+let archiveStage = 0;
+archiveNext.onclick = () => {
+  archiveStage = (archiveStage + 1) % archiveStages.length;
+  for (const group of [archiveStages, archivePanels, archiveTakeaways]) {
+    group.forEach((item, i) => { item.hidden = i !== archiveStage; });
+  }
+  archiveNext.textContent = ['Перекрыть проход →', 'Сохранить оба обхода →', 'К началу'][archiveStage];
+};
 
 function walkthrough(slide, labels, notes, reset) {
   const tabs = slide.querySelector('.walk-steps');
