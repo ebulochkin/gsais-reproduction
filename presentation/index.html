@@ -18,16 +18,16 @@
 <p class="paper-authors">GSAIS · В. А. Громов, М. Сохраби, A. M. Fathollahi-Fard</p>
 <p class="paper-year">International Journal of Engineering · 2027 (принята в 2026)</p><div class="team"><span class="team-label">Участники команды</span><p>Цымбал Даниил · Гринюк Илья · Островенко Егор</p><p>Закиров Тимур · Степанов Юрий</p></div>
 </div>
-<footer class="sources"><a href="https://doi.org/10.5829/ije.2027.40.05b.13">DOI 10.5829/ije.2027.40.05b.13</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf">IJE, 40(5), 1437–1460, май 2027</a><span class="slide-number">1/25</span></footer>
+<footer class="sources"><a href="https://doi.org/10.5829/ije.2027.40.05b.13">DOI 10.5829/ije.2027.40.05b.13</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf">IJE, 40(5), 1437–1460, май 2027</a><span class="slide-number">1/28</span></footer>
 </section>
 
-<section aria-labelledby="title-ga-intro" class="slide" id="ga-intro"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-ga-intro">Как работает генетический алгоритм?</h2></header><div class="body"><div class="formula center"><math display="block"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>y</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>→</mo><mi>min</mi></mrow></math></div><div class="intro-steps"><article><h3>1 · Популяция</h3><p>Особи: (3, 4), (2, 5), (0, 0)</p><p class="small quiet">Значения целевой функции: 1, 1, 34</p></article><article><h3>2 · Отбор</h3><p>Выбираем особей с меньшими значениями f.</p></article><article><h3>3 · Потомки</h3><p id="ga-child">(3, 4) + (2, 5)</p><button class="intro-button" id="ga-cross">Скрестить</button><button class="intro-button" disabled="" id="ga-mutate">Мутация</button><p aria-live="polite" class="small quiet" id="ga-score">Выберите действие.</p></article></div><p class="callout">Цель примера — найти (3, 5), где f = 0. Повторяем отбор, скрещивание и мутацию.</p></div><footer class="sources"><span>Учебный пример: покоординатное скрещивание, не конкретный оператор GSAIS.</span><span class="slide-number">2/25</span></footer></section>
+<section aria-labelledby="title-ga-intro" class="slide" id="ga-intro"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-ga-intro">Как работает генетический алгоритм?</h2></header><div class="body"><div class="formula center"><math display="block"><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>y</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>→</mo><mi>min</mi></mrow></math></div><div class="intro-steps"><article><h3>1 · Популяция</h3><p>Особи: (3, 4), (2, 5), (0, 0)</p><p class="small quiet">Значения целевой функции: 1, 1, 34</p></article><article><h3>2 · Отбор</h3><p>Выбираем особей с меньшими значениями f.</p></article><article><h3>3 · Потомки</h3><p id="ga-child">(3, 4) + (2, 5)</p><button class="intro-button" id="ga-cross">Скрестить</button><button class="intro-button" disabled="" id="ga-mutate">Мутация</button><p aria-live="polite" class="small quiet" id="ga-score">Выберите действие.</p></article></div><p class="callout">Цель примера — найти (3, 5), где f = 0. Повторяем отбор, скрещивание и мутацию.</p></div><footer class="sources"><span>Учебный пример: покоординатное скрещивание, не конкретный оператор GSAIS.</span><span class="slide-number">2/28</span></footer></section>
 
-<section aria-labelledby="title-question" class="slide" id="question"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-question">Почему обычный GA может застрять?</h2></header><div class="body"><div class="split"><figure><img alt="Два минимума, большинство решений около худшего" id="landscape-stage" src="assets/landscape-stage-0.svg"/><figcaption><span id="landscape-caption">Начало: особи разбросаны по области поиска.</span> <button class="intro-button stage-button" id="landscape-next">Следующий этап</button></figcaption></figure><div class="stack"><p><b>Локальный минимум:</b> хорошее решение в своей области, но не лучшее везде.</p><p>Отбор и скрещивание похожих особей могут лишить популяцию разнообразия.</p><p class="callout">Как исследовать несколько перспективных областей одновременно?</p></div></div></div><footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=3">Gromov et al. §1–2</a><span class="slide-number">3/25</span></footer></section>
+<section aria-labelledby="title-question" class="slide" id="question"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-question">Почему обычный GA может застрять?</h2></header><div class="body"><div class="split"><figure><img alt="Два минимума, большинство решений около худшего" id="landscape-stage" src="assets/landscape-stage-0.svg"/><figcaption><span id="landscape-caption">Начало: особи разбросаны по области поиска.</span> <button class="intro-button stage-button" id="landscape-next">Следующий этап</button></figcaption></figure><div class="stack"><p><b>Локальный минимум:</b> хорошее решение в своей области, но не лучшее везде.</p><p>Отбор и скрещивание похожих особей могут лишить популяцию разнообразия.</p><p class="callout">Как исследовать несколько перспективных областей одновременно?</p></div></div></div><footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=3">Gromov et al. §1–2</a><span class="slide-number">3/28</span></footer></section>
 
-<section aria-labelledby="title-gsais-idea" class="slide" id="gsais-idea"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-gsais-idea">Идея GSAIS: одна популяция, несколько видов</h2></header><div class="body"><div class="split"><figure><img alt="Обычный GA может потерять разнообразие, GSAIS поддерживает несколько областей поиска" src="assets/ga-vs-gsais.svg"/><figcaption>Условное сравнение, не результат эксперимента.</figcaption></figure><div class="stack"><p><b>Разделяем</b> особей на группы близких решений.</p><p><b>Развиваем</b> каждую группу, сохраняя разные области поиска.</p><p><b>Связываем</b> виды: взаимодействие влияет на доли потомков; возможны скрещивания между видами.</p></div></div><p class="callout small">Цель — баланс между улучшением найденных решений и поиском новых областей.</p></div><footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=4">Gromov et al. §2</a><span class="slide-number">4/25</span></footer></section>
+<section aria-labelledby="title-gsais-idea" class="slide" id="gsais-idea"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-gsais-idea">Идея GSAIS: одна популяция, несколько видов</h2></header><div class="body"><div class="split"><figure><img alt="Обычный GA может потерять разнообразие, GSAIS поддерживает несколько областей поиска" src="assets/ga-vs-gsais.svg"/><figcaption>Условное сравнение, не результат эксперимента.</figcaption></figure><div class="stack"><p><b>Разделяем</b> особей на группы близких решений.</p><p><b>Развиваем</b> каждую группу, сохраняя разные области поиска.</p><p><b>Связываем</b> виды: взаимодействие влияет на доли потомков; возможны скрещивания между видами.</p></div></div><p class="callout small">Цель — баланс между улучшением найденных решений и поиском новых областей.</p></div><footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=4">Gromov et al. §2</a><span class="slide-number">4/28</span></footer></section>
 
-<section aria-labelledby="title-clusters" class="slide" id="clusters"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-clusters">DBSCAN: как выделить виды?</h2></header><div class="body"><div class="split"><div class="stack"><figure><svg aria-label="Интерактивная кластеризация учебных точек" id="db-demo" role="img" viewbox="0 0 580 300"></svg><figcaption aria-live="polite" id="db-status">Учебный пример · MinPts = 2</figcaption></figure><label class="demo-select">Коэффициент αε <input id="db-alpha" max="1.25" min="0.12" step="0.01" type="range" value="0.55"/><output id="db-value">0,55</output></label></div><div class="stack"><div class="formula compact"><math display="block"><mrow><mi>ε</mi><mo>=</mo><msub><mi>α</mi><mi>ε</mi></msub><mo>⋅</mo><mi>median</mi><mo>(</mo><mi>D</mi><mo>)</mo></mrow></math></div><p><i>D</i> — попарные расстояния. <i>ε</i> — радиус соседства.</p><p class="small">Медиана задаёт типичный масштаб расстояний и менее чувствительна к выбросам, чем среднее.</p><p><i>MinPts</i> — минимум точек в окрестности (включая саму точку).</p><p class="small">В версии Reference все точки шума образуют одну группу. Виды пересчитываются в каждом поколении.</p></div></div></div><footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Gromov et al. §2.2, формула (1)</a><span>Учебная двумерная демонстрация; не результат эксперимента.</span><span class="slide-number">5/25</span></footer></section>
+<section aria-labelledby="title-clusters" class="slide" id="clusters"><header><p class="kicker">01 · Мотивация и видообразование</p><h2 id="title-clusters">DBSCAN: как выделить виды?</h2></header><div class="body"><div class="split"><div class="stack"><figure><svg aria-label="Интерактивная кластеризация учебных точек" id="db-demo" role="img" viewbox="0 0 580 300"></svg><figcaption aria-live="polite" id="db-status">Учебный пример · MinPts = 2</figcaption></figure><label class="demo-select">Коэффициент αε <input id="db-alpha" max="1.25" min="0.12" step="0.01" type="range" value="0.55"/><output id="db-value">0,55</output></label></div><div class="stack"><div class="formula compact"><math display="block"><mrow><mi>ε</mi><mo>=</mo><msub><mi>α</mi><mi>ε</mi></msub><mo>⋅</mo><mi>median</mi><mo>(</mo><mi>D</mi><mo>)</mo></mrow></math></div><p><i>D</i> — попарные расстояния. <i>ε</i> — радиус соседства.</p><p class="small">Медиана задаёт типичный масштаб расстояний и менее чувствительна к выбросам, чем среднее.</p><p><i>MinPts</i> — минимум точек в окрестности (включая саму точку).</p><p class="small">В версии Reference все точки шума образуют одну группу. Виды пересчитываются в каждом поколении.</p></div></div></div><footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Gromov et al. §2.2, формула (1)</a><span>Учебная двумерная демонстрация; не результат эксперимента.</span><span class="slide-number">5/28</span></footer></section>
 
 <section aria-labelledby="title-related" class="slide" id="related">
 <header><p class="kicker">Задача поиска</p>
@@ -45,7 +45,7 @@
 </table>
 <p class="small quiet">Пример с 90 и 10 решениями иллюстрирует принцип отбора. В реализации GSAIS есть ещё и порог размера вида.</p>
 </div>
-<footer class="sources"><a href="https://gpbib.cs.ucl.ac.uk/icga/icga1987-ocr.pdf#page=49">Goldberg &amp; Richardson, fitness sharing</a><a href="https://sci2s.ugr.es/sites/default/files/files/Teaching/OtherPostGraduateCourses/DoctoradoSantiagoCompostela/Bibliografia/clearing-96.pdf">Pétrowski, clearing</a><a href="https://journals.eco-vector.com/2712-8970/article/view/692485/ru_RU">Малашин и Тынченко, 2025</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=4">Gromov et al. §2</a><span class="slide-number">6/25</span></footer>
+<footer class="sources"><a href="https://gpbib.cs.ucl.ac.uk/icga/icga1987-ocr.pdf#page=49">Goldberg &amp; Richardson, fitness sharing</a><a href="https://sci2s.ugr.es/sites/default/files/files/Teaching/OtherPostGraduateCourses/DoctoradoSantiagoCompostela/Bibliografia/clearing-96.pdf">Pétrowski, clearing</a><a href="https://journals.eco-vector.com/2712-8970/article/view/692485/ru_RU">Малашин и Тынченко, 2025</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=4">Gromov et al. §2</a><span class="slide-number">6/28</span></footer>
 </section>
 
 <section aria-labelledby="title-interactions" class="slide" id="interactions">
@@ -67,7 +67,7 @@
 </table>
 </div>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Gromov et al. §2.3, формулы (2)–(7)</a><span class="slide-number">7/25</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Gromov et al. §2.3, формулы (2)–(7)</a><span class="slide-number">7/28</span></footer>
 </section>
 
 <section aria-labelledby="title-roles" class="slide" id="roles">
@@ -86,7 +86,7 @@
 </div>
 <p class="callout small">В MATLAB и Python Reference роль получает весь вид. Хищниками становятся виды с наименьшей средней стоимостью.</p>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=6">Gromov et al. §2.4, формулы (8)–(9)</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=21">Gromov et al. приложение A, формулы (27)–(38)</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/AssignPredatorPreyRoles.m">Правило в MATLAB</a><span class="slide-number">8/25</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=6">Gromov et al. §2.4, формулы (8)–(9)</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=21">Gromov et al. приложение A, формулы (27)–(38)</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/AssignPredatorPreyRoles.m">Правило в MATLAB</a><span class="slide-number">8/28</span></footer>
 </section>
 
 <section aria-labelledby="title-example" class="slide" id="example">
@@ -126,7 +126,7 @@
 <msubsup><mover><mi>c</mi><mo>¯</mo></mover><mi>B</mi><mo>*</mo></msubsup></mrow></mfrac>
 </mrow></math><p>Квота A после округления — <b id="quota-a">71</b> из 100.</p></div>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Gromov et al. формулы (3)–(7)</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=6">Gromov et al. формулы (10)–(13)</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/UpdateClusterFitnessAndFilter.m">Поправка в MATLAB</a><span class="slide-number">9/25</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Gromov et al. формулы (3)–(7)</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=6">Gromov et al. формулы (10)–(13)</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/UpdateClusterFitnessAndFilter.m">Поправка в MATLAB</a><span class="slide-number">9/28</span></footer>
 </section>
 
 <section class="slide" id="implementation" aria-labelledby="title-implementation">
@@ -141,7 +141,7 @@
 <tr><th>Отбор групп</th><td>На рис. 2 есть порог размера и отсев отрицательных стоимостей</td><td>От 20 особей и стоимость ≥ 0 после поправки</td></tr></tbody></table></div>
 <p class="callout small">При сплошном шуме все 100 особей могут скрещиваться. Порог 20 проверяем после взаимодействия видов.</p>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Статья, §2.2–2.4</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/PerformDBSCANWithSilhouette.m">Группы</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/AssignPredatorPreyRoles.m">Роли</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/UpdateClusterFitnessAndFilter.m">Коэффициенты и фильтр</a><a href="../src/gsais/reference.py">Перенос на Python</a><span class="slide-number">10/25</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=5">Статья, §2.2–2.4</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/PerformDBSCANWithSilhouette.m">Группы</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/AssignPredatorPreyRoles.m">Роли</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/UpdateClusterFitnessAndFilter.m">Коэффициенты и фильтр</a><a href="../src/gsais/reference.py">Перенос на Python</a><span class="slide-number">10/28</span></footer>
 </section>
 
 <section class="slide" id="pseudocode" aria-labelledby="title-pseudocode">
@@ -294,7 +294,7 @@
     <li>Пять локальных проб могут обновить рекорд. Размер популяции остаётся равным 100.</li>
   </ol>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=6">Статья, формулы (10)–(13)</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Algorithm_GSAIS_DBSCAN_Benchmark.m">Опубликованный цикл</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/SelectNewGeneration.m">Отбор нового поколения</a><span class="slide-number">11/25</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=6">Статья, формулы (10)–(13)</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Algorithm_GSAIS_DBSCAN_Benchmark.m">Опубликованный цикл</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/SelectNewGeneration.m">Отбор нового поколения</a><span class="slide-number">11/28</span></footer>
 </section>
 
 <section class="slide" id="mutation" aria-labelledby="title-mutation">
@@ -319,7 +319,7 @@
   <p class="small quiet">Это мутации до отбора. При недоборе после отбора обе версии меняют копии лучшего решения.</p>
   <p id="mutation-result"><!-- BEGIN mutation-result -->В нашем эксперименте Reference дал меньшую ошибку, чем Modified, <strong>в 294 из 360 пар запусков</strong>. На каждый запуск мы дали 10 000 оценок функции.<!-- END mutation-result --></p>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=7">Статья, рис. 4, строка 28</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/GenerateClusterOffspring.m#L19-L75">Фаза мутации в MATLAB</a><a href="../src/gsais/reference.py">Вариант Modified</a><a href="../results/reference/comparisons.csv">Наши результаты</a><span class="slide-number">12/25</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=7">Статья, рис. 4, строка 28</a><a href="https://github.com/Majid-Sohrabi/GSAIS_Novel_Metaheuristics/blob/b3bb56743206ad751b02c228671a37638c751268/Algorithm/Clustering/GenerateClusterOffspring.m#L19-L75">Фаза мутации в MATLAB</a><a href="../src/gsais/reference.py">Вариант Modified</a><a href="../results/reference/comparisons.csv">Наши результаты</a><span class="slide-number">12/28</span></footer>
 </section>
 
 <section aria-labelledby="title-paper-experiment" class="slide" id="paper-experiment">
@@ -376,7 +376,7 @@
     <button type="button">К примеру →</button>
   </div>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=9">Gromov et al. §3.3–3.5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=13">Gromov et al. табл. 4–5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=16">Gromov et al. табл. 7</a><span class="slide-number">13/25</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=9">Gromov et al. §3.3–3.5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=13">Gromov et al. табл. 4–5</a><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=16">Gromov et al. табл. 7</a><span class="slide-number">13/28</span></footer>
 </section>
 
 <section class="slide" id="legacy" aria-labelledby="title-legacy">
@@ -387,7 +387,7 @@
 <p class="small quiet">6 функций × 2 размерности × 12 общих стартов. Точки — отношения медиан, победы считаем по парам.</p>
 <p class="small quiet legacy-note"><strong>*</strong> В первой версии по формулам статьи шумовые точки мутировали поодиночке. В текущей версии Reference и коде авторов они образуют общую группу для скрещивания.</p>
 </div>
-<footer class="sources"><a href="../results/author-paired.csv">Первая версия и Octave</a><a href="../results/reference/runs.csv">Запуски Reference</a><a href="../results/reference/parity.csv">Медианы на общих стартах</a><a href="../experiments/author_probe/README.md">Протокол Octave</a><span class="slide-number">14/25</span></footer>
+<footer class="sources"><a href="../results/author-paired.csv">Первая версия и Octave</a><a href="../results/reference/runs.csv">Запуски Reference</a><a href="../results/reference/parity.csv">Медианы на общих стартах</a><a href="../experiments/author_probe/README.md">Протокол Octave</a><span class="slide-number">14/28</span></footer>
 </section>
 
 <section class="slide" id="protocol" aria-labelledby="title-protocol">
@@ -401,7 +401,7 @@
 <dt>Своя серия</dt><dd>По 30 стартов. Reference и Modified сравниваем с GA, DE, jDE и равномерным поиском.</dd></dl>
 <p class="small quiet">В расписании мутации время заменили долей бюджета. При исходном лимите в 10 секунд <a href="#appendix-reproduction">точность статьи на сфере при <i>d</i> = 100 повторить не удалось</a>.</p>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=23">Статья, приложение B</a><a href="https://doi.org/10.1080/10556788.2020.1808977">Hansen et al., COCO</a><a href="../results/reference/parity.csv">Сравнение с Octave</a><a href="../results/reference/stages.csv">Проверка этапов</a><a href="#appendix-functions">Выбор функций</a><span class="slide-number">15/25</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=23">Статья, приложение B</a><a href="https://doi.org/10.1080/10556788.2020.1808977">Hansen et al., COCO</a><a href="../results/reference/parity.csv">Сравнение с Octave</a><a href="../results/reference/stages.csv">Проверка этапов</a><a href="#appendix-functions">Выбор функций</a><span class="slide-number">15/28</span></footer>
 </section>
 
 <section class="slide" id="final-errors" aria-labelledby="title-final-errors">
@@ -422,7 +422,7 @@
 </table></div>
 <!-- END main-bench --><!-- BEGIN main-tests --><p class="lead">При <i>d</i> = 30 и 100 у Reference 359 побед из 360 пар против GA.</p><p class="small quiet">Преимущество перед GA значимо в 12 из 12 постановок, перед Modified — в 12 из 12. Парный тест знаков с поправкой Холма.</p><!-- END main-tests -->
 </div>
-<footer class="sources"><a href="#appendix-full-bench">Все шесть методов</a><a href="#appendix-benchmark">Результаты при d = 30</a><a href="#appendix-statistics">Тест знаков и поправка Холма</a><span class="slide-number">16/25</span></footer>
+<footer class="sources"><a href="#appendix-full-bench">Все шесть методов</a><a href="#appendix-benchmark">Результаты при d = 30</a><a href="#appendix-statistics">Тест знаков и поправка Холма</a><span class="slide-number">16/28</span></footer>
 </section>
 
 <section class="slide" id="convergence" aria-labelledby="title-convergence">
@@ -432,7 +432,7 @@
 <figure class="plot"><img src="assets/talk-convergence.svg" alt="Медианы и квартили ошибок трёх методов на сфере, Растригине и Розенброке при d=100."></figure>
 <p class="small quiet">Линия показывает медиану по 30 стартам, полоса — диапазон от первого до третьего квартиля. Шкала ошибки логарифмическая.</p>
 </div>
-<footer class="sources"><a href="#appendix-all-curves">Все шесть методов и обе размерности</a><a href="#scaling">Размерность и бюджет</a><a href="#appendix-dynamics">Разнообразие</a><span class="slide-number">17/25</span></footer>
+<footer class="sources"><a href="#appendix-all-curves">Все шесть методов и обе размерности</a><a href="#scaling">Размерность и бюджет</a><a href="#appendix-dynamics">Разнообразие</a><span class="slide-number">17/28</span></footer>
 </section>
 
 <section class="slide" id="scaling" aria-labelledby="title-scaling">
@@ -442,7 +442,7 @@
 <figure class="plot"><img src="assets/talk-scaling.svg" alt="На Растригине медианная ошибка растёт с размерностью и падает при увеличении числа оценок."/></figure>
 <p class="small quiet">Слева меняем число координат. Справа для каждого бюджета запускаем поиск заново на тех же 12 стартах. От бюджета зависит темп затухания гауссовой мутации.</p>
 </div>
-<footer class="sources"><a href="../results/reference/summary.csv">Проверка размерности и бюджета</a><a href="../results/reference/runs.csv">Данные запусков</a><span class="slide-number">18/25</span></footer>
+<footer class="sources"><a href="../results/reference/summary.csv">Проверка размерности и бюджета</a><a href="../results/reference/runs.csv">Данные запусков</a><span class="slide-number">18/28</span></footer>
 </section>
 
 <section class="slide" id="ablation" aria-labelledby="title-ablation">
@@ -461,7 +461,7 @@
 </table></div>
 <!-- END mechanisms --><p class="small quiet">* Двусторонний тест знаков, <i>p</i> &lt; 0,05 после поправки Холма на 24 сравнения.</p><!-- BEGIN ablation-note --><p class="lead">Поправки к стоимости помогли в 3 из 3 задач. Они меняют и квоты, и отсев групп по знаку стоимости.</p><!-- END ablation-note -->
 </div>
-<footer class="sources"><a href="#appendix-all-ablations">Все восемь проверок</a><a href="#appendix-ablation">Условия сравнения</a><a href="#appendix-radius">Чувствительность к параметрам</a><span class="slide-number">19/25</span></footer>
+<footer class="sources"><a href="#appendix-all-ablations">Все восемь проверок</a><a href="#appendix-ablation">Условия сравнения</a><a href="#appendix-radius">Чувствительность к параметрам</a><span class="slide-number">19/28</span></footer>
 </section>
 
 <section class="slide" id="control" aria-labelledby="title-control">
@@ -480,7 +480,7 @@
 <!-- END single-table --><p>Одна группа, те же операторы и локальный поиск. На Растригине 22 побед из 30 недостаточно после поправки Холма.</p>
 <p class="small quiet">Вместе с разбиением меняются состав родительских групп, отбор по порогу, квоты и обмен элитами.</p>
 </div>
-<footer class="sources"><a href="../results/reference/summary.csv">Ошибки при d = 100</a><a href="../results/reference/comparisons.csv">Парный тест знаков</a><a href="../results/author-single.csv">Контроль в Octave</a><span class="slide-number">20/25</span></footer>
+<footer class="sources"><a href="../results/reference/summary.csv">Ошибки при d = 100</a><a href="../results/reference/comparisons.csv">Парный тест знаков</a><a href="../results/author-single.csv">Контроль в Octave</a><span class="slide-number">20/28</span></footer>
 </section>
 
 <section class="slide" id="robot" aria-labelledby="title-robot">
@@ -500,18 +500,18 @@
 <p>Минимальное расстояние от центра до препятствия<br><b>25 см</b> (радиус) + <b>10 см</b> (запас) = <b>35 см</b></p>
 </div>
 </div>
-<footer class="sources"><a href="#appendix-penalty">Ограничения и штраф</a><a href="https://lavalle.pl/planning/">LaValle, гл. 3–4</a><span class="slide-number">21/25</span></footer>
+<footer class="sources"><a href="#appendix-penalty">Ограничения и штраф</a><a href="https://lavalle.pl/planning/">LaValle, гл. 3–4</a><span class="slide-number">21/28</span></footer>
 </section>
 
 <section class="slide" id="route-comparison" aria-labelledby="title-route-comparison">
 <header><p class="kicker">30 пар запусков по 5 000 оценок</p>
-<h2 id="title-route-comparison">Проезд через узкие ворота</h2></header>
+<h2 id="title-route-comparison">Поиск пути и проезд через узкие ворота</h2></header>
 <div class="body">
 <div class="split equal route-study">
 <div class="stack">
 <figure><img src="assets/rover-view.png" alt="Ровер WebSim проходит первые ворота по пути GSAIS."/>
 <figcaption>Ровер WebSim, симуляция в MuJoCo</figcaption></figure>
-<div class="link-row"><button type="button" class="replay-link" data-film="rover">Проезд ровера · 23 с</button><span class="small quiet">Пара № 1</span></div>
+<div class="link-row"><button type="button" class="replay-link" data-film="evolution">Поиск и шесть заездов · 47 с</button><span class="small quiet">Пара № 1</span></div>
 </div>
 <div class="stack">
 <!-- BEGIN routes-table -->
@@ -528,63 +528,139 @@
 </div></div>
 <p class="small other-maps"><!-- BEGIN other-maps --><b>На 23 из 30 новых карт путь GSAIS короче</b><span>Медианный выигрыш — 8,0 мм</span><span>Поиск — 65,8 мс у GSAIS и 18,2 мс у GA</span><!-- END other-maps --></p>
 </div>
-<footer class="sources"><a href="#rover">Заезды и регулятор</a><a href="#holdout">Результаты по картам</a><span class="slide-number">22/25</span></footer>
+<footer class="sources"><a href="#rover">Заезды и регулятор</a><a href="#holdout">Результаты по картам</a><span class="slide-number">22/28</span></footer>
 </section>
 
-<section class="slide" id="spiral" aria-labelledby="title-spiral">
-<header><p class="kicker">30 запусков по 10 000 оценок на метод</p>
-<h2 id="title-spiral">Начальная популяция на «Спирали»</h2></header>
+<section class="slide" id="mazes" aria-labelledby="title-mazes">
+<header><p class="kicker">100 случайных путей · 10 000 оценок на запуск</p>
+<h2 id="title-mazes">Поиск допустимого пути с нуля</h2></header>
 <div class="body">
-<div class="walk-steps" style="--steps:3" role="group" aria-label="Начальная популяция">
-<button aria-controls="spiral-cold" aria-pressed="true"><span>1</span>С нуля</button>
-<button aria-controls="spiral-seed" aria-pressed="false"><span>2</span>Путь A*</button>
-<button aria-controls="spiral-random" aria-pressed="false"><span>3</span>Случайный допустимый путь</button>
+<!-- BEGIN maze-cases --><div class="maze-plans"><figure><h3>Змейка</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="0" y="267.5" width="400" height="14.999999999999991" fill="#405968"/><rect x="200" y="117.5" width="400" height="15.000000000000036" fill="#405968"/><polyline points="50.00,350.00 417.31,303.01 420.85,251.36 362.62,227.54 195.20,160.02 182.86,154.84 178.72,100.12 550.00,50.00" fill="none" stroke="#006a67" stroke-width="6" stroke-linejoin="round"/><circle cx="417.30557660255465" cy="303.0138354428965" r="6" fill="#006a67"/><circle cx="420.84606965352566" cy="251.36217488281235" r="6" fill="#006a67"/><circle cx="362.62110289931553" cy="227.53752541684727" r="6" fill="#006a67"/><circle cx="195.2008253262247" cy="160.02397467933105" r="6" fill="#006a67"/><circle cx="182.85610304937242" cy="154.84004555651322" r="6" fill="#006a67"/><circle cx="178.71941570951566" cy="100.11957596718838" r="6" fill="#006a67"/><polygon points="246.05,324.92 225.13,319.03 227.29,335.89" fill="#006a67"/><polygon points="267.32,189.11 282.69,204.47 289.05,188.70" fill="#006a67"/><polygon points="376.75,73.39 355.79,67.64 358.06,84.49" fill="#006a67"/><circle cx="50.0" cy="350.0" r="19" fill="#172936"/><text x="50.0" y="358.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="550.0" cy="50.0" r="19" fill="#172936"/><text x="550.0" y="58.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg>
+<div class="table-scroll"><table class="table-tight table-compact">
+<thead><tr><th scope="col">Метод</th><th class="num" scope="col">Путь найден</th></tr></thead>
+<tbody>
+<tr><th scope="row">GSAIS</th><td class="num">30/30</td></tr>
+<tr><th scope="row">GA</th><td class="num">30/30</td></tr>
+<tr><th scope="row">Без видов</th><td class="num">30/30</td></tr>
+</tbody>
+</table></div>
+</figure><figure><h3>Спираль</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="0" y="292.5" width="465.00000000000006" height="14.999999999999991" fill="#405968"/><rect x="450" y="105.0" width="15.000000000000036" height="202.50000000000003" fill="#405968"/><rect x="125.0" y="105.0" width="340.00000000000006" height="15.000000000000036" fill="#405968"/><rect x="125.0" y="105.0" width="14.999999999999991" height="97.50000000000001" fill="#405968"/><polyline points="50.00,350.00 111.73,355.13 482.97,327.69 485.69,86.74 107.44,85.34 90.41,221.59 194.79,219.19 238.86,221.59 240.54,220.62 300.00,187.50" fill="none" stroke="#006a67" stroke-width="6" stroke-linejoin="round"/><circle cx="111.7279210963058" cy="355.12600776960176" r="6" fill="#006a67"/><circle cx="482.9679381790835" cy="327.68836878878363" r="6" fill="#006a67"/><circle cx="485.6882173956169" cy="86.73753159064972" r="6" fill="#006a67"/><circle cx="107.44005055259431" cy="85.3427457923458" r="6" fill="#006a67"/><circle cx="90.41447281041594" cy="221.5911538550767" r="6" fill="#006a67"/><circle cx="194.78973841861466" cy="219.1901356543538" r="6" fill="#006a67"/><circle cx="238.86115020293812" cy="221.5911538550767" r="6" fill="#006a67"/><circle cx="240.5439404081843" cy="220.6176365759222" r="6" fill="#006a67"/><polygon points="309.81,340.49 289.24,333.48 290.49,350.44" fill="#006a67"/><polygon points="484.47,194.71 475.74,214.62 492.74,214.81" fill="#006a67"/><polygon points="284.06,85.99 304.03,94.57 304.10,77.57" fill="#006a67"/><polygon points="97.38,165.87 108.29,147.08 91.42,144.97" fill="#006a67"/><polygon points="155.10,220.10 134.91,212.07 135.30,229.06" fill="#006a67"/><polygon points="281.19,197.98 259.58,200.28 267.86,215.13" fill="#006a67"/><circle cx="50.0" cy="350.0" r="19" fill="#172936"/><text x="50.0" y="358.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="300.0" cy="187.5" r="19" fill="#172936"/><text x="300.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg>
+<div class="table-scroll"><table class="table-tight table-compact">
+<thead><tr><th scope="col">Метод</th><th class="num" scope="col">Путь найден</th></tr></thead>
+<tbody>
+<tr><th scope="row">GSAIS</th><td class="num">4/30</td></tr>
+<tr><th scope="row">GA</th><td class="num">0/30</td></tr>
+<tr><th scope="row">Без видов</th><td class="num">1/30</td></tr>
+</tbody>
+</table></div>
+</figure><figure><h3>Развилка</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="150" y="262.5" width="200" height="14.999999999999991" fill="#405968"/><rect x="150" y="122.5" width="200" height="14.999999999999991" fill="#405968"/><rect x="335.0" y="122.5" width="14.999999999999991" height="154.99999999999997" fill="#405968"/><rect x="440.00000000000006" y="135.0" width="19.99999999999993" height="140.0" fill="#405968"/><polyline points="237.50,187.50 132.33,244.90 123.63,285.46 139.65,302.78 156.32,303.28 239.38,300.42 477.81,292.49 550.00,187.50" fill="none" stroke="#006a67" stroke-width="6" stroke-linejoin="round"/><circle cx="132.33288541931262" cy="244.89603440425054" r="6" fill="#006a67"/><circle cx="123.63107673499107" cy="285.4571013562176" r="6" fill="#006a67"/><circle cx="139.6520163068709" cy="302.7767937164198" r="6" fill="#006a67"/><circle cx="156.31513482003703" cy="303.28485678531774" r="6" fill="#006a67"/><circle cx="239.38322426711554" cy="300.4243879320979" r="6" fill="#006a67"/><circle cx="477.8137395405973" cy="292.4908001105987" r="6" fill="#006a67"/><polygon points="173.94,222.19 195.57,220.07 187.43,205.14" fill="#006a67"/><polygon points="210.34,301.42 190.06,293.62 190.65,310.61" fill="#006a67"/><polygon points="371.09,296.04 350.82,288.21 351.39,305.20" fill="#006a67"/><polygon points="520.99,229.70 502.65,241.36 516.66,250.99" fill="#006a67"/><circle cx="237.5" cy="187.5" r="19" fill="#172936"/><text x="237.5" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="550.0" cy="187.5" r="19" fill="#172936"/><text x="550.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg>
+<div class="table-scroll"><table class="table-tight table-compact">
+<thead><tr><th scope="col">Метод</th><th class="num" scope="col">Путь найден</th></tr></thead>
+<tbody>
+<tr><th scope="row">GSAIS</th><td class="num">29/30</td></tr>
+<tr><th scope="row">GA</th><td class="num">30/30</td></tr>
+<tr><th scope="row">Без видов</th><td class="num">30/30</td></tr>
+</tbody>
+</table></div>
+</figure></div><!-- END maze-cases -->
+<div class="maze-footer">
+<div class="link-row"><button type="button" class="replay-link" data-film="spiral">Спираль · 21 с</button><span class="small quiet">GSAIS, запуск № 6</span></div>
+<p class="small">В 26 из 30 пар на «Спирали» ни GSAIS, ни GA не нашли путь.</p>
 </div>
-<div id="spiral-cold" class="trial-view">
-<p class="small quiet"><span>100 случайных маршрутов</span><span>Запуск № 0 · пути с нарушением зазора</span></p>
-<div class="trial-maps"><!-- BEGIN spiral-cold --><figure><h3 style="color:#006a67">GSAIS</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="0" y="292.5" width="465.00000000000006" height="14.999999999999991" fill="#405968"/><rect x="450" y="105.0" width="15.000000000000036" height="202.50000000000003" fill="#405968"/><rect x="125.0" y="105.0" width="340.00000000000006" height="15.000000000000036" fill="#405968"/><rect x="125.0" y="105.0" width="14.999999999999991" height="97.50000000000001" fill="#405968"/><polyline points="50.00,350.00 39.76,342.78 17.50,325.44 17.50,274.55 83.68,268.89 105.24,265.40 105.31,265.40 119.29,260.82 258.81,203.95 300.00,187.50" fill="none" stroke="#006a67" stroke-width="6" stroke-linejoin="round" stroke-dasharray="10 6"/><circle cx="39.764766100854175" cy="342.77739880651905" r="6" fill="#006a67"/><circle cx="17.5" cy="325.43916907501557" r="6" fill="#006a67"/><circle cx="17.5" cy="274.54992416485516" r="6" fill="#006a67"/><circle cx="83.68152538021037" cy="268.88585429687134" r="6" fill="#006a67"/><circle cx="105.23608780543314" cy="265.40305423821667" r="6" fill="#006a67"/><circle cx="105.30903844428927" cy="265.40305423821667" r="6" fill="#006a67"/><circle cx="119.29368668213583" cy="260.82308481688074" r="6" fill="#006a67"/><circle cx="258.81030789449386" cy="203.9549819200604" r="6" fill="#006a67"/><circle cx="50.0" cy="350.0" r="19" fill="#172936"/><text x="50.0" y="358.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="300.0" cy="187.5" r="19" fill="#172936"/><text x="300.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg><figcaption>Успешные запуски <b>4/30</b></figcaption></figure><figure><h3 style="color:#a14b20">GA</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="0" y="292.5" width="465.00000000000006" height="14.999999999999991" fill="#405968"/><rect x="450" y="105.0" width="15.000000000000036" height="202.50000000000003" fill="#405968"/><rect x="125.0" y="105.0" width="340.00000000000006" height="15.000000000000036" fill="#405968"/><rect x="125.0" y="105.0" width="14.999999999999991" height="97.50000000000001" fill="#405968"/><polyline points="50.00,350.00 31.72,336.73 17.50,329.74 17.50,266.96 162.92,252.90 213.46,249.06 259.44,212.82 283.53,187.47 291.38,193.91 300.00,187.50" fill="none" stroke="#a14b20" stroke-width="6" stroke-linejoin="round" stroke-dasharray="10 6"/><circle cx="31.720715601962628" cy="336.7275506307103" r="6" fill="#a14b20"/><circle cx="17.5" cy="329.73770531634204" r="6" fill="#a14b20"/><circle cx="17.5" cy="266.962793393757" r="6" fill="#a14b20"/><circle cx="162.91659129470713" cy="252.89727997046793" r="6" fill="#a14b20"/><circle cx="213.46287073055316" cy="249.06342034388257" r="6" fill="#a14b20"/><circle cx="259.44106885135676" cy="212.81584320674864" r="6" fill="#a14b20"/><circle cx="283.52537040618597" cy="187.47489627479803" r="6" fill="#a14b20"/><circle cx="291.3797809596036" cy="193.90757963398363" r="6" fill="#a14b20"/><circle cx="50.0" cy="350.0" r="19" fill="#172936"/><text x="50.0" y="358.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="300.0" cy="187.5" r="19" fill="#172936"/><text x="300.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg><figcaption>Успешные запуски <b>0/30</b></figcaption></figure><figure><h3 style="color:#535b8f">Без видов</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="0" y="292.5" width="465.00000000000006" height="14.999999999999991" fill="#405968"/><rect x="450" y="105.0" width="15.000000000000036" height="202.50000000000003" fill="#405968"/><rect x="125.0" y="105.0" width="340.00000000000006" height="15.000000000000036" fill="#405968"/><rect x="125.0" y="105.0" width="14.999999999999991" height="97.50000000000001" fill="#405968"/><polyline points="50.00,350.00 17.50,325.00 17.50,274.81 47.10,263.07 110.45,238.40 115.67,236.93 127.28,233.46 209.05,211.56 265.47,196.72 300.00,187.50" fill="none" stroke="#535b8f" stroke-width="6" stroke-linejoin="round" stroke-dasharray="10 6"/><circle cx="17.5" cy="325.00079788723076" r="6" fill="#535b8f"/><circle cx="17.5" cy="274.81477788244973" r="6" fill="#535b8f"/><circle cx="47.102402279630105" cy="263.0686501278449" r="6" fill="#535b8f"/><circle cx="110.44827797592835" cy="238.39926715436712" r="6" fill="#535b8f"/><circle cx="115.6687904358165" cy="236.92816938540113" r="6" fill="#535b8f"/><circle cx="127.27724057626668" cy="233.46203799264305" r="6" fill="#535b8f"/><circle cx="209.04699003123835" cy="211.5574773378528" r="6" fill="#535b8f"/><circle cx="265.4658637760423" cy="196.7235951078012" r="6" fill="#535b8f"/><circle cx="50.0" cy="350.0" r="19" fill="#172936"/><text x="50.0" y="358.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="300.0" cy="187.5" r="19" fill="#172936"/><text x="300.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg><figcaption>Успешные запуски <b>1/30</b></figcaption></figure><!-- END spiral-cold --></div>
-<p class="test-line">В 26 парах ни GSAIS, ни GA не нашли путь. В остальных четырёх выиграл GSAIS (<i>p</i> = 0,75 после поправки Холма).</p>
 </div>
-<div id="spiral-seed" class="trial-view" hidden>
+<footer class="sources"><span>Маршруты GSAIS в первых успешных запусках</span><a href="#appendix-penalty">Зазор и штраф</a><a href="#seed-control">Результаты по картам</a><span class="slide-number">23/28</span></footer>
+</section>
+
+
+<section class="slide" id="spiral" aria-labelledby="title-spiral">
+<header><p class="kicker">99 прежних маршрутов и один допустимый · 30 запусков по 10 000 оценок</p>
+<h2 id="title-spiral">Начальный путь на «Спирали»</h2></header>
+<div class="body">
+<div class="walk-steps" style="--steps:2" role="group" aria-label="Начальная популяция">
+<button aria-controls="spiral-seed" aria-pressed="true"><span>1</span>Путь A*</button>
+<button aria-controls="spiral-random" aria-pressed="false"><span>2</span>Случайный допустимый путь</button>
+</div>
+<div id="spiral-seed" class="trial-view">
 <p class="small quiet"><span>Путь A* — 27,981 м, шаг сетки 25 см</span><span>Запуск № 0</span></p>
 <div class="trial-maps"><!-- BEGIN spiral-seed --><figure><h3 style="color:#006a67">GSAIS</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="0" y="292.5" width="465.00000000000006" height="14.999999999999991" fill="#405968"/><rect x="450" y="105.0" width="15.000000000000036" height="202.50000000000003" fill="#405968"/><rect x="125.0" y="105.0" width="340.00000000000006" height="15.000000000000036" fill="#405968"/><rect x="125.0" y="105.0" width="14.999999999999991" height="97.50000000000001" fill="#405968"/><polyline points="50.00,350.00 454.05,326.18 482.57,325.00 482.99,87.50 107.43,87.50 100.00,212.50 112.50,225.00 227.18,212.34 269.33,197.88 300.00,187.50" fill="none" stroke="#006a67" stroke-width="6" stroke-linejoin="round"/><circle cx="454.0495142797684" cy="326.18177717025554" r="6" fill="#006a67"/><circle cx="482.5718165539998" cy="325.0" r="6" fill="#006a67"/><circle cx="482.9874986857365" cy="87.5" r="6" fill="#006a67"/><circle cx="107.43149542183804" cy="87.49999999999989" r="6" fill="#006a67"/><circle cx="99.99999999999997" cy="212.50000000000006" r="6" fill="#006a67"/><circle cx="112.5" cy="225.00000000000006" r="6" fill="#006a67"/><circle cx="227.1819727483895" cy="212.33618646031925" r="6" fill="#006a67"/><circle cx="269.32914206925494" cy="197.87851344905926" r="6" fill="#006a67"/><circle cx="50.0" cy="350.0" r="19" fill="#172936"/><text x="50.0" y="358.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="300.0" cy="187.5" r="19" fill="#172936"/><text x="300.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg><figcaption>Медиана длины <b>27,632 м</b></figcaption></figure><figure><h3 style="color:#a14b20">GA</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="0" y="292.5" width="465.00000000000006" height="14.999999999999991" fill="#405968"/><rect x="450" y="105.0" width="15.000000000000036" height="202.50000000000003" fill="#405968"/><rect x="125.0" y="105.0" width="340.00000000000006" height="15.000000000000036" fill="#405968"/><rect x="125.0" y="105.0" width="14.999999999999991" height="97.50000000000001" fill="#405968"/><polyline points="50.00,350.00 462.50,325.00 487.50,325.00 487.50,87.50 106.52,87.50 100.00,212.50 112.50,225.00 237.50,212.50 262.50,200.00 300.00,187.50" fill="none" stroke="#a14b20" stroke-width="6" stroke-linejoin="round"/><circle cx="462.5" cy="325.0" r="6" fill="#a14b20"/><circle cx="487.4999999999999" cy="325.0" r="6" fill="#a14b20"/><circle cx="487.4999999999999" cy="87.49999999999994" r="6" fill="#a14b20"/><circle cx="106.51507597159484" cy="87.49999999999994" r="6" fill="#a14b20"/><circle cx="99.99999999999999" cy="212.50000000000003" r="6" fill="#a14b20"/><circle cx="112.5" cy="225.0" r="6" fill="#a14b20"/><circle cx="237.5" cy="212.50000000000003" r="6" fill="#a14b20"/><circle cx="262.5" cy="200.00000000000003" r="6" fill="#a14b20"/><circle cx="50.0" cy="350.0" r="19" fill="#172936"/><text x="50.0" y="358.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="300.0" cy="187.5" r="19" fill="#172936"/><text x="300.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg><figcaption>Медиана длины <b>27,981 м</b></figcaption></figure><figure><h3 style="color:#535b8f">Без видов</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="0" y="292.5" width="465.00000000000006" height="14.999999999999991" fill="#405968"/><rect x="450" y="105.0" width="15.000000000000036" height="202.50000000000003" fill="#405968"/><rect x="125.0" y="105.0" width="340.00000000000006" height="15.000000000000036" fill="#405968"/><rect x="125.0" y="105.0" width="14.999999999999991" height="97.50000000000001" fill="#405968"/><polyline points="50.00,350.00 482.50,325.00 487.50,92.83 485.08,87.50 107.09,87.50 100.00,212.50 112.50,225.00 237.50,211.56 267.47,200.00 300.00,187.50" fill="none" stroke="#535b8f" stroke-width="6" stroke-linejoin="round"/><circle cx="482.5000970086668" cy="325.00017594383047" r="6" fill="#535b8f"/><circle cx="487.4999999999999" cy="92.82996731767088" r="6" fill="#535b8f"/><circle cx="485.07742756123673" cy="87.50000000000006" r="6" fill="#535b8f"/><circle cx="107.08852142441174" cy="87.49999999999989" r="6" fill="#535b8f"/><circle cx="99.99999999999994" cy="212.50000000000006" r="6" fill="#535b8f"/><circle cx="112.5" cy="225.0" r="6" fill="#535b8f"/><circle cx="237.49999999999991" cy="211.55706359562058" r="6" fill="#535b8f"/><circle cx="267.47416019212636" cy="200.00000000000003" r="6" fill="#535b8f"/><circle cx="50.0" cy="350.0" r="19" fill="#172936"/><text x="50.0" y="358.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="300.0" cy="187.5" r="19" fill="#172936"/><text x="300.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg><figcaption>Медиана длины <b>27,662 м</b></figcaption></figure><!-- END spiral-seed --></div>
 <p class="test-line"><!-- BEGIN seed-note -->Путь A* удалось сократить в 30 из 30 запусков GSAIS и в 8 из 30 запусков GA.<!-- END seed-note --></p>
 </div>
 <div id="spiral-random" class="trial-view" hidden>
-<p class="small quiet"><span>Медиана начальной длины — 38,362 м</span><span>Запуск № 0 · пунктир — исходный путь</span></p>
+<p class="small quiet"><span>Медиана исходной длины — 38,362 м</span><span>Запуск № 0 · пунктир — исходный путь</span></p>
 <div class="trial-maps"><!-- BEGIN spiral-random --><figure><h3 style="color:#006a67">GSAIS</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="0" y="292.5" width="465.00000000000006" height="14.999999999999991" fill="#405968"/><rect x="450" y="105.0" width="15.000000000000036" height="202.50000000000003" fill="#405968"/><rect x="125.0" y="105.0" width="340.00000000000006" height="15.000000000000036" fill="#405968"/><rect x="125.0" y="105.0" width="14.999999999999991" height="97.50000000000001" fill="#405968"/><polyline points="50.00,350.00 550.00,350.00 475.00,50.00 500.00,175.00 562.50,37.50 75.00,25.00 112.50,25.00 62.50,75.00 62.50,250.00 300.00,187.50" fill="none" stroke="#607c88" stroke-dasharray="10 7" stroke-width="4"/><polyline points="50.00,350.00 129.78,345.58 482.63,325.42 518.72,161.01 519.25,161.00 482.75,85.86 370.11,60.70 100.45,88.17 108.32,235.46 300.00,187.50" fill="none" stroke="#006a67" stroke-width="6" stroke-linejoin="round"/><circle cx="129.78166306658431" cy="345.5774552935933" r="6" fill="#006a67"/><circle cx="482.63288345000853" cy="325.41501837359425" r="6" fill="#006a67"/><circle cx="518.7227748246688" cy="161.01492246037276" r="6" fill="#006a67"/><circle cx="519.2458988257802" cy="161.00259486591622" r="6" fill="#006a67"/><circle cx="482.7540656419063" cy="85.85956940383949" r="6" fill="#006a67"/><circle cx="370.1130250573632" cy="60.704591091478505" r="6" fill="#006a67"/><circle cx="100.45411079720688" cy="88.17025777441216" r="6" fill="#006a67"/><circle cx="108.31941648021999" cy="235.45640966825957" r="6" fill="#006a67"/><circle cx="50.0" cy="350.0" r="19" fill="#172936"/><text x="50.0" y="358.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="300.0" cy="187.5" r="19" fill="#172936"/><text x="300.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg><figcaption>Медиана длины <b>27,944 м</b><small>Новых путей (медиана) — 3 171</small></figcaption></figure><figure><h3 style="color:#a14b20">GA</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="0" y="292.5" width="465.00000000000006" height="14.999999999999991" fill="#405968"/><rect x="450" y="105.0" width="15.000000000000036" height="202.50000000000003" fill="#405968"/><rect x="125.0" y="105.0" width="340.00000000000006" height="15.000000000000036" fill="#405968"/><rect x="125.0" y="105.0" width="14.999999999999991" height="97.50000000000001" fill="#405968"/><polyline points="50.00,350.00 550.00,350.00 475.00,50.00 500.00,175.00 562.50,37.50 75.00,25.00 112.50,25.00 62.50,75.00 62.50,250.00 300.00,187.50" fill="none" stroke="#607c88" stroke-dasharray="10 7" stroke-width="4"/><polyline points="50.00,350.00 550.00,350.00 475.00,50.00 500.00,175.00 562.50,37.50 75.00,25.02 69.42,23.77 84.59,75.00 62.50,245.07 300.00,187.50" fill="none" stroke="#a14b20" stroke-width="6" stroke-linejoin="round"/><circle cx="550.0" cy="350.0" r="6" fill="#a14b20"/><circle cx="474.9999999999999" cy="49.99999999999994" r="6" fill="#a14b20"/><circle cx="500.0" cy="175.00000000000006" r="6" fill="#a14b20"/><circle cx="562.4999999999999" cy="37.5" r="6" fill="#a14b20"/><circle cx="75.0" cy="25.02228441813088" r="6" fill="#a14b20"/><circle cx="69.41748864674668" cy="23.768659578691484" r="6" fill="#a14b20"/><circle cx="84.58914488171922" cy="75.00000000000006" r="6" fill="#a14b20"/><circle cx="62.5" cy="245.068556084965" r="6" fill="#a14b20"/><circle cx="50.0" cy="350.0" r="19" fill="#172936"/><text x="50.0" y="358.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="300.0" cy="187.5" r="19" fill="#172936"/><text x="300.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg><figcaption>Медиана длины <b>35,978 м</b><small>Новых путей (медиана) — 11</small></figcaption></figure><figure><h3 style="color:#535b8f">Без видов</h3><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="0" y="292.5" width="465.00000000000006" height="14.999999999999991" fill="#405968"/><rect x="450" y="105.0" width="15.000000000000036" height="202.50000000000003" fill="#405968"/><rect x="125.0" y="105.0" width="340.00000000000006" height="15.000000000000036" fill="#405968"/><rect x="125.0" y="105.0" width="14.999999999999991" height="97.50000000000001" fill="#405968"/><polyline points="50.00,350.00 550.00,350.00 475.00,50.00 500.00,175.00 562.50,37.50 75.00,25.00 112.50,25.00 62.50,75.00 62.50,250.00 300.00,187.50" fill="none" stroke="#607c88" stroke-dasharray="10 7" stroke-width="4"/><polyline points="50.00,350.00 482.66,325.04 482.66,87.55 431.14,68.74 349.05,41.02 318.19,41.42 115.63,81.25 97.13,95.30 108.56,233.46 300.00,187.50" fill="none" stroke="#535b8f" stroke-width="6" stroke-linejoin="round"/><circle cx="482.65885298791534" cy="325.03745539651425" r="6" fill="#535b8f"/><circle cx="482.65985105623406" cy="87.55117617327659" r="6" fill="#535b8f"/><circle cx="431.1356189725337" cy="68.74350478555886" r="6" fill="#535b8f"/><circle cx="349.0463109138894" cy="41.0221755609258" r="6" fill="#535b8f"/><circle cx="318.1932233212373" cy="41.42196849940001" r="6" fill="#535b8f"/><circle cx="115.63226849972254" cy="81.25200687125556" r="6" fill="#535b8f"/><circle cx="97.12902799518825" cy="95.29742453324513" r="6" fill="#535b8f"/><circle cx="108.5563230962975" cy="233.46193410320424" r="6" fill="#535b8f"/><circle cx="50.0" cy="350.0" r="19" fill="#172936"/><text x="50.0" y="358.0" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="300.0" cy="187.5" r="19" fill="#172936"/><text x="300.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg><figcaption>Медиана длины <b>28,191 м</b><small>Новых путей (медиана) — 7 464,5</small></figcaption></figure><!-- END spiral-random --></div>
 <p class="test-line"><!-- BEGIN spiral-note --><b>Победы по длине</b><span>GSAIS и GA <b>27 : 3</b> (p = 0,000076)</span><span>GSAIS и версия без видов <b>20 : 10</b> (p = 0,592)</span><!-- END spiral-note --></p>
 </div>
 </div>
-<footer class="sources"><a href="#seed-control">Допустимые решения</a><a href="#free-starts">A* и абляции</a><a href="#fork-results">«Развилка»</a><span class="slide-number">23/25</span></footer>
+<footer class="sources"><a href="#seed-control">Допустимые решения</a><a href="#free-starts">A* и абляции</a><a href="#fork-results">«Развилка»</a><span class="slide-number">24/28</span></footer>
 </section>
 
-<section class="slide" id="backup" aria-labelledby="title-backup">
-<header><p class="kicker">Перекрытие до выезда робота</p>
-<h2 id="title-backup">Запасной обход на «Острове»</h2></header>
+<section class="slide" id="fork" aria-labelledby="title-fork">
+<header><p class="kicker">30 пар запусков · 10 000 оценок на метод</p>
+<h2 id="title-fork">Вклад видообразования на «Развилке»</h2></header>
+<div class="body">
+<div class="split route-split">
+<div class="stack">
+<figure>
+<!-- BEGIN fork-map --><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#eaf1f1"/><path d="M50 0v400 M0 50h600" stroke="#d4e0e0"/><path d="M100 0v400 M0 100h600" stroke="#d4e0e0"/><path d="M150 0v400 M0 150h600" stroke="#d4e0e0"/><path d="M200 0v400 M0 200h600" stroke="#d4e0e0"/><path d="M250 0v400 M0 250h600" stroke="#d4e0e0"/><path d="M300 0v400 M0 300h600" stroke="#d4e0e0"/><path d="M350 0v400 M0 350h600" stroke="#d4e0e0"/><path d="M400 0v400 M0 400h600" stroke="#d4e0e0"/><path d="M450 0v400 M0 450h600" stroke="#d4e0e0"/><path d="M500 0v400 M0 500h600" stroke="#d4e0e0"/><path d="M550 0v400 M0 550h600" stroke="#d4e0e0"/><rect x="150" y="262.5" width="200" height="14.999999999999991" fill="#405968"/><rect x="150" y="122.5" width="200" height="14.999999999999991" fill="#405968"/><rect x="335.0" y="122.5" width="14.999999999999991" height="154.99999999999997" fill="#405968"/><rect x="440.00000000000006" y="135.0" width="19.99999999999993" height="140.0" fill="#405968"/><polyline points="237.50,187.50 201.43,178.39 131.15,154.59 130.14,137.84 131.83,97.21 191.81,83.59 471.75,110.32 550.00,187.50" fill="none" stroke="#a14b20" stroke-width="6" stroke-linejoin="round"/><polyline points="237.50,187.50 132.33,244.90 123.63,285.46 139.65,302.78 156.32,303.28 239.38,300.42 477.81,292.49 550.00,187.50" fill="none" stroke="#006a67" stroke-width="6" stroke-linejoin="round"/><circle cx="132.33288541931262" cy="244.89603440425054" r="6" fill="#006a67"/><circle cx="123.63107673499107" cy="285.4571013562176" r="6" fill="#006a67"/><circle cx="139.6520163068709" cy="302.7767937164198" r="6" fill="#006a67"/><circle cx="156.31513482003703" cy="303.28485678531774" r="6" fill="#006a67"/><circle cx="239.38322426711554" cy="300.4243879320979" r="6" fill="#006a67"/><circle cx="477.8137395405973" cy="292.4908001105987" r="6" fill="#006a67"/><circle cx="237.5" cy="187.5" r="19" fill="#172936"/><text x="237.5" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">А</text><circle cx="550.0" cy="187.5" r="19" fill="#172936"/><text x="550.0" y="195.5" font-size="24" text-anchor="middle" fill="white" font-weight="bold">Б</text></svg><!-- END fork-map -->
+<figcaption>Запуск № 0 без A* · <b class="accent">GSAIS снизу</b>, <b class="warm">GA сверху</b></figcaption>
+</figure>
+<div class="link-row"><button type="button" class="replay-link" data-film="fork">Два обхода тупика · 45 с</button></div>
+</div>
+<div class="stack">
+<h3>Победы GSAIS в 30 парах</h3>
+<!-- BEGIN fork-wins -->
+<div class="table-scroll"><table class="table-tight table-compact">
+<thead><tr><th scope="col">Соперник</th><th class="num" scope="col">С нуля</th><th class="num" scope="col">С путём A*</th></tr></thead>
+<tbody>
+<tr><th scope="row">GA</th><td class="num">15/30</td><td class="num">26/30</td></tr>
+<tr><th scope="row">GSAIS без видов</th><td class="num">13/30</td><td class="num">26/30</td></tr>
+</tbody>
+</table></div>
+<!-- END fork-wins -->
+<p class="small quiet"><!-- BEGIN fork-sign -->Для обоих сравнений с начальным путём A* <i>p</i> ≈ 0,000595 после поправки Холма на 12 проверок.<!-- END fork-sign --></p>
+<p class="fork-lengths"><!-- BEGIN fork-lengths -->Путь A* — 12,549 м. Медиана длины у GSAIS — <b>12,241 м</b>, у GA — 12,403 м.<!-- END fork-lengths --></p>
+</div>
+</div>
+</div>
+<footer class="sources"><a href="#free-starts">A* и граф видимости</a><a href="#fork-results">Время проезда</a><a download="free-paths.zip" href="../results/planning/free/results.zip">Данные</a><span class="slide-number">25/28</span></footer>
+</section>
+
+<section class="slide" id="closure" aria-labelledby="title-closure">
+<header><p class="kicker">«Остров» · GSAIS, запуск № 31</p>
+<h2 id="title-closure">Перекрытие прохода до выезда робота</h2></header>
 <div class="body">
 <div class="split route-split">
 <div class="stack example-archive">
-<figure id="archive-before"><img src="assets/archive-before.svg" alt="Все сто лучших разных маршрутов проходят снизу."/><figcaption>GSAIS, запуск № 31</figcaption></figure>
-<figure id="archive-closed" hidden><img src="assets/archive-closed.svg" alt="Новый диск перекрывает все сто маршрутов."/><figcaption>GSAIS, запуск № 31</figcaption></figure>
-<figure id="archive-both" hidden><img src="assets/archive-both.svg" alt="Архив с представителями обеих сторон содержит один верхний обход."/><figcaption>1 путь сверху, 99 снизу</figcaption></figure>
-<div class="link-row"><button type="button" class="replay-link" id="archive-next">Перекрыть проход →</button></div>
+<figure id="archive-before"><img src="assets/archive-before.svg" alt="Все сто разных маршрутов проходят снизу."/><figcaption>Архив после 5 000 оценок</figcaption></figure>
+<figure id="archive-closed" hidden><img src="assets/archive-closed.svg" alt="Новый диск перекрыл все сто маршрутов."/><figcaption>Тот же архив после изменения карты</figcaption></figure>
+<div class="link-row"><button type="button" class="replay-link" id="archive-next" aria-controls="archive-before archive-closed keep-ordinary keep-blocked">Перекрыть проход →</button></div>
 </div>
-<div class="archive-panel stack">
+<div class="archive-panel stack" aria-live="polite">
 <div class="stack" id="keep-ordinary">
-<h3>Архив после 5 000 оценок</h3>
-<p>100 кратчайших маршрутов с разными координатами узлов.</p>
-<p class="small quiet">Все 100 путей имеют длину 11,212 м с точностью до миллиметра.</p>
+<h3>100 кратчайших маршрутов</h3>
+<p>Координаты узлов различаются. Длина каждого пути с точностью до миллиметра — 11,212 м.</p>
 </div>
 <div class="stack" id="keep-blocked" hidden>
 <h3>Нижний проход закрыт</h3>
 <p class="archive-zero">0 из 100</p>
 <p>допустимых путей в архиве</p>
-<p class="small quiet">На дальнейший поиск осталось 2 900 оценок.</p>
+<p class="small quiet">Из 3 000 оценок 100 ушли на проверку архива. Осталось 2 900.</p>
 </div>
-<div class="stack" id="keep-diverse" hidden>
-<h3>Успешные запуски после перекрытия</h3>
-<p>По одному пути с каждой стороны, остальные 98 — по стоимости.</p>
+</div></div>
+</div>
+<footer class="sources"><a href="#robot-paths">Первая серия, запуски № 0–29</a><a href="#appendix-recovery-curves">Повторный поиск</a><span class="slide-number">26/28</span></footer>
+</section>
+
+<section class="slide" id="backup" aria-labelledby="title-backup">
+<header><p class="kicker">«Остров» · запуски № 30–59</p>
+<h2 id="title-backup">Запасной обход в архиве</h2></header>
+<div class="body">
+<div class="split route-split">
+<figure id="archive-both"><img src="assets/archive-both.svg" alt="В архиве с представителями обоих обходов сохранилась одна верхняя траектория."/>
+<figcaption>GSAIS, запуск № 31 · 1 путь сверху, 99 снизу</figcaption></figure>
+<div class="stack">
+<h3>Новое правило отбора</h3>
+<p>Лучший путь сверху, лучший снизу и ещё 98 маршрутов по стоимости.</p>
 <!-- BEGIN backup-table -->
 <div class="table-scroll"><table class="table-tight table-compact">
 <thead><tr><th scope="col">Метод</th><th class="num" scope="col">100 лучших</th><th class="num" scope="col">Оба обхода</th></tr></thead>
@@ -595,23 +671,26 @@
 </tbody>
 </table></div>
 <!-- END backup-table -->
-<p class="small quiet">Запуски № 30–59. Бюджет повторного поиска — 3 000 оценок.</p>
-</div></div></div>
+<p class="small quiet">Успешные запуски при бюджете 3 000 оценок после перекрытия.</p>
 </div>
-<footer class="sources"><a href="demo/index.html?map=backup&amp;seed=31">Запись поиска № 31</a><a href="#appendix-guarantee">Геометрия перекрытия</a><a href="#robot-paths">Серия № 0–29</a><span class="slide-number">24/25</span></footer>
+</div>
+<p class="archive-note">В архиве с обоими обходами допустимый путь нашёлся за первые 100 проверок.</p>
+</div>
+<footer class="sources"><a href="demo/index.html?map=backup&amp;seed=31">Запись поиска № 31</a><a href="#appendix-guarantee">Геометрия перекрытия</a><a href="../results/planning/archive-summary.csv">Данные</a><span class="slide-number">27/28</span></footer>
 </section>
+
 
 <section class="slide" id="conclusion" aria-labelledby="title-conclusion">
 <header><h2 id="title-conclusion">Выводы</h2></header>
 <div class="body">
 <!-- BEGIN conclusions --><dl class="definition">
-<dt>Реализация</dt><dd>При сверке Python с авторским кодом в Octave для всех 48 популяций совпали состав групп, отбор видов и квоты.</dd>
-<dt>Видообразование</dt><dd>GSAIS выиграл у GA <b>359 из 360 пар</b>. При тех же операторах преимущество перед версией без видов значимо на <b>2 из 3 тестовых функций</b>.</dd>
-<dt>Движение</dt><dd>В узких воротах суммарный поворот ровера на маршруте GSAIS был меньше <b>в 26 из 30 пар</b>.</dd>
-<dt>Архив</dt><dd>На «Острове» все три метода сохранили запасной путь <b>в 30 случаях из 30</b>, когда в архиве оставляли по одному представителю каждого обхода.</dd>
+<dt>Реализация</dt><dd>Для всех 48 проверенных популяций наша реализация на Python и авторская в Octave дали одинаковые группы, отбор видов и квоты.</dd>
+<dt>Видообразование</dt><dd>GSAIS выиграл у GA <b>359 из 360 пар</b>. При тех же операторах эффект разбиения значим на <b>2 из 3 функций</b>.</dd>
+<dt>Маршрут</dt><dd>В воротах суммарный угол поворота был меньше у GSAIS <b>в 26 из 30 пар</b>. На «Развилке» выигрыш от разделения на виды значим при старте с A*.</dd>
+<dt>Архив</dt><dd>На «Острове» все три метода сохранили запасной маршрут <b>в 30 случаях из 30</b>, когда в архиве оставляли оба обхода.</dd>
 </dl><!-- END conclusions -->
 </div>
-<footer class="sources"><a href="#control">Абляции</a><a href="#seed-control">Маршруты</a><a href="#sources">Источники</a><span class="slide-number">25/25</span></footer>
+<footer class="sources"><a href="#control">Абляции</a><a href="#seed-control">Маршруты</a><a href="#sources">Источники</a><span class="slide-number">28/28</span></footer>
 </section>
 
 
@@ -1065,7 +1144,7 @@
 </div>
 <p class="small"><!-- BEGIN rover-note -->На пути GSAIS поворот меньше в 26 парах, время проезда — в 29. Все 60 заездов прошли без столкновений.<!-- END rover-note --></p>
 <div class="link-row">
-<button type="button" class="replay-link" data-film="evolution">Поиск и шесть заездов · 47 с</button>
+<button type="button" class="replay-link" data-film="rover">Проезд крупным планом · 23 с</button>
 <button type="button" class="replay-link" data-film="fleet">По 8 случайных путей · 33 с</button>
 </div>
 </div>
@@ -1121,7 +1200,7 @@
 <!-- END free-wins -->
 <p class="callout">GSAIS против версии без видов. Только на «Развилке» различие значимо после поправки Холма (<i>p</i> ≈ 0,000595).</p>
 </div>
-<footer class="sources"><button class="replay-link" data-film="snake">Змейка · 18 с</button><button class="replay-link" data-film="spiral">Спираль · 21 с</button><a href="#fork-results">Развилка</a><a href="#seed-control">Запуски с нуля</a><a download="free-paths.zip" href="../results/planning/free/results.zip">Таблицы CSV</a><span class="slide-number">Доп. 32/34</span></footer>
+<footer class="sources"><button class="replay-link" data-film="snake">Змейка · 18 с</button><a href="#mazes">Поиск с нуля</a><a href="#fork">Развилка</a><a href="#seed-control">Контроль инициализации</a><a download="free-paths.zip" href="../results/planning/free/results.zip">Таблицы CSV</a><span class="slide-number">Доп. 32/34</span></footer>
 </section>
 <section class="slide" data-appendix="true" id="seed-control" aria-labelledby="title-seed-control">
 <header><p class="kicker">Контрольный опыт на трёх картах</p><h2 id="title-seed-control">Случайный допустимый путь в начальной популяции</h2></header>
@@ -1162,8 +1241,8 @@
 <div class="body">
 <div class="split equal">
 <div class="stack">
-<figure><img src="assets/fork-view.png" alt="Роверы выезжают из тупика и огибают стену с разных сторон."/><figcaption>Пара № 0 · сначала с нуля, затем с путём A*</figcaption></figure>
-<button type="button" class="replay-link" data-film="fork">Поиск и проезд · 45 с</button>
+<figure><img src="assets/fork-view.png" alt="Роверы выезжают из тупика и огибают стену с разных сторон."/><figcaption>Пара № 0 при случайном старте</figcaption></figure>
+<a href="#fork">Сравнение обходов</a>
 </div>
 <div class="stack">
 <h3>После старта с A* · все 60 заездов</h3>

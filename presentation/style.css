@@ -769,7 +769,7 @@ table .soft-row { background: var(--soft); }
 #spiral .body { gap: 10px; }
 .trial-view { display: grid; gap: 10px; }
 .trial-maps svg { max-height: 223px; }
-.trial-view[hidden], #backup [hidden] { display: none; }
+.trial-view[hidden], #closure [hidden] { display: none; }
 .trial-maps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
 .trial-maps figcaption { font-size: 19px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .trial-maps figcaption b { font-size: 24px; color: var(--ink); margin-left: .25em; }
@@ -777,8 +777,23 @@ table .soft-row { background: var(--soft); }
 #spiral .trial-view .small { font-size: 20px; }
 #spiral .test-line { font-size: 20px; }
 #backup .body { gap: 12px; }
-#backup .archive-panel h3 { font-size: 30px; color: var(--accent); }
-#backup .route-split { grid-template-columns: 1fr 1.04fr; }
+#closure .archive-panel h3 { font-size: 30px; color: var(--accent); }
+#backup .route-split, #closure .route-split, #fork .route-split { grid-template-columns: 1fr 1.04fr; }
+#mazes .body { gap: 22px; }
+.maze-plans { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; text-align: center; }
+.maze-plans svg { max-height: 216px; margin: 0 auto 15px; }
+#mazes table :is(th,td) { padding-block: .25em; }
+#mazes .table-scroll { padding-inline: 5%; }
+#mazes .maze-footer, #fork .link-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+#fork .link-row { justify-content: center; }
+#fork svg { max-height: 330px; }
+#fork .stack { gap: 16px; }
+#fork .fork-lengths, #backup .archive-note { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 23px; }
+#fork table { font-size: 22px; }
+#fork .replay-link, #mazes .replay-link, #closure .replay-link { margin: 0; font-size: 21px; }
+#mazes .maze-footer .small { font-size: 18px; }
+#backup .stack h3 { margin: 0; color: var(--accent); }
+#archive-both img { max-height: 350px; }
 .example-archive { gap: 12px; }
 .example-archive figcaption { min-height: 46px; }
 #backup table { font-size: 22px; }
@@ -792,7 +807,13 @@ table .soft-row { background: var(--soft); }
 #fork-results .num { padding-inline: .35em; }
 #fork-results .replay-link { margin: 0; justify-self: center; }
 @media screen and (max-aspect-ratio: 999/1000) {
-  #backup .route-split, .trial-maps { grid-template-columns: minmax(0,1fr); }
+  #mazes .maze-footer { flex-direction: column; align-items: start; }
+  #mazes table, #fork table { font-size: 16px; }
+  #mazes table :is(td,th), #fork table :is(td,th) { padding-inline: .22em; }
+  #mazes .maze-plans { grid-template-columns: 1fr; gap: 24px; }
+  #mazes .maze-plans h3 { font-size: 22px; }
+  #fork .fork-lengths, #backup .archive-note { font-size: 19px; }
+  #backup .route-split, #closure .route-split, #fork .route-split, .trial-maps { grid-template-columns: minmax(0,1fr); }
   #conclusion .definition, #free-starts .body, #seed-control .body, #fork-results .body,
   .path-rule p, #spiral .test-line, #spiral .trial-view .small { font-size: 19px; }
   .path-rule { flex-direction: column; gap: 14px; }

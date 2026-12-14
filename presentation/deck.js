@@ -73,9 +73,13 @@ const topics = [
     ["Длина пути на 30 новых картах", "holdout"],
     ["Ширина ворот и длина маршрута", "robot-results"],
     ["Узкие ворота · заезды в MuJoCo", "rover"],
+    ["Лабиринты · поиск с нуля", "mazes"],
+    ["Спираль · начальный маршрут", "spiral"],
     ["Спираль · случайный допустимый путь", "seed-control"],
     ["Маршруты A* и сравнение с одной группой", "free-starts"],
+    ["Развилка · сравнение с одной группой", "fork"],
     ["Развилка · время проезда", "fork-results"],
+    ["Остров · перекрытие нижнего прохода", "closure"],
     ["Остров · два правила отбора в архив", "backup"],
     ["Восстановление пути в серии № 0–29", "robot-paths"],
     ["Результаты повторного поиска GSAIS", "recovery"],
@@ -423,8 +427,8 @@ for (const tbl of document.querySelectorAll('#free-starts table, #seed-control t
 const initialModes = [...document.querySelectorAll('#spiral .walk-steps button')];
 initialModes.forEach((button, i) => button.onclick = () => selectPanel(initialModes, i));
 
-const archiveStages = [...document.querySelectorAll('#backup figure')];
-const archivePanels = [...document.querySelectorAll('#backup .archive-panel > div')];
+const archiveStages = [...document.querySelectorAll('#closure figure')];
+const archivePanels = [...document.querySelectorAll('#closure .archive-panel > div')];
 const archiveNext = document.getElementById('archive-next');
 let archiveStage = 0;
 archiveNext.onclick = () => {
@@ -432,7 +436,7 @@ archiveNext.onclick = () => {
   for (const group of [archiveStages, archivePanels]) {
     group.forEach((item, i) => { item.hidden = i !== archiveStage; });
   }
-  archiveNext.textContent = ['Перекрыть проход →', 'Сохранить оба обхода →', 'К началу'][archiveStage];
+  archiveNext.textContent = archiveStage ? 'Вернуть исходную карту' : 'Перекрыть проход →';
 };
 
 function walkthrough(slide, labels, notes, reset) {
