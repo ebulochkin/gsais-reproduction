@@ -93,25 +93,33 @@ def views(folder, runs, table, number):
     }
     for mode in ("cold","seed","random"):
         figures = []
-        for (m,title),color in zip(METHODS.items(), (TEAL,RUST,BLUE)):
+        for j, ((m,title),color) in enumerate(zip(METHODS.items(), (TEAL,RUST,BLUE))):
             result = s["spiral",mode,m]
-            score = (result["solved"]+" из 30" if mode=="cold"
+            score = (result["solved"]+"/30" if mode=="cold"
                      else number(result["median"],3)+" м")
             example = by_key["spiral",mode,m,0]
             panel = draw(points(example),color,initial=initial if mode=="random" else None,
                          invalid=not int(example["valid"]))
+            score = ("Успешные запуски" if mode == "cold" else "Медиана длины") + " <b>" + score + "</b>"
+            if mode == "random":
+                count = f"{counts[j]:,.0f}" if counts[j] == int(counts[j]) else f"{counts[j]:,.1f}"
+                count = count.replace(",", " ").replace(".", ",")
+                score += f'<small>Новых путей (медиана) — {count}</small>'
             figures.append(f'<figure><h3 style="color:{color}">{title}</h3>{panel}'
                            f'<figcaption>{score}</figcaption></figure>')
         markers["spiral-"+mode] = "".join(figures)
 
     g = test["spiral","random-reference","random-ga"]
     ng = test["spiral","random-reference","random-single"]
-    markers["spiral-note"] = (f'GSAIS выиграл у GA <b>{g["wins"]} пар из 30</b>. '
-                              f'Медианы числа новых допустимых решений — {counts[0]:.0f} и {counts[1]:.0f}. '
-                              f'Различие с версией без видов незначимо (<i>p</i> = {number(ng["holm"],3)}).')
-    markers["spiral-counts"] = ('Новые допустимые решения на «Спирали», медианы за запуск. '
-                                f'GSAIS — {int(counts[0])}, GA — {counts[1]:.0f}, '
-                                f'без видов — {number(counts[2],1)}.')
+    markers["seed-note"] = (
+        f'Путь A* удалось сократить в {s["spiral","seed","reference"]["shorter_than_start"]} из 30 запусков GSAIS '
+        f'и в {s["spiral","seed","ga"]["shorter_than_start"]} из 30 запусков GA.')
+    markers["spiral-note"] = (
+        '<b>Победы по длине</b>'
+        f'<span>GSAIS и GA <b>{g["wins"]} : {g["losses"]}</b> (p = {number(g["holm"],6)})</span>'
+        f'<span>GSAIS и версия без видов <b>{ng["wins"]} : {ng["losses"]}</b> (p = {number(ng["holm"],3)})</span>')
+    markers["spiral-counts"] = ('Медиана числа новых допустимых путей на «Спирали» — '
+                                f'GSAIS {int(counts[0]):_}, GA {int(counts[1])}, одна группа {number(counts[2],1)}.').replace("_"," ")
     markers["free-table"] = table(["Карта","Старт A*","GSAIS","GA","Без видов","Граф видимости"],[
         [title,number(grid[n]["seed"],3),*[number(s[n,"seed",m]["median"],3) for m in METHODS],
          number(grid[n]["visibility"],3)] for n,title in MAPS.items()])

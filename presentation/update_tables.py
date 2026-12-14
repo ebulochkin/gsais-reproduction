@@ -246,14 +246,16 @@ def rover_results(runs):
 
     yaw = [values("actual_yaw", m) for m in methods]
     wins = sum(r < g for r, g in zip(*yaw))
-    driving = [line("Поворот корпуса", "actual_yaw", "°", 1),
+    driving = [line("Суммарный поворот", "actual_yaw", "°", 1),
                line("Время проезда", "sim_time", " с", 2)]
-    stats = table(["Показатель", "Reference", "GA"], [
+    stats = table(["Показатель", "GSAIS", "GA"], [
         *driving,
         line("Пройденный путь", "length", " м", 2),
         line("Макс. отклонение", "max_error", " см", 2, 100),
     ])
-    return stats, wins, driving
+    times = [values("sim_time", m) for m in methods]
+    faster = sum(r < g for r, g in zip(*times))
+    return stats, wins, driving, faster
 
 
 def main():
@@ -273,7 +275,7 @@ def main():
                   and r["first"] == "reference" and r["second"] == "ga")
     gap = (float(planning["gap50", "static", "ga"]["median_length"])
            - float(planning["gap50", "static", "reference"]["median_length"]))
-    gate_finding = (f'<p class="lead">При просвете 0,50 м у Reference {narrow["wins"]} побед из 30 над GA. '
+    gate_finding = (f'<p class="lead">При просвете 0,50 м у GSAIS {narrow["wins"]} побед из 30 над GA. '
                     f'Разность медиан — {number(100 * gap, 1)} см.</p>')
     reference_ms = number(planning["holdout", "static", "reference"]["median_ms"], 1)
     ga_ms = number(planning["holdout", "static", "ga"]["median_ms"], 1)
@@ -305,9 +307,9 @@ def main():
                         f'перед Modified — в {modified} из 12. Парный тест знаков с поправкой Холма.</p>')
     ablation = (f'<p class="lead">Поправки к стоимости помогли в {roles} из 3 задач. '
                 'Они меняют и квоты, и отсев групп по знаку стоимости.</p>')
-    holdout_result = (f'<p class="small quiet">Три общих старта на карту. Столбец показывает медиану трёх разностей. '
+    holdout_result = (f'<p class="small quiet">На каждой карте — медиана трёх парных разностей длины (GA − GSAIS). '
                       f'<i>p</i> после поправки Холма = {number(holdout["p_holm"])}. '
-                      f'Медиана времени поиска у Reference {reference_ms} мс, у GA {ga_ms} мс.</p>')
+                      f'Медиана времени поиска у GSAIS {reference_ms} мс, у GA {ga_ms} мс.</p>')
     runs = read("planning/runs.csv")
     archives = {(r["method"], r["policy"]): r for r in read("planning/archive-summary.csv")}
     hits = [int(r["first_fe"]) for r in runs
@@ -319,7 +321,7 @@ def main():
     later = sum(hit > 110 for hit in hits)
     categories = [(kept, "старый путь сохранился"), (archive, "другой путь из архива"),
                   (reserve, "случайный резерв"), (later, "дальнейший поиск")]
-    recovery_result = (f'<p class="lead">Откуда взялись {len(hits)} успехов Reference с архивом?</p>'
+    recovery_result = (f'<p class="lead">Источники решений в {len(hits)} успешных запусках из 30</p>'
                         + '<div class="recovery-breakdown">'
                         + ''.join(f'<div><strong>{count}</strong><span>{label}</span></div>'
                                   for count, label in categories) + '</div>')
@@ -327,18 +329,21 @@ def main():
     if any(planning["holdout", "static", m]["trials"] != planning["holdout", "static", m]["feasible"]
            for m in ("reference", "ga")):
         raise ValueError("The length comparison requires feasible paths on all held-out maps")
-    rover_table, turns, driving = rover_results(runs)
-    routes = table(["Медиана", "GSAIS", "GA"], [["Длина плана", *gate_lengths], *driving])
-    route_note = (f'План GSAIS короче во всех {narrow["wins"]} парах. Разность медиан — {number(100 * gap, 1)} см. '
-                  f'Поворот корпуса меньше <b>в {turns} парах из 30</b>.')
-    other_maps = (f'На <b>{holdout["wins"]} из 30 новых карт</b> путь GSAIS короче. '
-                  f'Медианный выигрыш — {number(-1000 * difference, 1)} мм. '
-                  f'Медианы времени поиска — {reference_ms} мс у GSAIS и {ga_ms} мс у GA.')
+    rover_table, turns, driving, faster = rover_results(runs)
+    routes = table(["Медиана", "GSAIS", "GA", "У GSAIS меньше"], [
+        ["Длина пути", *gate_lengths, f'{narrow["wins"]}/30'],
+        ["Сумма углов", *driving[0][1:], f'{turns}/30'],
+        ["Время проезда", *driving[1][1:], f'{faster}/30'],
+    ])
+    route_note = f'Разность медиан длины — <b>{number(100 * gap, 1)} см</b>.'
+    other_maps = (f'<b>На {holdout["wins"]} из 30 новых карт путь GSAIS короче</b>'
+                  f'<span>Медианный выигрыш — {number(-1000 * difference, 1)} мм</span>'
+                  f'<span>Поиск — {reference_ms} мс у GSAIS и {ga_ms} мс у GA</span>')
     conclusions = f"""<dl class="definition">
-<dt>Перенос</dt><dd>Сверили Python с авторским кодом MATLAB в Octave. На {len(stages)} снимках совпали группы, отбор видов и квоты.</dd>
-<dt>Виды</dt><dd>Reference выиграл у GA <b>{victories} из {pairs} пар</b>. При одинаковых операторах выигрыш от разделения на виды подтвердился <b>в {single} из 3 задач</b>.</dd>
-<dt>Ровер</dt><dd>На пути GSAIS в узких воротах ровер меньше поворачивал <b>в {turns} из 30 пар</b>. На «Спирали» GSAIS лучше сокращал случайный допустимый путь, чем GA.</dd>
-<dt>Запасной путь</dt><dd>На «Острове» все три метода нашли оба обхода. Сохранение по одному пути с каждой стороны дало <b>30 успехов из 30</b> у каждого.</dd>
+<dt>Реализация</dt><dd>При сверке Python с авторским кодом в Octave для всех {len(stages)} популяций совпали состав групп, отбор видов и квоты.</dd>
+<dt>Видообразование</dt><dd>GSAIS выиграл у GA <b>{victories} из {pairs} пар</b>. При тех же операторах преимущество перед версией без видов значимо на <b>{single} из 3 тестовых функций</b>.</dd>
+<dt>Движение</dt><dd>В узких воротах суммарный поворот ровера на маршруте GSAIS был меньше <b>в {turns} из 30 пар</b>.</dd>
+<dt>Архив</dt><dd>На «Острове» все три метода сохранили запасной путь <b>в 30 случаях из 30</b>, когда в архиве оставляли по одному представителю каждого обхода.</dd>
 </dl>"""
     markers = {
         "timed-probe": timed_probe, "stage-check": stage_note,
@@ -356,8 +361,8 @@ def main():
         "holdout-table": holdout_table(planning), "holdout-note": holdout_result,
         "recovery-table": recovery_table(planning), "recovery-note": recovery_result,
         "rover-table": rover_table,
-        "rover-note": (f'В {turns} из 30 пар на пути Reference суммарный поворот был меньше. '
-                       'Все 60 заездов завершились без столкновений.'),
+        "rover-note": (f'На пути GSAIS поворот меньше в {turns} парах, время проезда — в {faster}. '
+                       'Все 60 заездов прошли без столкновений.'),
         **views(RESULTS / "planning/free", runs, table, number),
         "other-maps": other_maps, "routes-table": routes, "routes-note": route_note,
         "closure-table": closure_table(planning, runs),
