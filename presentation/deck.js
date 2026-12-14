@@ -68,6 +68,7 @@ const topics = [
     ["Что показывает число групп?", "appendix-dynamics"]
   ]],
   ["Робот", [
+    ["Как проверяли проезд ровера? Видео и данные", "rover"],
     ["Как считали штраф за столкновение?", "appendix-penalty"],
     ["Почему путь бывает короче сеточного?", "robot-baseline"],
     ["На каких картах Reference уступил GA?", "holdout"],
@@ -174,6 +175,68 @@ deck.addEventListener("click", event => {
   }
 });
 
+// Only decode the selected clip. A blob URL supports seeking from file://.
+const film = document.querySelector("#film-player");
+const video = film.querySelector("video");
+const toggleFilm = film.querySelector("#film-toggle");
+const progress = film.querySelector("#film-progress");
+const filmTime = film.querySelector("#film-time");
+const filmBack = film.querySelector("#film-back");
+
+function playFilm() {
+  video.play().catch(() => { if (film.open) toggleFilm.textContent = "Пуск"; });
+}
+
+for (const button of document.querySelectorAll("[data-film]")) {
+  button.onclick = () => {
+    const name = button.dataset.film;
+    const embedded = document.getElementById("mp4-" + name);
+    if (embedded) {
+      const binary = atob(embedded.textContent);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i);
+      video.src = URL.createObjectURL(new Blob([bytes], {type: "video/mp4"}));
+    } else {
+      video.src = "assets/" + name + ".mp4";
+    }
+    video.setAttribute("aria-label", button.textContent);
+    filmTime.textContent = "0:00";
+    progress.value = 0;
+    film.showModal();
+    playFilm();
+  };
+}
+filmBack.onclick = () => film.close();
+film.onclose = () => {
+  video.pause();
+  if (video.src.startsWith("blob:")) URL.revokeObjectURL(video.src);
+  video.removeAttribute("src");
+  video.load();
+};
+toggleFilm.onclick = video.onclick = () => video.paused ? playFilm() : video.pause();
+video.onplay = () => { toggleFilm.textContent = "Пауза"; };
+video.onpause = () => { toggleFilm.textContent = "Пуск"; };
+video.onended = () => { toggleFilm.textContent = "Сначала"; };
+video.onerror = () => { filmTime.textContent = "Ошибка видео"; };
+video.onloadedmetadata = () => { progress.max = video.duration; };
+video.ontimeupdate = () => {
+  const format = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+  if (Number.isFinite(video.duration)) {
+    progress.value = video.currentTime;
+    filmTime.textContent = format(video.currentTime) + " / " + format(video.duration);
+  }
+};
+progress.oninput = () => { video.currentTime = Number(progress.value); };
+film.onkeydown = event => {
+  event.stopPropagation();
+  if (event.key === " " && event.target !== filmBack) toggleFilm.click();
+  else if (event.key === "ArrowRight") video.currentTime += 5;
+  else if (event.key === "ArrowLeft") video.currentTime = Math.max(0, video.currentTime - 5);
+  else if (event.key === "Escape") film.close();
+  else return;
+  event.preventDefault();
+};
+
 // The single-file edition opens the recorded run without leaving fullscreen.
 function openReplay(link) {
   const player = document.createElement("dialog");
@@ -209,7 +272,7 @@ document.addEventListener("fullscreenchange", () => {
   scaleToWindow();
 });
 document.addEventListener("keydown", event => {
-  if (menu.open || questions.open || event.altKey || event.ctrlKey || event.metaKey ||
+  if (document.querySelector("dialog[open]") || event.altKey || event.ctrlKey || event.metaKey ||
       event.target.closest("input, select, textarea, [contenteditable]") ||
       (event.key === " " && event.target.closest("a, button"))) return;
   switch (event.key) {

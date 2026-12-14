@@ -41,11 +41,17 @@ def build():
     demo = embed(HERE / "demo", "demo", ["replays.js", "demo.js"])
     html = embed(HERE, "style", ["deck.js"])
     html = re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)(")', lambda m: m[1]+image(m[2])+m[3], html)
+    csv_path = "../results/planning/rover-gap50.csv"
+    csv_data = b64encode((HERE / csv_path).read_bytes()).decode("ascii")
+    html = html.replace(f'href="{csv_path}"', f'href="data:text/csv;base64,{csv_data}"')
     html = html.replace('href="../', f'href="{SOURCE}')
     html = re.sub(r'href="demo/index.html\?([^"]+)"', r'href="#robot-paths" data-replay="\1"', html)
     stages = [image(f"assets/landscape-stage-{i}.svg") for i in range(3)]
     data = (f"<script>window.landscapeImages={script_value(stages)};\n"
             f"window.embeddedDemo={script_value(demo)};</script>\n")
+    for name in sorted(set(re.findall(r'data-film="([a-z-]+)"', html))):
+        video = b64encode((HERE / "assets" / f"{name}.mp4").read_bytes()).decode("ascii")
+        data += f'<script type="application/octet-stream" id="mp4-{name}">{video}</script>\n'
     return html.replace("</body>", data + "</body>")
 
 

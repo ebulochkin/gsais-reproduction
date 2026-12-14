@@ -36,13 +36,13 @@
       <label id="buffer-label"><input id="buffer" type="checkbox" checked>Зазор</label>
       <div class="actions">
         <button id="closure" hidden>Перекрыть проход</button>
-        <button id="travel" disabled>Проехать путь</button>
+        <button id="travel" disabled>Движение по линии</button>
       </div>
     </div>
 
     <div class="panels">
-      <section id="ga" aria-label="Обычный генетический алгоритм"></section>
       <section id="gsais" aria-label="Генетический алгоритм с взаимодействием видов"></section>
+      <section id="ga" aria-label="Обычный генетический алгоритм"></section>
     </div>
     <template id="panel">
       <div class="panel-top">
@@ -68,7 +68,7 @@
     <section class="trace">
       <div class="trace-label">
         <h2 id="trace-title">Лучший путь, м</h2>
-        <div class="trace-key"><span class="ga">GA</span><span class="gsais">GSAIS</span></div>
+        <div class="trace-key"><span class="gsais">GSAIS</span><span class="ga">GA</span></div>
       </div>
       <div class="plot"><canvas id="history" role="img" aria-label="Динамика лучшего значения по числу оценок функции"></canvas></div>
     </section>

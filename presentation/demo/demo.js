@@ -177,7 +177,7 @@ function stop() {
   tick = null;
   if (riding) {
     riding = false;
-    $("travel").textContent = "Проехать путь";
+    $("travel").textContent = "Движение по линии";
     drawPanels();
   }
   $("play-icon").setAttribute("d", "M7 4 20 12 7 20Z");
@@ -233,7 +233,7 @@ function animateRobot() {
     else {
       tick = null;
       riding = false;
-      $("travel").textContent = "Проехать путь";
+      $("travel").textContent = "Движение по линии";
     }
   }
   tick = requestAnimationFrame(travel);

@@ -313,6 +313,32 @@ table .soft-row { background: var(--soft); }
   padding: 0;
   border: none;
 }
+#film-player[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: #10191f;
+  color: #fff;
+}
+#film-player video { width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+.film-controls {
+  display: flex;
+  gap: clamp(6px, 1.5vw, 22px);
+  align-items: center;
+  padding: 8px clamp(6px, 2vw, 32px);
+  font-size: clamp(13px, 1.6vw, 19px);
+  font-variant-numeric: tabular-nums;
+}
+.film-controls button {
+  background: transparent;
+  border: 1px solid #799293;
+  color: inherit;
+  padding: .35em .6em;
+  min-width: 6em;
+  cursor: pointer;
+}
+.film-controls button:hover { background: var(--accent); }
+.film-controls input { flex: 1; min-width: 0; accent-color: #69c8bc; cursor: pointer; }
+.film-controls output { white-space: nowrap; }
 .player iframe { display: block; width: 100%; height: 100%; border: none; }
 
 .status {
@@ -456,7 +482,20 @@ table .soft-row { background: var(--soft); }
 #route-comparison .callout { font-size: 24px; }
 .link-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 25px; }
 #sources .overview-links { font-size: 24px; }
-#conclusion .definition { gap: 23px; }
+#conclusion .definition { gap: 18px 22px; }
+#route-comparison .link-row { gap: 8px 18px; }
+#route-comparison .replay-link, #rover .replay-link { margin: 0; font-size: 21px; }
+#rover .rover-columns { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); align-items: start; }
+#rover .body { font-size: 24px; gap: 22px; }
+#rover .stack { gap: 13px; }
+#rover table { font-size: 22px; }
+#rover .stack h3 { margin: 0; }
+@media screen and (max-aspect-ratio: 999/1000) {
+  #rover .rover-columns { grid-template-columns: 1fr; }
+  #rover .body { font-size: 19px; }
+  #rover table { font-size: 17px; }
+  #route-comparison .replay-link, #rover .replay-link { font-size: 18px; }
+}
 #ablation table, #backup table, #final-errors table { font-size: 23px; }
 .recovery-breakdown { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 22px; }
 .recovery-breakdown div {
@@ -476,6 +515,7 @@ table .soft-row { background: var(--soft); }
 }
 @media screen and (max-aspect-ratio: 999/1000) {
   #robot-results .split { grid-template-columns: 1fr; }
+  #robot-paths .plot img { min-width: 0; width: 100%; }
   .route-split, .closure-layout { grid-template-columns: 1fr; gap: 18px; }
   #route-comparison table, #robot-paths table { font-size: 18px; }
   #route-comparison .callout { font-size: 19px; }

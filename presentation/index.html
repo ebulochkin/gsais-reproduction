@@ -516,15 +516,19 @@
 <tbody>
 <tr><th scope="row">Ворота · длина пути</th><td class="num">11,282 м</td><td class="num">11,405 м</td></tr>
 <tr><th scope="row">Новые карты · победы</th><td class="num">23/30</td><td class="num">7/30</td></tr>
-<tr><th scope="row">Новые карты · время</th><td class="num">65,8 мс</td><td class="num">18,2 мс</td></tr>
+<tr><th scope="row">Новые карты · время поиска</th><td class="num">65,8 мс</td><td class="num">18,2 мс</td></tr>
 </tbody>
 </table></div>
 <!-- END routes-table -->
-<p class="small quiet">На карте с воротами 30 пар запусков. На 30 новых картах — по три пары на карту. Для длины и времени показаны медианы.</p>
-</div></div>
-<p class="callout"><!-- BEGIN routes-note -->В воротах Reference выиграл 30 из 30 пар. Разность медиан — <b>12,3 см</b>. На новых картах медианный выигрыш — <b>8,0 мм</b>.<!-- END routes-note --></p>
+<p class="small quiet">Для длины и времени указаны медианы. На карте с воротами 30 пар запусков, на каждой новой карте по три.</p>
+<div class="link-row">
+<button type="button" class="replay-link" data-film="evolution">Проезд ровера · 47 с</button>
+<span class="small quiet">Ворота · одна пара запусков</span>
 </div>
-<footer class="sources"><a href="#robot-results">Все ширины ворот</a><a href="#holdout">Результат по каждой карте</a><a href="#appendix-holdout">Время и статистика</a><a href="../results/planning/runs.csv">Данные</a><span class="slide-number">22/25</span></footer>
+</div></div>
+<p class="callout"><!-- BEGIN routes-note -->В узких воротах Reference выиграл 30 из 30 пар. Разность медиан — <b>12,3 см</b>. На новых картах медианный выигрыш — <b>8,0 мм</b>.<!-- END routes-note --></p>
+</div>
+<footer class="sources"><a href="#rover">Ровер в MuJoCo</a><a href="#robot-results">Все ширины ворот</a><a href="#holdout">Результат по каждой карте</a><a href="#appendix-holdout">Время и статистика</a><a href="../results/planning/runs.csv">Данные</a><span class="slide-number">22/25</span></footer>
 </section>
 
 <section class="slide" id="robot-paths" aria-labelledby="title-robot-paths">
@@ -584,10 +588,11 @@
 <!-- BEGIN conclusions --><dl class="definition">
 <dt>Поиск</dt><dd>При 10 000 оценок Reference выиграл у нашего GA <b>359 из 360 пар</b>. Преимущество значимо во всех 12 постановках.</dd>
 <dt>Виды</dt><dd>При одинаковых операторах преимущество перед версией с одной группой подтвердилось <b>в 2 из 3 задач</b>.</dd>
-<dt>Робот</dt><dd>Reference нашёл более короткий путь на <b>23 из 30 карт</b>. GA работал быстрее. На «Острове» сохранение обоих обходов помогло всем трём методам.</dd>
-</dl><!-- END conclusions --><p class="small quiet">Проверили геометрию маршрута до выезда. Динамика робота и ошибки локализации в модель не входят.</p>
+<dt>Маршрут</dt><dd>У Reference путь короче на <b>23 из 30 новых карт</b>. GA работал быстрее. На «Острове» два обхода в архиве помогли всем трём методам.</dd>
+<dt>Проезд</dt><dd>В узких воротах суммарный поворот меньше у Reference <b>в 26 из 30 пар</b>.</dd>
+</dl><!-- END conclusions --><p class="small quiet">Проезд проверили в MuJoCo на одной карте. Регулятор получал точные координаты и курс.</p>
 </div>
-<footer class="sources"><a href="../results/reference/comparisons.csv">Тестовые функции и абляции</a><a href="../results/planning/runs.csv">Маршруты робота</a><a href="#sources">Источники и приложение →</a><span class="slide-number">25/25</span></footer>
+<footer class="sources"><a href="../results/reference/comparisons.csv">Тестовые функции и абляции</a><a href="../results/planning/runs.csv">Маршруты робота</a><a href="#rover">Видео и результаты заездов</a><a href="#sources">Источники и приложение →</a><span class="slide-number">25/25</span></footer>
 </section>
 
 <section aria-labelledby="title-sources" class="slide" data-appendix="true" id="sources">
@@ -604,7 +609,7 @@
 <li><a href="../README.md">Как повторить эксперименты</a></li>
 </ul>
 </div>
-<footer class="sources"><a href="#appendix-entropy">Дополнительные слайды</a><span class="slide-number">Доп. 1/29</span></footer>
+<footer class="sources"><a href="#appendix-entropy">Дополнительные слайды</a><span class="slide-number">Доп. 1/30</span></footer>
 </section>
 
 <section aria-labelledby="title-appendix-entropy" class="slide" data-appendix="true" id="appendix-entropy">
@@ -619,7 +624,7 @@
 </div>
 <p class="small quiet">Плотность при <i>q</i> = 0 больше 1, поэтому её нельзя подставить как вероятность. Приближение для β отбрасывает 1/(e<sup>δ</sup> − 1) в ожидании.</p>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=21">Gromov et al. приложение A, формулы (19)–(38)</a><span class="slide-number">Доп. 2/29</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=21">Gromov et al. приложение A, формулы (19)–(38)</a><span class="slide-number">Доп. 2/30</span></footer>
 </section>
 
 <section aria-labelledby="title-appendix-complexity" class="slide" data-appendix="true" id="appendix-complexity">
@@ -636,7 +641,7 @@
 </table></div>
 <p class="small quiet">При MinPts = 2 Reference строит матрицу Грама. Обычно для этого шага требуется <i>O</i>(<i>N</i>² + <i>Nd</i>) памяти. При почти нулевом радиусе прямые разности требуют <i>O</i>(<i>N</i>²<i>d</i>).</p>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=15">Gromov et al. §3.5</a><span>Оценки для плотных матриц Python-реализации</span><span class="slide-number">Доп. 3/29</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=15">Gromov et al. §3.5</a><span>Оценки для плотных матриц Python-реализации</span><span class="slide-number">Доп. 3/30</span></footer>
 </section>
 
 <section class="slide" id="comparators" aria-labelledby="title-comparators" data-appendix="true">
@@ -649,7 +654,7 @@
 <dt>Случайный поиск</dt><dd>Независимые равномерные точки в пределах заданных границ.</dd></dl>
 <p class="small quiet">Используем собственный GA. Для проверки вклада видов отдельно запускаем Reference с одной группой.</p>
 </div>
-<footer class="sources"><a href="../src/gsais/baselines.py">Реализации проекта</a><a href="https://doi.org/10.1023/A:1008202821328">Storn и Price, DE</a><a href="https://doi.org/10.1109/TEVC.2006.872133">Brest et al., jDE</a><span class="slide-number">Доп. 4/29</span></footer>
+<footer class="sources"><a href="../src/gsais/baselines.py">Реализации проекта</a><a href="https://doi.org/10.1023/A:1008202821328">Storn и Price, DE</a><a href="https://doi.org/10.1109/TEVC.2006.872133">Brest et al., jDE</a><span class="slide-number">Доп. 4/30</span></footer>
 </section>
 
 <section class="slide" id="appendix-parity" aria-labelledby="title-appendix-parity" data-appendix="true">
@@ -670,7 +675,7 @@
 </table></div>
 <!-- END parity-table --><p class="small quiet">Медианы по 12 общим стартам при d = 100. После поправки Холма различий между Reference и Octave по тесту знаков не выявлено. Для доказательства эквивалентности нужен отдельный критерий.</p>
 </div>
-<footer class="sources"><a href="../results/reference/parity.csv">Все функции и размерности</a><a href="../experiments/author_probe/README.md">Правила сравнения</a><span class="slide-number">Доп. 5/29</span></footer>
+<footer class="sources"><a href="../results/reference/parity.csv">Все функции и размерности</a><a href="../experiments/author_probe/README.md">Правила сравнения</a><span class="slide-number">Доп. 5/30</span></footer>
 </section>
 
 <section class="slide" id="appendix-benchmark" aria-labelledby="title-appendix-benchmark" data-appendix="true">
@@ -691,7 +696,7 @@
 </table></div>
 <!-- END small-bench --><p class="small quiet">Медиана лучшей ошибки по 30 запускам. Каждый метод получает 10 000 оценок целевой функции, включая начальную выборку.</p>
 </div>
-<footer class="sources"><a href="../results/reference/summary.csv">Медианы и квартили</a><a href="../results/reference/comparisons.csv">Парные проверки</a><span class="slide-number">Доп. 6/29</span></footer>
+<footer class="sources"><a href="../results/reference/summary.csv">Медианы и квартили</a><a href="../results/reference/comparisons.csv">Парные проверки</a><span class="slide-number">Доп. 6/30</span></footer>
 </section>
 
 <section class="slide" id="appendix-ablation" aria-labelledby="title-appendix-ablation" data-appendix="true">
@@ -703,7 +708,7 @@
 <dt>Modified</dt><dd>Мутантам выделяем отдельную квоту согласно схеме в статье.</dd></dl>
 <p class="small quiet">При неизменном бюджете освобождённые оценки достаются другим операциям. Поправки влияют и на отсев по знаку стоимости.</p>
 </div>
-<footer class="sources"><a href="../src/gsais/reference.py">Параметры Reference</a><a href="../results/reference/comparisons.csv">Тесты по вариантам</a><span class="slide-number">Доп. 7/29</span></footer>
+<footer class="sources"><a href="../src/gsais/reference.py">Параметры Reference</a><a href="../results/reference/comparisons.csv">Тесты по вариантам</a><span class="slide-number">Доп. 7/30</span></footer>
 </section>
 
 <section class="slide" id="appendix-dynamics" aria-labelledby="title-appendix-dynamics" data-appendix="true">
@@ -712,7 +717,7 @@
 <div class="body">
 <figure class="plot"><img src="assets/ref-diversity.svg" alt="Число групп до фильтрации и среднеквадратичное расстояние до центра популяции."></figure><p class="small quiet">Радиус равен корню из средней дисперсии нормированных координат. При подсчёте групп до фильтра учитываем и объединённые точки шума.</p>
 </div>
-<footer class="sources"><a href="../results/reference/summary.csv">Измерения по запускам</a><span class="slide-number">Доп. 8/29</span></footer>
+<footer class="sources"><a href="../results/reference/summary.csv">Измерения по запускам</a><span class="slide-number">Доп. 8/30</span></footer>
 </section>
 
 <section class="slide" id="appendix-radius" aria-labelledby="title-appendix-radius" data-appendix="true">
@@ -721,7 +726,7 @@
 <div class="body">
 <figure class="plot"><img src="assets/ref-sensitivity.svg" alt="Изменение медианной ошибки при поочерёдной настройке радиуса и двух коэффициентов взаимодействия."></figure><p class="small quiet">В каждой точке 12 общих стартов по 10 000 оценок. Меняем один параметр. Нуль означает ту же медианную ошибку, что и при стандартной настройке, отрицательное значение — меньшую ошибку.</p>
 </div>
-<footer class="sources"><a href="../results/reference/summary.csv">Серия чувствительности</a><span class="slide-number">Доп. 9/29</span></footer>
+<footer class="sources"><a href="../results/reference/summary.csv">Серия чувствительности</a><span class="slide-number">Доп. 9/30</span></footer>
 </section>
 
 <section class="slide" id="appendix-robot-table" aria-labelledby="title-appendix-robot-table" data-appendix="true">
@@ -740,7 +745,7 @@
 </table></div>
 <!-- END anchors-table --><p class="small quiet">Сверху указано число допустимых запусков из 30, снизу — медиана длин среди успешных запусков. Граф даёт один путь на сетке. Для иллюстраций выбираем нижний из двух центральных путей по длине.</p>
 </div>
-<footer class="sources"><a href="../results/planning/runs.csv">Все запуски</a><a href="../results/planning/grid.csv">Сеточный метод</a><span class="slide-number">Доп. 10/29</span></footer>
+<footer class="sources"><a href="../results/planning/runs.csv">Все запуски</a><a href="../results/planning/grid.csv">Сеточный метод</a><span class="slide-number">Доп. 10/30</span></footer>
 </section>
 
 <section class="slide" id="appendix-holdout" aria-labelledby="title-appendix-holdout" data-appendix="true">
@@ -759,7 +764,7 @@
 <!-- END holdout-table --><p class="small">Генератор строит вспомогательный допустимый путь и размещает рядом препятствия. Методы получают только карту.</p>
 <p class="small quiet">Время измерено на весь запуск. Разность общих медиан по 90 запускам составляет 8,7 мм. На слайде 22 сначала берём медиану трёх парных разностей на каждой карте, затем медиану по 30 картам. Получаем 8,0 мм.</p>
 </div>
-<footer class="sources"><a href="../results/planning/summary.csv">Итоги по картам</a><a href="../src/gsais/scenarios.py">Правило генерации карт</a><span class="slide-number">Доп. 11/29</span></footer>
+<footer class="sources"><a href="../results/planning/summary.csv">Итоги по картам</a><a href="../src/gsais/scenarios.py">Правило генерации карт</a><span class="slide-number">Доп. 11/30</span></footer>
 </section>
 
 <section class="slide" id="appendix-recovery" aria-labelledby="title-appendix-recovery" data-appendix="true">
@@ -778,7 +783,7 @@
 <!-- END recovery-table --><p class="small quiet">Учитываем первый допустимый путь из 3 000 оценок после перекрытия. Если путь не найден, присваиваем 3 001. В последних двух столбцах показаны средние.</p>
 <p class="callout small">По штрафной стоимости с архивом Reference выиграл у GA 21 из 30 пар. После поправки Холма <i>p</i> = 0,257. Частота успехов — отдельная характеристика.</p>
 </div>
-<footer class="sources"><a href="../results/planning/summary.csv">Сводные показатели</a><a href="../results/planning/comparisons.csv">Парные проверки</a><span class="slide-number">Доп. 12/29</span></footer>
+<footer class="sources"><a href="../results/planning/summary.csv">Сводные показатели</a><a href="../results/planning/comparisons.csv">Парные проверки</a><span class="slide-number">Доп. 12/30</span></footer>
 </section>
 
 <section class="slide" id="appendix-legacy" aria-labelledby="title-appendix-legacy" data-appendix="true">
@@ -797,7 +802,7 @@
 </table></div>
 <!-- END legacy-table --><!-- BEGIN legacy-text --><p class="small quiet">В первой серии GA выиграл 274 из 275 пар у нашей ранней реализации. Одиночные точки шума там мутировали отдельно. При сплошном шуме скрещивание исчезало.</p><!-- END legacy-text -->
 </div>
-<footer class="sources"><a href="../results/comparisons.csv">Прежняя серия Python</a><a href="../results/author-paired.csv">Повторный опыт на общих стартах</a><span class="slide-number">Доп. 13/29</span></footer>
+<footer class="sources"><a href="../results/comparisons.csv">Прежняя серия Python</a><a href="../results/author-paired.csv">Повторный опыт на общих стартах</a><span class="slide-number">Доп. 13/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-statistics" aria-labelledby="title-appendix-statistics">
@@ -809,7 +814,7 @@
 <dt>Поправка Холма</dt><dd>Упорядочиваем <i>p</i> по возрастанию. Сравниваем с 0,05/<i>m</i>, затем 0,05/(<i>m</i> − 1) и так далее до первого превышения.</dd></dl>
 <p class="callout small">В основной серии <i>m</i> = 12 × 5 = 60 проверок, в абляциях 3 × 8 = 24, на новых картах 4. Счёт 359 из 360 описательный, общего теста по всем функциям нет.</p>
 </div>
-<footer class="sources"><a href="../results/reference/comparisons.csv">Парные проверки</a><a href="https://doi.org/10.1016/j.swevo.2011.02.002">Derrac et al., 2011</a><span class="slide-number">Доп. 14/29</span></footer>
+<footer class="sources"><a href="../results/reference/comparisons.csv">Парные проверки</a><a href="https://doi.org/10.1016/j.swevo.2011.02.002">Derrac et al., 2011</a><span class="slide-number">Доп. 14/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-functions" aria-labelledby="title-appendix-functions">
@@ -829,7 +834,7 @@
 <!-- END objectives-table -->
 <p class="small quiet">Примеры при <i>d</i> = 100. На F6 в статье суммируются квадраты всех префиксных сумм. В открытом коде в квадрат возводится полная сумма.</p>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=23">Таблица 11</a><a href="../results/author-objectives.csv">Сравнение формул</a><span class="slide-number">Доп. 15/29</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=23">Таблица 11</a><a href="../results/author-objectives.csv">Сравнение формул</a><span class="slide-number">Доп. 15/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-reproduction" aria-labelledby="title-appendix-reproduction">
@@ -841,7 +846,7 @@
 <dt>10 000 оценок</dt><dd>По 12 стартов на постановку. Из 144 пар у Python и Octave по 72 победы. Значимых различий после поправки Холма нет. Эквивалентность не проверялась.</dd></dl>
 <p class="small quiet">MATLAB-код b3bb567 в Octave 10.3.0 с адаптером DBSCAN. Перенос на Python 3.12.3 и NumPy 2.3.0. Случайные потоки различаются. Сравнение по времени зависит от среды и оборудования.</p>
 </div>
-<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=12">Таблица 4</a><a href="../results/author-probe.csv">Серия по 10 секунд</a><a href="../experiments/reference.md">Протокол и версии</a><a href="../results/reference/stages.csv">Проверка этапов</a><a href="#appendix-parity">Результаты по функциям</a><span class="slide-number">Доп. 16/29</span></footer>
+<footer class="sources"><a href="https://www.hse.ru/data/2026/10/19/241792518/GSAIS_IJE_Sohrabi_Majid.pdf#page=12">Таблица 4</a><a href="../results/author-probe.csv">Серия по 10 секунд</a><a href="../experiments/reference.md">Протокол и версии</a><a href="../results/reference/stages.csv">Проверка этапов</a><a href="#appendix-parity">Результаты по функциям</a><span class="slide-number">Доп. 16/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-empty" aria-labelledby="title-appendix-empty">
@@ -852,7 +857,7 @@
 <dt>Резерв</dt><dd>Если допущено меньше двух групп и отобрано меньше 20 особей, добавляем до 10 точек, оценённых в начале поиска.</dd>
 <dt>Добор</dt><dd>Свободные места заполняем мутациями прежнего лидера. В конце делаем пять локальных проб.</dd></dl>
 </div>
-<footer class="sources"><a href="../src/gsais/reference.py">Реализация Reference</a><a href="../results/reference/stages.csv">Наблюдаемые состояния</a><span class="slide-number">Доп. 17/29</span></footer>
+<footer class="sources"><a href="../src/gsais/reference.py">Реализация Reference</a><a href="../results/reference/stages.csv">Наблюдаемые состояния</a><span class="slide-number">Доп. 17/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-penalty" aria-labelledby="title-appendix-penalty">
@@ -863,7 +868,7 @@
 <dt>M</dt><dd>Единица плюс сумма максимальных длин отрезков между соседними станциями. Этой добавки хватает, чтобы любой допустимый путь был лучше любого пути с нарушением.</dd>
 <dt>Сравнение</dt><dd>В тест по <i>F</i> входят все запуски. Длину в метрах сравниваем среди допустимых путей.</dd></dl>
 </div>
-<footer class="sources"><a href="../src/gsais/robot.py">Геометрия и штраф</a><span class="slide-number">Доп. 18/29</span></footer>
+<footer class="sources"><a href="../src/gsais/robot.py">Геометрия и штраф</a><span class="slide-number">Доп. 18/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-full-bench" aria-labelledby="title-appendix-full-bench">
@@ -883,7 +888,7 @@
 </table></div>
 <!-- END detailed-bench --><p class="small quiet">Медиана минимальной ошибки по 30 стартам при бюджете 10 000 оценок. У всех шести функций минимум равен нулю.</p>
 </div>
-<footer class="sources"><a href="../results/reference/summary.csv">Сводка и квартили</a><span class="slide-number">Доп. 19/29</span></footer>
+<footer class="sources"><a href="../results/reference/summary.csv">Сводка и квартили</a><span class="slide-number">Доп. 19/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-all-curves" aria-labelledby="title-appendix-all-curves">
@@ -891,7 +896,7 @@
 <div class="body">
 <figure class="plot"><img src="assets/ref-convergence.svg" alt="Сходимость всех шести методов"></figure><p class="small quiet">Верхний ряд — 30 переменных, нижний — 100. Линии показывают логарифм медианной ошибки, полосы — межквартильный диапазон.</p>
 </div>
-<footer class="sources"><a href="../results/reference/summary.csv">Результаты эксперимента</a><span class="slide-number">Доп. 20/29</span></footer>
+<footer class="sources"><a href="../results/reference/summary.csv">Результаты эксперимента</a><span class="slide-number">Доп. 20/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-all-ablations" aria-labelledby="title-appendix-all-ablations">
@@ -899,7 +904,7 @@
 <div class="body">
 <figure class="plot"><img src="assets/ref-ablation.svg" alt="Все восемь изменений алгоритма"></figure><p class="small quiet">Зелёный сегмент показывает победы Reference. Звёздочка означает значимость после поправки Холма на 24 проверки.</p>
 </div>
-<footer class="sources"><a href="../results/reference/summary.csv">Результаты эксперимента</a><span class="slide-number">Доп. 21/29</span></footer>
+<footer class="sources"><a href="../results/reference/summary.csv">Результаты эксперимента</a><span class="slide-number">Доп. 21/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-widths" aria-labelledby="title-appendix-widths">
@@ -907,7 +912,7 @@
 <div class="body">
 <figure class="plot"><img src="assets/planning-performance.svg" alt="Как ширина влияет на поиск пути?"></figure><p class="small quiet">Слева — отклонение от сетки. По центру — оценки до первого решения, при неудаче 5 001. Справа — победы по медиане парных разностей на каждой карте.</p>
 </div>
-<footer class="sources"><a href="../results/planning/summary.csv">Результаты эксперимента</a><span class="slide-number">Доп. 22/29</span></footer>
+<footer class="sources"><a href="../results/planning/summary.csv">Результаты эксперимента</a><span class="slide-number">Доп. 22/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-recovery-curves" aria-labelledby="title-appendix-recovery-curves">
@@ -915,7 +920,7 @@
 <div class="body">
 <figure class="plot"><img src="assets/planning-replanning.svg" alt="Сколько оценок нужно после перекрытия?"></figure><p class="small quiet">Каждая ступенька показывает долю запусков, где к этой оценке уже найден допустимый путь. Кривые перезапуска совпадают из-за одинаковых стартовых популяций.</p>
 </div>
-<footer class="sources"><a href="../results/planning/summary.csv">Результаты эксперимента</a><span class="slide-number">Доп. 23/29</span></footer>
+<footer class="sources"><a href="../results/planning/summary.csv">Результаты эксперимента</a><span class="slide-number">Доп. 23/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-guarantee" aria-labelledby="title-appendix-guarantee">
@@ -935,7 +940,7 @@
 <p>Новый диск с запасом занимает <i>x</i> от 4,50 до 7,50 м и не поднимается выше 2,75 м. На всём этом участке верхний обход исходного диска лежит выше 4,20 м.</p>
 <p class="small quiet">Пути непрерывны и идут слева направо. Во всех 90 поисках до перекрытия уже встретились оба обхода. Для этой геометрии достаточно сохранить верхний.</p>
 </div>
-<footer class="sources"><a href="../results/planning/archive-summary.csv">Сводка архива</a><a href="../src/gsais/scenarios.py">Геометрия перекрытия</a><a href="../results/planning/archive-runs.csv">Обходы в каждом запуске</a><span class="slide-number">Доп. 24/29</span></footer>
+<footer class="sources"><a href="../results/planning/archive-summary.csv">Сводка архива</a><a href="../src/gsais/scenarios.py">Геометрия перекрытия</a><a href="../results/planning/archive-runs.csv">Обходы в каждом запуске</a><span class="slide-number">Доп. 24/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="appendix-operators" aria-labelledby="title-appendix-operators">
@@ -948,7 +953,7 @@
 </dl>
 <p class="callout small">Операторы каждого типа выбираются равновероятно среди доступных. Координаты после изменения ограничиваем отрезком [0, 1] и возвращаем в исходный масштаб для вычисления функции.</p>
 </div>
-<footer class="sources"><a href="../src/gsais/reference.py">Операторы в Reference</a><a href="#comparators">Операторы в GA</a><span class="slide-number">Доп. 25/29</span></footer>
+<footer class="sources"><a href="../src/gsais/reference.py">Операторы в Reference</a><a href="#comparators">Операторы в GA</a><span class="slide-number">Доп. 25/30</span></footer>
 </section>
 
 <section aria-labelledby="title-robot-baseline" class="slide" data-appendix="true" id="robot-baseline">
@@ -966,7 +971,7 @@
 </div></div>
 <p class="callout small">Между уровнями сетки может пройти более короткая ломаная. Для графа считаем проверки рёбер, для оптимизаторов — оценки целых путей.</p>
 </div>
-<footer class="sources"><a href="https://lavalle.pl/planning/">LaValle, конфигурационное пространство и поиск по графу</a><a href="../results/planning/grid.csv">Длины и проверки рёбер</a><a href="#appendix-penalty">Штраф</a><span class="slide-number">Доп. 26/29</span></footer>
+<footer class="sources"><a href="https://lavalle.pl/planning/">LaValle, конфигурационное пространство и поиск по графу</a><a href="../results/planning/grid.csv">Длины и проверки рёбер</a><a href="#appendix-penalty">Штраф</a><span class="slide-number">Доп. 26/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="robot-results" aria-labelledby="title-robot-results">
@@ -988,7 +993,7 @@
 <!-- END named-table --><p class="small quiet">В ячейках — число допустимых путей из 30 и медиана их длины в метрах. Бюджет 5 000 оценок. В графе 161 уровень высоты.</p></div></div>
 <p class="callout small">Просвет — свободная ширина для центра робота после учёта габарита и запаса.</p>
 </div>
-<footer class="sources"><a href="../results/planning/runs.csv">Маршруты и проверки допустимости</a><a href="#robot-baseline">Сеточный ориентир</a><a href="#appendix-robot-table">Остальные карты</a><span class="slide-number">Доп. 27/29</span></footer>
+<footer class="sources"><a href="../results/planning/runs.csv">Маршруты и проверки допустимости</a><a href="#robot-baseline">Сеточный ориентир</a><a href="#appendix-robot-table">Остальные карты</a><span class="slide-number">Доп. 27/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="holdout" aria-labelledby="title-holdout">
@@ -997,7 +1002,7 @@
 <div class="body">
 <figure class="plot"><img src="assets/talk-holdout.svg" alt="На каждой из 30 карт показана медиана разности длин GA и Reference по трём парным стартам."></figure><!-- BEGIN holdout-note --><p class="small quiet">Три общих старта на карту. Столбец показывает медиану трёх разностей. <i>p</i> после поправки Холма = 0,0209. Медиана времени поиска у Reference 65,8 мс, у GA 18,2 мс.</p><!-- END holdout-note -->
 </div>
-<footer class="sources"><a href="#appendix-holdout">Длины и время</a><a href="#appendix-widths">Ширина ворот</a><a href="../results/planning/comparisons.csv">Сравнения по картам</a><span class="slide-number">Доп. 28/29</span></footer>
+<footer class="sources"><a href="#appendix-holdout">Длины и время</a><a href="#appendix-widths">Ширина ворот</a><a href="../results/planning/comparisons.csv">Сравнения по картам</a><span class="slide-number">Доп. 28/30</span></footer>
 </section>
 
 <section class="slide" data-appendix="true" id="recovery" aria-labelledby="title-recovery">
@@ -1008,7 +1013,41 @@
 <!-- BEGIN recovery-note --><p class="lead">Откуда взялись 17 успехов Reference с архивом?</p><div class="recovery-breakdown"><div><strong>7</strong><span>старый путь сохранился</span></div><div><strong>0</strong><span>другой путь из архива</span></div><div><strong>4</strong><span>случайный резерв</span></div><div><strong>6</strong><span>дальнейший поиск</span></div></div><!-- END recovery-note -->
 <p class="small quiet">В запуске 1 сработала 107-я оценка после перекрытия — седьмая точка случайного резерва. В запуске 0 ни один из двух методов не нашёл путь за 3 000 оценок.</p>
 </div>
-<footer class="sources"><a href="#appendix-recovery">Все методы и статистика</a><a href="#appendix-recovery-curves">Кривые восстановления</a><a href="../results/planning/runs.csv">Координаты маршрутов</a><span class="slide-number">Доп. 29/29</span></footer>
+<footer class="sources"><a href="#appendix-recovery">Все методы и статистика</a><a href="#appendix-recovery-curves">Кривые восстановления</a><a href="../results/planning/runs.csv">Координаты маршрутов</a><span class="slide-number">Доп. 29/30</span></footer>
+</section>
+<section class="slide" data-appendix="true" id="rover" aria-labelledby="title-rover">
+<header><p class="kicker">Узкие ворота · учебный ровер WebSim · MuJoCo 3.12.0</p>
+<h2 id="title-rover">Как ровер проходит найденные пути?</h2></header>
+<div class="body">
+<div class="split rover-columns">
+<div class="stack">
+<h3>Медианы по 30 заездам каждого метода</h3>
+<!-- BEGIN rover-table -->
+<div class="table-scroll"><table class="table-tight table-compact">
+<thead><tr><th scope="col">Показатель</th><th class="num" scope="col">Reference</th><th class="num" scope="col">GA</th></tr></thead>
+<tbody>
+<tr><th scope="row">Поворот корпуса</th><td class="num">177,5°</td><td class="num">197,6°</td></tr>
+<tr><th scope="row">Время проезда</th><td class="num">27,14 с</td><td class="num">27,78 с</td></tr>
+<tr><th scope="row">Пройденный путь</th><td class="num">11,26 м</td><td class="num">11,39 м</td></tr>
+<tr><th scope="row">Макс. отклонение</th><td class="num">4,57 см</td><td class="num">4,28 см</td></tr>
+</tbody>
+</table></div>
+<!-- END rover-table -->
+<p class="small quiet">Отклонение измеряем от центра ровера до ближайшего отрезка плана. Для каждого заезда берём максимум.</p>
+</div>
+<div class="stack">
+<h3>Один регулятор для всех путей</h3>
+<p>Каждые 20 мс ровер уточняет курс на точку пути на 24 см впереди по оси <i>x</i>. Положение и курс известны точно.</p>
+<p>Суммируем модули изменений курса. Повороты на 10° влево и на 10° вправо дают 20°. В целевую функцию этот угол не входит.</p>
+</div>
+</div>
+<p class="callout"><!-- BEGIN rover-note -->В 26 из 30 пар на пути Reference суммарный поворот был меньше. Все 60 заездов завершились без столкновений.<!-- END rover-note --></p>
+<div class="link-row">
+<button type="button" class="replay-link" data-film="rover">Заезд крупным планом · 23 с</button>
+<button type="button" class="replay-link" data-film="fleet">По 8 случайных путей · 33 с</button>
+</div>
+</div>
+<footer class="sources"><a href="#route-comparison">Сравнение маршрутов</a><a download="rover-gap50.csv" href="../results/planning/rover-gap50.csv">Скачать данные 60 заездов</a><span class="slide-number">Доп. 30/30</span></footer>
 </section>
 </main>
 <nav aria-label="Управление презентацией" class="controls" hidden="">
@@ -1029,6 +1068,15 @@
 <form method="dialog"><button class="close" type="submit">Закрыть</button></form>
 <h2 id="qa-title">Вопросы к докладу</h2>
 <div class="qa-index"></div>
+</dialog>
+<dialog id="film-player" class="player" aria-label="Запись заездов ровера">
+<video muted playsinline></video>
+<div class="film-controls">
+<button type="button" id="film-toggle" autofocus>Пауза</button>
+<input type="range" min="0" max="1" value="0" step="0.05" id="film-progress" aria-label="Позиция в записи">
+<output id="film-time">0:00</output>
+<button type="button" id="film-back">К слайду</button>
+</div>
 </dialog>
 <div aria-live="polite" class="status" role="status"></div>
 </body>

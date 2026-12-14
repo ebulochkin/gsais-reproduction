@@ -4,7 +4,7 @@ import csv
 from html import escape
 from pathlib import Path
 import re
-from statistics import mean
+from statistics import mean, median
 
 
 HERE = Path(__file__).resolve().parent
@@ -221,6 +221,35 @@ def count_improvements(tests, suite, other):
     return sum(int(r["wins"]) > int(r["losses"]) and float(r["p_holm"]) < 0.05 for r in matched)
 
 
+def rover_results(runs):
+    methods = ("reference", "ga")
+    data = read("planning/rover-gap50.csv")
+    plans = {(r["method"], int(r["trial"])): float(r["length"]) for r in runs
+             if r["map"] == "gap50" and r["phase"] == "static" and r["method"] in methods}
+    by_id = {(r["method"], int(r["trial"])): r for r in data}
+    if len(data) != 60 or len(by_id) != 60 or plans.keys() != by_id.keys():
+        raise ValueError("Expected 30 paired traces on the narrow gate map")
+    for key, row in by_id.items():
+        if float(row["plan_length"]) != plans[key] or row["completed"] != "1" or row["hit"] != "0":
+            raise ValueError(f"Check rover run {key} before reporting successful drives")
+
+    def values(field, method):
+        return [float(by_id[method, trial][field]) for trial in range(30)]
+
+    def line(label, field, unit, decimals, scale=1):
+        return [label, *(number(median(values(field, m)) * scale, decimals) + unit for m in methods)]
+
+    yaw = [values("actual_yaw", m) for m in methods]
+    wins = sum(r < g for r, g in zip(*yaw))
+    stats = table(["Показатель", "Reference", "GA"], [
+        line("Поворот корпуса", "actual_yaw", "°", 1),
+        line("Время проезда", "sim_time", " с", 2),
+        line("Пройденный путь", "length", " м", 2),
+        line("Макс. отклонение", "max_error", " см", 2, 100),
+    ])
+    return stats, wins
+
+
 def main():
     summary = {(r["suite"], r["case"], int(r["dimension"]), r["method"]): r
                for r in read("reference/summary.csv") if r["budget"] == "10000"}
@@ -247,7 +276,7 @@ def main():
     routes = table(["Показатель", "Reference", "GA"], [
         ["Ворота · длина пути", *gate_lengths],
         ["Новые карты · победы", f'{holdout["wins"]}/30', f'{holdout["losses"]}/30'],
-        ["Новые карты · время", f"{reference_ms} мс", f"{ga_ms} мс"],
+        ["Новые карты · время поиска", f"{reference_ms} мс", f"{ga_ms} мс"],
     ])
     stages = read("reference/stages.csv")
     probe = [float(r["best"]) for r in read("author-probe.csv")
@@ -297,13 +326,15 @@ def main():
     if any(planning["holdout", "static", m]["trials"] != planning["holdout", "static", m]["feasible"]
            for m in ("reference", "ga")):
         raise ValueError("The length comparison requires feasible paths on all held-out maps")
-    route_note = (f'В воротах Reference выиграл {narrow["wins"]} из 30 пар. Разность медиан — '
+    route_note = (f'В узких воротах Reference выиграл {narrow["wins"]} из 30 пар. Разность медиан — '
                   f'<b>{number(100 * gap, 1)} см</b>. На новых картах медианный выигрыш — '
                   f'<b>{number(-1000 * difference, 1)} мм</b>.')
+    rover_table, turns = rover_results(runs)
     conclusions = f"""<dl class="definition">
 <dt>Поиск</dt><dd>При 10 000 оценок Reference выиграл у нашего GA <b>{victories} из {pairs} пар</b>. Преимущество значимо во всех {ga} постановках.</dd>
 <dt>Виды</dt><dd>При одинаковых операторах преимущество перед версией с одной группой подтвердилось <b>в {single} из 3 задач</b>.</dd>
-<dt>Робот</dt><dd>Reference нашёл более короткий путь на <b>{holdout["wins"]} из 30 карт</b>. GA работал быстрее. На «Острове» сохранение обоих обходов помогло всем трём методам.</dd>
+<dt>Маршрут</dt><dd>У Reference путь короче на <b>{holdout["wins"]} из 30 новых карт</b>. GA работал быстрее. На «Острове» два обхода в архиве помогли всем трём методам.</dd>
+<dt>Проезд</dt><dd>В узких воротах суммарный поворот меньше у Reference <b>в {turns} из 30 пар</b>.</dd>
 </dl>"""
     markers = {
         "timed-probe": timed_probe, "stage-check": stage_note,
@@ -320,6 +351,9 @@ def main():
                                                     "gates": "Ворота", "corridors": "Три коридора"}),
         "holdout-table": holdout_table(planning), "holdout-note": holdout_result,
         "recovery-table": recovery_table(planning), "recovery-note": recovery_result,
+        "rover-table": rover_table,
+        "rover-note": (f'В {turns} из 30 пар на пути Reference суммарный поворот был меньше. '
+                       'Все 60 заездов завершились без столкновений.'),
         "routes-table": routes, "routes-note": route_note,
         "closure-table": closure_table(planning, runs),
         "backup-table": backup_table(archives), "backup-detail": backup_table(archives, detail=True),
